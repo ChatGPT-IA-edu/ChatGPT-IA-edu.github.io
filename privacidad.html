@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<!--
+  ChatGPT-IA-edu – página principal de la comunidad
+  SPDX-License-Identifier: AGPL-3.0-or-later (código; ver LICENSE.txt)
+  Contenidos: CC BY-SA 4.0 (ver LICENSE-CONTENIDOS)
+-->
+<html lang="es" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-lang="privPageTitle">Privacidad · ChatGPT-IA-edu</title>
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#0d3326">
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <!-- El tema sigue al del sistema; lo elegido con el botón vale mientras el sistema no cambie (ADR 0003) -->
+    <script src="assets/tema.js"></script>
+    <link rel="stylesheet" href="assets/styles.css?v=2.0.0">
+</head>
+
+<body>
+    <svg width="0" height="0" class="sprite" aria-hidden="true" focusable="false">
+        <!-- Iconos de Lucide (ISC) -->
+        <symbol id="i-send" viewBox="0 0 24 24"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></symbol>
+        <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+        <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+        <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+        <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+        <symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+        <symbol id="i-library" viewBox="0 0 24 24"><path d="m16 6 4 14M12 6v14M8 8v12M4 4v16"/></symbol>
+        <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></symbol>
+        <symbol id="i-bot" viewBox="0 0 24 24"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2m16 0h2m-7-1v2m-6-2v2"/></symbol>
+        <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M10 9H8m8 4H8m8 4H8"/></symbol>
+        <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65M22 12.65l-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></symbol>
+        <symbol id="i-school" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></symbol>
+        <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"/></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+        <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></symbol>
+        <symbol id="i-news" viewBox="0 0 24 24"><path d="M15 18h-5M18 14h-8M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0v-9a2 2 0 0 1 2-2h2"/><rect width="8" height="4" x="10" y="6" rx="1"/></symbol>
+        <symbol id="i-archive" viewBox="0 0 24 24"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8m-10 4h4"/></symbol>
+    </svg>
+
+    <a class="saltar" href="#contenido" data-lang="skip">Ir al contenido</a>
+
+    <!-- Cabecera fija: marca, secciones, idioma y tema -->
+    <header class="cabecera">
+        <div class="contenedor cabecera-fila">
+            <a href="./" class="marca">
+                <img src="assets/logo.webp" alt="" width="40" height="40">
+                <span>ChatGPT-IA-edu</span>
+            </a>
+            <div class="mandos">
+                <label class="idioma" data-lang-attr="title:langLabel" title="Idioma">
+                    <svg class="icono" aria-hidden="true"><use href="#i-globe"/></svg>
+                    <span class="idioma-nombre" aria-hidden="true">Español</span>
+                    <span class="idioma-codigo" aria-hidden="true">es</span>
+                    <select id="idioma" data-lang-attr="aria-label:langLabel" aria-label="Idioma">
+                        <option value="es">Español</option>
+                        <option value="ca">Català</option>
+                        <option value="gl">Galego</option>
+                        <option value="eu">Euskara</option>
+                        <option value="en">English</option>
+                    </select>
+                </label>
+                <button id="btn-tema" class="boton-icono" type="button" aria-label="Cambia al tema oscuro" title="Cambia al tema oscuro">
+                    <svg class="icono" aria-hidden="true"><use href="#i-moon"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="contenido" class="contenedor">
+        <article class="pagina-texto">
+            <h1 data-lang="privTitle">Privacidad</h1>
+            <p data-lang="privP1"></p>
+            <p data-lang="privP2"></p>
+            <p data-lang="privP3"></p>
+            <p data-lang="privP4"></p>
+            <p class="fecha" data-lang="privUpdated"></p>
+            <p><a class="enlace" href="./"><svg class="icono" aria-hidden="true" style="transform:scaleX(-1)"><use href="#i-arrow"/></svg><span data-lang="backHome">Volver a la portada</span></a></p>
+        </article>
+    </main>
+
+    <footer class="pie">
+        <div class="contenedor">
+            <p class="pie-lema" data-lang="footerTitle">ChatGPT-IA-edu. Una comunidad para aprender y compartir.</p>
+            <a class="boton boton-principal" href="https://t.me/ChatGPTedu" target="_blank" rel="noopener noreferrer">
+                <svg class="icono" aria-hidden="true"><use href="#i-send"/></svg><span data-lang="joinConversation">Únete a la conversación</span>
+            </a>
+            <p class="pie-datos">
+                © 2026 <a href="https://bilateria.org" target="_blank" rel="noopener noreferrer">Juan José de Haro</a>
+                · <span data-lang="contentLicense">Contenidos:</span> <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>
+                · <a href="privacidad.html" aria-current="page" data-lang="privacy">Privacidad</a>
+                · <a href="https://github.com/ChatGPT-IA-edu/ChatGPT-IA-edu.github.io/releases/tag/v2.0" target="_blank" rel="noopener noreferrer"><span data-lang="version">Versión</span> 2.0</a>
+            </p>
+            <p class="pie-ia" data-lang="aiNote">Hecha con la ayuda de Claude (Anthropic) en diciembre de 2026.</p>
+        </div>
+    </footer>
+
+    <script src="assets/main.js?v=2.0.0"></script>
+</body>
+
+</html>
