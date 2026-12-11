@@ -1,5 +1,11 @@
 # Notas de versión
 
+## 1.9.2 · diciembre de 2026
+
+- En el ordenador, la página, el tamaño y la forma de leer (Libro o Continua) van en la barra de arriba del
+  lector y ya no tapan la parte de abajo de la página. Si no caben sin dejar el título ilegible (pantallas de
+  menos de unos 1.300 píxeles), y en el móvil o la tableta, siguen abajo como antes.
+
 ## 1.9.1 · diciembre de 2026
 
 - Icono propio en la pestaña: tres libros en una balda, sobre madera oscura.

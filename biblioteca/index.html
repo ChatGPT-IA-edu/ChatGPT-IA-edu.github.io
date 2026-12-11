@@ -450,6 +450,10 @@ mark { background: #ffe08a; color: #2a1d12; border-radius: 2px; padding: 0 1px; 
 .lector-pie .sep { width: 1px; height: 22px; background: #ffffff33; margin: 0 6px; }
 .lector-pie .btn-icono { width: 34px; height: 34px; }
 .lector-pie .z100 { width: auto; padding: 0 8px; font-size: 13px; border-radius: 8px; }
+/* En el ordenador, la página, el tamaño y la forma de leer van en la barra de arriba, si cabe sin tapar el título */
+.lector-barra.con-pie .lb-buscar { width: min(272px, 20vw); }
+.lector-pie.en-barra > span:first-child { display: none; }
+.lector-barra .lector-pie.en-barra { position: static; transform: none; box-shadow: none; background: #ffffff10; padding: 2px 6px; margin: 0 4px; flex: none; }
 .modos { display: flex; gap: 2px; background: #ffffff14; border-radius: 999px; padding: 2px; }
 .modos button { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px; border: 0; border-radius: 999px; background: transparent; color: #f3ead6; font-size: 13px; cursor: pointer; transition: background .2s; }
 .modos button:hover { background: #ffffff1f; }
@@ -708,7 +712,7 @@ mark { background: #ffe08a; color: #2a1d12; border-radius: 2px; padding: 0 1px; 
 </main>
 <main class="expositor" id="expositor" hidden aria-label="Portadas de la biblioteca"></main>
 
-<footer>Documentos compartidos en el <a href="https://t.me/ChatGPTedu/21753" target="_blank" rel="noopener">tema Biblioteca digital</a> del grupo <a href="../">ChatGPT-IA-edu</a>. Cada uno conserva su autoría y su licencia; aquí solo se guardan los que la licencia permite. · <a href="../privacidad.html">Privacidad</a> · <a href="https://github.com/ChatGPT-IA-edu/ChatGPT-IA-edu.github.io/blob/main/biblioteca/CHANGELOG.md" target="_blank" rel="noopener">Versión 1.9.1</a></footer>
+<footer>Documentos compartidos en el <a href="https://t.me/ChatGPTedu/21753" target="_blank" rel="noopener">tema Biblioteca digital</a> del grupo <a href="../">ChatGPT-IA-edu</a>. Cada uno conserva su autoría y su licencia; aquí solo se guardan los que la licencia permite. · <a href="../privacidad.html">Privacidad</a> · <a href="https://github.com/ChatGPT-IA-edu/ChatGPT-IA-edu.github.io/blob/main/biblioteca/CHANGELOG.md" target="_blank" rel="noopener">Versión 1.9.2</a></footer>
 
 <div class="nota" id="nota" aria-hidden="true"></div>
 
@@ -1602,6 +1606,7 @@ async function leer(l, p) {
   cerrarIndice(); $('#ind-pags').dataset.libro = '';
   $('#hoja').innerHTML = '<div class="cara uno"><div class="cargando">Abriendo el libro…</div></div>';
   lec.hidden = false; requestAnimationFrame(() => lec.classList.add('ver'));
+  colocarPie();
   const pj = await cargarPdfjs();
   const clave = l.id;
   cargarTexto(l.id).then(() => { if (LT.l === l) buscarEnLibro(false); });
@@ -2083,6 +2088,17 @@ function cambiarZoom(z, px, py) {
   }, { passive: false });
 })();
 let reajuste;
+// La barra de abajo sube a la de arriba en pantallas anchas, si el título conserva sitio para leerse
+// (unos 160 px); si no, o en pantallas estrechas, se queda abajo, flotando sobre la página.
+function colocarPie() {
+  if ($('#lector').hidden) return;
+  const pie = $('.lector-pie'), barra = $('.lector-barra'), lector = $('#lector');
+  const abajo = () => { barra.classList.remove('con-pie'); if (pie.parentElement !== lector) { pie.classList.remove('en-barra'); lector.appendChild(pie); } };
+  if (innerWidth <= 820) return abajo();
+  if (pie.parentElement !== barra) { pie.classList.add('en-barra'); barra.classList.add('con-pie'); barra.insertBefore(pie, $('#lb-buscar')); }
+  if ($('#lector-titulo').clientWidth < 160) abajo();
+}
+addEventListener('resize', colocarPie);
 addEventListener('resize', () => { if ($('#lector').hidden || !LT.doc) return; clearTimeout(reajuste); const p = LT.p; reajuste = setTimeout(() => mostrar(p, 0), 150); });
 
 /* Menú contextual de los libros, en la estantería, el carro, la mesa y las portadas */
