@@ -1,5 +1,10 @@
 # Notas de versión
 
+## 1.9.1 · diciembre de 2026
+
+- Icono propio en la pestaña: tres libros en una balda, sobre madera oscura.
+  Antes salía el del grupo.
+
 ## 1.9.0 · diciembre de 2026
 
 - **La Sala, dentro del campus virtual.** Cada aula de la Biblioteca digital
