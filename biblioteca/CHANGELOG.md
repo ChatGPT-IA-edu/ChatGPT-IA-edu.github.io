@@ -1,5 +1,10 @@
 # Notas de versión
 
+## 1.1.2 · diciembre de 2026
+
+- El índice de búsqueda guarda el número de cada documento y no su sitio en
+  la lista: añadir un documento ya no rehace el índice entero.
+
 ## 1.1.1 · diciembre de 2026
 
 - El año va siempre abajo en todos los lomos, por debajo de la raya, y el

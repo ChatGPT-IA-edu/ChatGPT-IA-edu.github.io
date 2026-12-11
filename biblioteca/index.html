@@ -507,7 +507,7 @@ mark { background: #ffe08a; color: #2a1d12; border-radius: 2px; padding: 0 1px; 
 </main>
 <main class="expositor" id="expositor" hidden aria-label="Portadas de la biblioteca"></main>
 
-<footer>Documentos compartidos en el <a href="https://t.me/ChatGPTedu/21753" target="_blank" rel="noopener">tema Biblioteca digital</a> del grupo <a href="../">ChatGPT-IA-edu</a>. Cada uno conserva su autoría y su licencia; aquí solo se guardan los que la licencia permite. · <a href="../privacidad.html">Privacidad</a> · <a href="https://github.com/ChatGPT-IA-edu/ChatGPT-IA-edu.github.io/blob/main/biblioteca/CHANGELOG.md" target="_blank" rel="noopener">Versión 1.1.1</a></footer>
+<footer>Documentos compartidos en el <a href="https://t.me/ChatGPTedu/21753" target="_blank" rel="noopener">tema Biblioteca digital</a> del grupo <a href="../">ChatGPT-IA-edu</a>. Cada uno conserva su autoría y su licencia; aquí solo se guardan los que la licencia permite. · <a href="../privacidad.html">Privacidad</a> · <a href="https://github.com/ChatGPT-IA-edu/ChatGPT-IA-edu.github.io/blob/main/biblioteca/CHANGELOG.md" target="_blank" rel="noopener">Versión 1.1.2</a></footer>
 
 <div class="nota" id="nota" aria-hidden="true"></div>
 
@@ -600,7 +600,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 // Normaliza sin cambiar la longitud, para poder recortar el texto original
 const norm = s => { let r = ''; for (const ch of s) { const n = ch.normalize('NFD')[0].toLowerCase(); r += n.length === ch.length ? n : ch.toLowerCase(); } return r; };
 
-let LIBROS = [], ORDEN = [], TEXTO = {}, INDICES = {}, INDICE = {}, abiertoId = null, consulta = '', resultados = new Map(), filtroTema = null;
+let LIBROS = [], TEXTO = {}, INDICES = {}, INDICE = {}, abiertoId = null, consulta = '', resultados = new Map(), filtroTema = null;
 let vista = sessionStorage.getItem('bibVista') || 'estante';
 const etiquetas = new Set(), idiomas = new Set(), procs = new Set();
 const rotulo = k => k;
@@ -918,10 +918,10 @@ async function buscar(q) {
   let cand = null;
   claves.forEach((k, i) => {
     const m = new Map();
-    for (const w in tablas[i]) if (w.startsWith(k)) for (const [pos, n] of tablas[i][w]) m.set(pos, (m.get(pos) || 0) + n);
+    for (const w in tablas[i]) if (w.startsWith(k)) for (const [id, n] of tablas[i][w]) m.set(id, (m.get(id) || 0) + n);
     cand = cand ? new Map([...cand].filter(([p]) => m.has(p)).map(([p, n]) => [p, Math.min(n, m.get(p))])) : m;
   });
-  const orden = [...cand].sort((a, b) => b[1] - a[1]).map(([pos, n]) => [ORDEN[pos].id, n]);
+  const orden = [...cand].sort((a, b) => b[1] - a[1]).filter(([id]) => INDICE[id]);
   const poner = (id, n) => {
     const ficha = resultados.get(id)?.ficha ? 6 : 0;
     if (TEXTO[id]) {
@@ -1562,7 +1562,7 @@ function rotularTema() {
 
 /* Arranque */
 Promise.all([fetch('datos/libros.json').then(r => r.json()), fetch('datos/indices.json').then(r => r.json()).catch(() => ({}))]).then(([l, ix]) => {
-  INDICES = ix; LIBROS = l; ORDEN = l.slice();
+  INDICES = ix; LIBROS = l;
   indexar(); pintar(); cambiarVista(vista);
   const m = location.hash.match(/libro=(\d+)/);
   if (m) setTimeout(() => abrir(+m[1], true), 300);

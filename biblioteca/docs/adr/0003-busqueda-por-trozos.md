@@ -11,8 +11,8 @@ también en el móvil.
 ## Decisión
 
 - `datos/buscar/<2 letras>.json`: índice invertido partido por las dos
-  primeras letras de cada palabra (`{palabra: [[posición en libros.json,
-  veces], ...]}`), con la misma normalización que `norm()` de la web
+  primeras letras de cada palabra (`{palabra: [[id del documento, veces],
+  ...]}`), con la misma normalización que `norm()` de la web
   (minúsculas, sin tildes, palabras de 3 letras o más). Al buscar, se baja solo
   el trozo de cada palabra y se aceptan las palabras que empiezan igual.
 - Los documentos se ordenan por cuántas veces sale lo buscado y se baja el
@@ -29,7 +29,9 @@ mayor de 224 KB. Una búsqueda de dos palabras baja dos trozos y como mucho
 
 ## Consecuencias
 
-- Las posiciones del índice dependen del orden de `libros.json`: se rehacen
-  enteros cada vez que se construye.
+- El índice guarda el número de cada documento y no su posición en
+  `libros.json` (cambio del 11-12-2026, al empezar a mantenerla el bot): añadir
+  uno solo cambia las palabras que salen en él, y una lista vieja en la caché
+  del navegador no lleva a documentos equivocados.
 - El texto bajado es el de `pdftotext`; un PDF escaneado sin texto solo se
   encuentra por su ficha.

@@ -202,13 +202,13 @@ def main():
     guardar(f'{D}/indices.json', {k: v for k, v in ind.items() if any(l['id'] == int(k) and l['abierta'] for l in libros)})
 
     idx = collections.defaultdict(lambda: collections.defaultdict(int))
-    for k, l in enumerate(libros):
+    for l in libros:   # por el número del documento, no por su sitio en la lista: añadir uno no cambia los demás
         if not l['abierta'] or not os.path.exists(f"{D}/textos/{l['id']}.json"): continue
         for p in json.load(open(f"{D}/textos/{l['id']}.json")):
             for w in re.findall(r'\w{3,}', norm(p)):
-                if len(w) <= 30 and not w.isdigit(): idx[w][k] += 1
+                if len(w) <= 30 and not w.isdigit(): idx[w][l['id']] += 1
     trozos = collections.defaultdict(dict)
-    for w, ds in idx.items(): trozos[w[:2]][w] = sorted(([k, n] for k, n in ds.items()), key=lambda x: -x[1])
+    for w, ds in idx.items(): trozos[w[:2]][w] = sorted(([k, n] for k, n in ds.items()), key=lambda x: (-x[1], -x[0]))
     shutil.rmtree(f'{D}/buscar', ignore_errors=True); os.makedirs(f'{D}/buscar')
     for k, v in trozos.items(): guardar(f'{D}/buscar/{k}.json', v, separators=(',', ':'))
     print(len(libros), 'documentos;', sum(l['abierta'] for l in libros), 'con copia;', len(idx), 'palabras en', len(trozos), 'trozos')
