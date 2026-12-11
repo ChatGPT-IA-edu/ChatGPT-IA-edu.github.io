@@ -1,5 +1,21 @@
 # Notas de versión
 
+## 1.3.0 · diciembre de 2026
+
+- **La Sala recuerda por dónde vas.** Al volver a un documento, el botón dice
+  «Seguir en la p. 37» y lo abre ahí; arriba, «Seguir leyendo» lleva al último
+  que tienes empezado.
+- **Mis lecturas.** En cada ficha, «Leer luego» y «Leído».
+  Un filtro nuevo, «Mis lecturas», enseña los que estás leyendo, los que
+  dejaste para luego y los leídos. En la estantería, un punto de libro asoma
+  por arriba de los empezados (rojo si es para luego) y una marca señala los
+  leídos; en las portadas, una barra dice cuánto llevas. Todo se guarda solo
+  en tu navegador y se borra desde el panel de «Mis lecturas».
+- **Leer en PageKeeper.** Cada documento con copia se abre en PageKeeper con
+  un toque, ya con su título, para quien quiera subrayados, notas, lectura sin
+  conexión o seguir en otro dispositivo con su propia nube.
+- En el tema oscuro, el idioma marcado ya se distingue de los demás.
+
 ## 1.2.0 · diciembre de 2026
 
 - La web se llama «Sala de lectura», para no confundirla con el tema

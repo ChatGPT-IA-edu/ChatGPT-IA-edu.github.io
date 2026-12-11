@@ -31,8 +31,15 @@ directamente con `#libro=<id>`, el número de su mensaje en el grupo.
   Educativa y lo añade a la web en unos minutos; si quien lo aportó lo quita
   del grupo con el botón del bot, sale también de la web ([ADR 5](docs/adr/0005-la-mantiene-el-bot.md)).
 
-La página no recoge datos de quien la visita ni carga nada de terceros. Solo
-guarda, mientras dura la pestaña, la vista elegida y que ya se ha visto el
+- **Mis lecturas.** La Sala recuerda la página por la que va cada documento
+  y lo que se marca «para leer luego» o como leído, para seguir donde se dejó
+  y filtrar por ello. Para notas, subrayados o seguir en otro dispositivo, cada
+  ficha lleva a PageKeeper con el documento ya cargado
+  ([ADR 6](docs/adr/0006-mis-lecturas-en-el-navegador.md)).
+
+La página no recoge datos de quien la visita ni carga nada de terceros. Guarda
+en el navegador, sin que salga de él, lo de «Mis lecturas» (se borra desde su
+panel) y, mientras dura la pestaña, la vista elegida y que ya se ha visto el
 aviso de bienvenida.
 
 ## Archivos
@@ -74,8 +81,13 @@ con `npm install` hecho en `herramientas/`.
 3. El lector abre un PDF del almacén, con índice, miniaturas y descarga.
 4. Un documento sin copia lleva a su web; el audio, al mensaje del grupo; lo
    que no tiene PDF, con su portada genérica.
-5. Filtros de tema, etiquetas, idioma y oficiales, solos y combinados.
-6. Chromium, Firefox y WebKit, en escritorio, móvil y tableta, tema claro y
+5. Filtros de tema, etiquetas, idioma, oficiales y mis lecturas, solos y
+   combinados.
+6. Mis lecturas: pasar páginas, cerrar y volver a abrir sigue en la misma
+   página; «Leer luego» y «Leído» cambian el lomo y la
+   portada; «Seguir leyendo» arriba; «Borrar mis lecturas» lo deja todo
+   limpio. El botón de PageKeeper abre el documento allí con su título.
+7. Chromium, Firefox y WebKit, en escritorio, móvil y tableta, tema claro y
    oscuro, y axe-core sin fallos.
 
 ## Créditos

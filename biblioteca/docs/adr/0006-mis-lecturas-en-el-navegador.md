@@ -1,0 +1,54 @@
+# 6. Mis lecturas, en el navegador de quien lee; lo demás, en PageKeeper
+
+Fecha: 2026-12-11 · Estado: aceptado
+
+## Contexto
+
+Juanjo quería que la Sala hiciera de «lector personal»: que de un libro
+guardara la página por la que se va. Había dos caminos para ir más allá:
+convertir el lector de la Sala en un lector completo (notas, subrayados,
+sincronizar entre dispositivos) o quedarse en lo que sirve a quien vuelve a la
+Sala y mandar lo demás a PageKeeper, el lector de PDF y EPUB que ya guarda
+todo eso en la nube de cada persona.
+
+La Sala no tiene servidor ni cuentas, y no recoge datos de quien la visita
+(ADR 2, `../privacidad.html`).
+
+## Decisión
+
+- **En la Sala, solo lo que sirve para volver.** La página por la que se va
+  en cada documento, «Leer luego» y «Leído», el filtro «Mis
+  lecturas» y «Seguir leyendo» en la línea de arriba (y en las portadas, una
+  sección). Se guarda en `localStorage` (`salaLecturas`: por número de
+  documento, `p`, `n`, `t`, `luego`, `leido`) y no sale del navegador. Se
+  borra desde el panel de «Mis lecturas», con un segundo toque para confirmar,
+  sin ventanas.
+- **Empezar es pasar de la primera página.** Abrir un documento y cerrarlo no
+  lo pone en «Leyendo». Si se marca como leído, manda sobre lo demás; si se
+  empieza uno que estaba para luego, pasa a «Leyendo». Al llegar a la última
+  página se avisa de que se puede marcar como leído, pero no se marca solo:
+  muchos documentos terminan en anexos y bibliografía que no se leen.
+- **Lo demás, en PageKeeper.** Cada ficha con copia lleva «Leer en
+  PageKeeper», que abre `https://pagekeeper.github.io/#libro=<PDF>&nombre=<título>`:
+  PageKeeper pregunta, lo descarga desde el almacén (GitHub Pages permite la
+  descarga desde otro origen) y lo guarda con su título. El nombre en el
+  enlace se añadió a PageKeeper en su 1.8.0 para esto, porque el almacén
+  guarda los PDF por número.
+- **Las marcas en la estantería son objetos de la propia escena**: un punto
+  de libro de papel que asoma por arriba (rojo si es para luego) y una marca
+  de leído siempre en el mismo sitio del lomo, encima del sello «WEB». La
+  leyenda las explica solo cuando hay alguna.
+
+## Consecuencias
+
+- La Sala sigue sin servidor ni cuentas. Lo de «Mis lecturas» es de cada
+  navegador: no pasa del ordenador al móvil. Para eso está PageKeeper.
+- La política de privacidad de la web (`privP2` de `../assets/main.js`, en los
+  cinco idiomas) cuenta lo que se guarda y cómo borrarlo.
+
+## Validación
+
+Probado con probar-web en Chromium, Firefox y WebKit, en escritorio, móvil y
+tableta, con tema claro y oscuro: la página se guarda al pasar de página, se
+recupera al recargar, los filtros cuentan bien y las marcas salen en lomos y
+portadas. El enlace a PageKeeper se comprobó abriéndolo en PageKeeper.
