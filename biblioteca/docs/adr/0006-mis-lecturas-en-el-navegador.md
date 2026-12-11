@@ -38,6 +38,20 @@ La Sala no tiene servidor ni cuentas, y no recoge datos de quien la visita
   de libro de papel que asoma por arriba (rojo si es para luego) y una marca
   de leído siempre en el mismo sitio del lomo, encima del sello «WEB». La
   leyenda las explica solo cuando hay alguna.
+- **Lo empezado, en una mesa de lectura** (1.6.0, a petición de Juanjo: las
+  marcas no bastaban para ver qué se está leyendo). Como los recién llegados
+  en su carro, los libros empezados dejan su balda y pasan a una mesa, a la
+  izquierda de la estantería: todos, tumbados para que el título se lea en
+  horizontal y quepa al lado la página por la que se va, en montones de cinco
+  (el último abierto, arriba; el montón de los más recientes, a la izquierda;
+  desde el tercer montón, en otra fila). Filtrar o buscar los trata como al
+  resto. En la ficha, «solo estaba hojeando» olvida la página guardada y lo
+  devuelve a su balda; «Leído» también, con su marca. Entre 821 y 1180 px de
+  ancho, la mesa y el carro van en una fila encima de la estantería, para que
+  quepa todo; en el móvil, encima, como ya iba el carro.
+- **La leyenda, plegada.** Estorbaba al lado de la estantería: ahora es un
+  botón «Cómo se lee» en el rincón de arriba a la izquierda que la abre y la
+  cierra (también con Esc o tocando fuera).
 
 ## Consecuencias
 
@@ -52,3 +66,8 @@ Probado con probar-web en Chromium, Firefox y WebKit, en escritorio, móvil y
 tableta, con tema claro y oscuro: la página se guarda al pasar de página, se
 recupera al recargar, los filtros cuentan bien y las marcas salen en lomos y
 portadas. El enlace a PageKeeper se comprobó abriéndolo en PageKeeper.
+
+Mesa (1.6.0): con siete empezados, dos montones, el más reciente arriba,
+ninguno repetido en las baldas ni en el carro; un filtro de tema deja en la
+mesa solo el que cumple; «solo estaba hojeando» lo devuelve a su balda y borra
+su registro. Sin desbordamiento en el móvil ni a 900, 1000 y 1200 px.

@@ -1,5 +1,18 @@
 # Notas de versión
 
+## 1.6.0 · diciembre de 2026
+
+- **Mesa de lectura.** Lo que estás leyendo deja su balda y pasa a una mesa,
+  junto a la estantería: todos los empezados, tumbados para que el título se
+  lea en horizontal y con la página por la que vas, en montones de cinco, con
+  el último que abriste arriba.
+- **Solo estaba hojeando.** En la ficha, junto a «Vas por la p. …», devuelve el
+  documento a su balda y olvida la página.
+- **La leyenda, plegada.** Ya no ocupa sitio junto a la estantería: el botón
+  «Cómo se lee», arriba a la izquierda, la abre cuando hace falta.
+- En pantallas de 821 a 1180 px de ancho, la mesa y el carrito van encima de
+  la estantería y ya no se cortan; el carrito se oculta si se queda vacío.
+
 ## 1.5.0 · diciembre de 2026
 
 - **Página clara u oscura.** Un menú nuevo, «Aspecto», en la barra del lector:
