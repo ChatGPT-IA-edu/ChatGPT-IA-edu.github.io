@@ -63,6 +63,18 @@ La Sala no tiene servidor ni cuentas, y no recoge datos de quien la visita
   botón «Cómo se lee» en el rincón de arriba a la izquierda que la abre y la
   cierra (también con Esc o tocando fuera).
 
+### La vista de cada libro (1.10.0)
+
+Juanjo: «el lector debe conservar el estado de lectura de cada libro: pagina, zoom, libro o continua, etc».
+Junto a la página, cada libro guarda su vista (`v`): la forma de leer (libro o continua), el tamaño y el
+sitio dentro de la página, en proporción al tamaño de la mesa para que sirva aunque cambie la ventana. Se
+apunta al ampliar, al cambiar de forma de leer, al desplazarse (medio segundo después de parar) y al cerrar
+el lector. Al abrirlo se recupera; el sitio exacto, solo si se vuelve a la misma página (a doble página, a
+la misma hoja abierta), porque abrir en otra página, desde un resultado de búsqueda o «Leer desde el
+principio», pide empezar arriba. Un libro sin vista guardada toma la forma de leer del último que se ha
+leído. Devolver un libro a su balda olvida también su sitio. El aspecto de la página (clara u oscura) sigue
+siendo uno para toda la Sala, porque es una preferencia de quien lee y no del libro.
+
 ## Consecuencias
 
 - La Sala sigue sin servidor ni cuentas. Lo de «Mis lecturas» es de cada
@@ -85,3 +97,8 @@ tocarlo sigue en su página; la × de un tumbado y la del abierto lo devuelven
 (la del abierto no lo abre), «Deshacer» lo vuelve a poner con su página y el
 botón de la ficha también lo devuelve, en los tres navegadores, los tres
 tamaños y los dos temas; axe-core sin fallos. Sin desbordamiento en el móvil ni a 900, 1000 y 1200 px.
+
+1.10.0: un libro en continua, ampliado al 150 % y bajado hasta media página 6, y otro en modo libro en la
+página 9, al 200 % y desplazado, se cierran, se recarga la Sala y se vuelven a abrir desde la mesa: los dos
+salen con su forma de leer, su tamaño, su página y su sitio (a unos pocos píxeles), y un tercero sin vista
+toma la forma de leer del último; en Chromium y Firefox, en escritorio, móvil y tableta, sin errores.

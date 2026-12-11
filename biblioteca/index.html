@@ -712,7 +712,7 @@ mark { background: #ffe08a; color: #2a1d12; border-radius: 2px; padding: 0 1px; 
 </main>
 <main class="expositor" id="expositor" hidden aria-label="Portadas de la biblioteca"></main>
 
-<footer>Documentos compartidos en el <a href="https://t.me/ChatGPTedu/21753" target="_blank" rel="noopener">tema Biblioteca digital</a> del grupo <a href="../">ChatGPT-IA-edu</a>. Cada uno conserva su autoría y su licencia; aquí solo se guardan los que la licencia permite. · <a href="../privacidad.html">Privacidad</a> · <a href="https://github.com/ChatGPT-IA-edu/ChatGPT-IA-edu.github.io/blob/main/biblioteca/CHANGELOG.md" target="_blank" rel="noopener">Versión 1.9.2</a></footer>
+<footer>Documentos compartidos en el <a href="https://t.me/ChatGPTedu/21753" target="_blank" rel="noopener">tema Biblioteca digital</a> del grupo <a href="../">ChatGPT-IA-edu</a>. Cada uno conserva su autoría y su licencia; aquí solo se guardan los que la licencia permite. · <a href="../privacidad.html">Privacidad</a> · <a href="https://github.com/ChatGPT-IA-edu/ChatGPT-IA-edu.github.io/blob/main/biblioteca/CHANGELOG.md" target="_blank" rel="noopener">Versión 1.10.0</a></footer>
 
 <div class="nota" id="nota" aria-hidden="true"></div>
 
@@ -946,7 +946,7 @@ const botonQuitar = l => `<button type="button" class="quita-mesa" title="Ya no 
 // Devolver a la estantería: se olvida la página y vuelve a su balda; el aviso deja deshacerlo
 function devolver(l, desdeFicha) {
   const antes = { ...LECT[l.id] };
-  delete LECT[l.id].p; delete LECT[l.id].n;
+  delete LECT[l.id].p; delete LECT[l.id].n; if (LECT[l.id].v) delete LECT[l.id].v.p;
   guardarLecturas(); ocultarNota(); refrescarLecturas();
   if (desdeFicha) abrir(l.id, true);
   avisarDeshacer(`«${l.corto || l.titulo}» ha vuelto a su balda.`, () => {
@@ -1601,7 +1601,12 @@ function urlPdf(l) { return l.pdf; }
 async function leer(l, p) {
   if (!l.abierta) { window.open(l.url || l.telegram, '_blank', 'noopener'); return; }
   const lec = $('#lector');
-  LT.l = l; LT.p = p || 1; LT.zoom = 1; LT.base = null; LT.doc = null; $('#mesa').classList.remove('ampliada');
+  // Cada libro se abre como se dejó: forma de leer, tamaño y, si se vuelve a la misma página, el sitio exacto.
+  // Un libro sin nada guardado toma la forma de leer del último que se ha leído.
+  const v = (LECT[l.id] || {}).v, ultimo = ultimaLectura(), previa = ultimo && LECT[ultimo.id].v;
+  LT.l = l; LT.p = p || (v && v.p) || 1; LT.base = null; LT.doc = null; $('#mesa').classList.remove('ampliada');
+  ponerModo(v ? v.m : previa ? previa.m : LT.modo); LT.zoom = v ? v.z : 1;
+  $('#hoja').innerHTML = ''; $('#mesa').scrollTo(0, 0);
   $('#lector-titulo').textContent = l.titulo;
   cerrarIndice(); $('#ind-pags').dataset.libro = '';
   $('#hoja').innerHTML = '<div class="cara uno"><div class="cargando">Abriendo el libro…</div></div>';
@@ -1618,8 +1623,26 @@ async function leer(l, p) {
   $('#lb-q').value = consulta && resultados.get(l.id) ? consulta : '';
   buscarEnLibro(false);
   await mostrar(LT.p, 0);
+  if (LT.zoom > 1) $('#mesa').classList.add('ampliada');
+  if (v && v.p === primeraVista() && (v.x || v.y)) {
+    const mesa = $('#mesa');
+    requestAnimationFrame(() => requestAnimationFrame(() => { mesa.scrollLeft = v.x * mesa.scrollWidth; mesa.scrollTop = v.y * mesa.scrollHeight; }));
+  }
   $('#pag-sig').focus({ preventScroll: true });
 }
+// La primera página que se ve: a doble página, la de la izquierda, como la que se apunta para seguir leyendo
+const primeraVista = () => LT.modo === 'continua' ? LT.p : pliego(LT.p).filter(Boolean)[0];
+// La vista de cada libro (forma de leer, tamaño, página y sitio en ella), junto a la página por la que va
+function anotarVista() {
+  const l = LT.l, r = l && LECT[l.id], mesa = $('#mesa');
+  if (!r || !LT.doc || !$('#lector').classList.contains('ver')) return;
+  const frac = (a, total, ver) => total > ver ? Math.round(a / total * 1e4) / 1e4 : 0;
+  r.v = { m: LT.modo, z: LT.zoom, p: primeraVista(), x: frac(mesa.scrollLeft, mesa.scrollWidth, mesa.clientWidth), y: frac(mesa.scrollTop, mesa.scrollHeight, mesa.clientHeight) };
+  guardarLecturas();
+}
+let vistaPendiente = null;
+const anotarVistaLuego = () => { clearTimeout(vistaPendiente); vistaPendiente = setTimeout(anotarVista, 400); };
+$('#mesa').addEventListener('scroll', anotarVistaLuego, { passive: true });
 function pliego(p) {
   if (!LT.dos) return [p];
   if (p <= 1) return [null, 1];
@@ -1783,16 +1806,20 @@ $('#mesa').addEventListener('scroll', () => {
     if (LT.p !== lo + 1) { LT.p = lo + 1; actualizarPie(); }
   });
 });
+function ponerModo(modo) {
+  LT.modo = modo === 'continua' ? 'continua' : 'libro';
+  $('#lector').classList.toggle('continua', LT.modo === 'continua');
+  $('#modo-libro').setAttribute('aria-pressed', String(LT.modo === 'libro'));
+  $('#modo-cont').setAttribute('aria-pressed', String(LT.modo === 'continua'));
+  if (vigia) { vigia.disconnect(); vigia = null; }
+}
 function cambiarModo(modo) {
   if (LT.modo === modo) return;
-  LT.modo = modo; LT.zoom = 1;
-  $('#lector').classList.toggle('continua', modo === 'continua');
-  $('#modo-libro').setAttribute('aria-pressed', String(modo === 'libro'));
-  $('#modo-cont').setAttribute('aria-pressed', String(modo === 'continua'));
+  ponerModo(modo); LT.zoom = 1;
   $('#mesa').classList.remove('ampliada');
-  if (vigia) { vigia.disconnect(); vigia = null; }
   $('#hoja').innerHTML = ''; $('#mesa').scrollTo(0, 0);
   if (LT.doc) mostrar(LT.p, 0);
+  anotarVistaLuego();
 }
 async function mostrar(p, dir, mantener) {
   if (!LT.base) return;
@@ -1971,6 +1998,7 @@ async function descargar(l) {
   } catch (e) { avisar('No se ha podido descargar. Prueba otra vez en un momento.'); }
 }
 function cerrarLector(tambienLibro) {
+  clearTimeout(vistaPendiente); anotarVista();
   cerrarAspecto();
   const lec = $('#lector'); lec.classList.remove('ver');
   refrescarLecturas();
@@ -1995,6 +2023,7 @@ function cambiarZoom(z, px, py) {
     mesa.scrollLeft += (m2.left + fx * m2.width) - px;
     mesa.scrollTop += (m2.top + fy * m2.height) - py;
     $('#mesa').classList.toggle('ampliada', LT.zoom > 1);
+    anotarVistaLuego();
   });
 }
 // Gestos con dedo o ratón: sin ampliar, deslizar o pulsar pasa la página; ampliado, arrastrar mueve el libro.

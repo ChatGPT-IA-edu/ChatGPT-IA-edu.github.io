@@ -1,5 +1,11 @@
 # Notas de versión
 
+## 1.10.0 · diciembre de 2026
+
+- Cada libro se vuelve a abrir como se dejó: en su página, como libro o en lectura continua, con el mismo
+  tamaño y, si se sigue en la misma página, en el mismo sitio de ella, también después de cerrar la Sala.
+  Un libro que no se ha abierto nunca toma la forma de leer del último que se ha leído.
+
 ## 1.9.2 · diciembre de 2026
 
 - En el ordenador, la página, el tamaño y la forma de leer (Libro o Continua) van en la barra de arriba del
