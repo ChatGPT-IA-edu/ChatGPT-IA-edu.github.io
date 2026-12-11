@@ -19,9 +19,7 @@ directamente con `#libro=<id>`, el número de su mensaje en el grupo.
   ([`biblioteca-pdf`](https://github.com/ChatGPT-IA-edu/biblioteca-pdf),
   y `biblioteca-pdf-2`… cuando se llene), servidos por GitHub Pages desde el
   mismo dominio que la web: leer un documento no avisa a ningún tercero
-  ([ADR 2](docs/adr/0002-pdf-en-almacenes-de-github.md)). Hay una copia
-  pública en Hugging Face,
-  [ChatGPT-IA-edu/biblioteca](https://huggingface.co/datasets/ChatGPT-IA-edu/biblioteca).
+  ([ADR 2](docs/adr/0002-pdf-en-almacenes-de-github.md)).
 - **Búsqueda.** La web no baja el texto de todos los documentos: un índice
   partido por las dos primeras letras de cada palabra dice en qué documentos
   sale y cuántas veces, y solo se baja el texto de los que más la tratan para

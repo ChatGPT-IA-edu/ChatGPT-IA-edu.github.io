@@ -22,7 +22,10 @@ terceros. Se subió una copia a Hugging Face
 - En los almacenes los PDF solo se añaden: reescribirlos haría crecer el
   historial de git sin límite. Se borra solo el que quien lo aportó retira del
   grupo con el botón del bot (ADR 5); su copia queda en el historial de git.
-- Hugging Face se queda como copia pública, no como origen de la web.
+- Sin copia en Hugging Face. Se mantuvo como copia pública hasta que Juanjo
+  la quitó el 11-12-2026 («Quita lo de hugging face»): los PDF ya están en
+  GitHub y en el tema de Telegram, y la copia solo añadía otra clave y otro paso
+  que podía fallar. Se borró.
 
 ## Validación
 

@@ -17,7 +17,7 @@ se publica en el tema a partir del mensaje 55431 lo prepara el Bot de IA
 Educativa en el NAS y, en cuanto lo tiene, lo añade aquí, sube el PDF al
 almacén y hace el commit, firmado «Bot de IA Educativa». Si quien lo aportó lo
 quita del grupo con el botón del bot (puede hacerlo durante 48 horas), el bot
-lo retira de la fuente, del almacén y de Hugging Face, y `construir.py` borra su
+lo retira de la fuente y del almacén, y `construir.py` borra su
 portada, su texto y su rastro en la búsqueda. Antes de tocar la fuente a
 mano, `git pull`: el bot puede haber publicado mientras tanto.
 
