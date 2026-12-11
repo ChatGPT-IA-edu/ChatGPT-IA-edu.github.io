@@ -24,7 +24,9 @@ La portada de 2025 presentaba piezas que ya no se usan o que se han sustituido:
   noviembre de 2026.
 - «Pregunta al Bot de IA Educativa», con lo que hace en este grupo: buscar en
   las conversaciones y en la Biblioteca digital, y añadir documentos.
-- «Recursos»: el MIAE (en el idioma elegido) y la guía del INTEF. «Resumen de
+- «Recursos»: la Sala de lectura (la web de la Biblioteca digital, desde la 2.2, 11-12-2026: Juanjo pidió
+  que estuviera en la portada; hasta entonces solo la enlazaba la tarjeta de la Biblioteca digital), el MIAE (en el
+  idioma elegido) y la guía del INTEF. «Resumen de
   documentos» sale de la portada porque ya no sirve a los miembros: los
   documentos los añade el bot. La página `resumen/` se queda, porque el bot lee
   de ella las instrucciones de las fichas (ADR 0002 del bot).

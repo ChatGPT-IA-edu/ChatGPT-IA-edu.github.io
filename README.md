@@ -12,7 +12,7 @@ Telegram de docentes sobre la inteligencia artificial en la educación:
   pódcast y su vídeo, la portada del diario y los
   [boletines anteriores](https://chatgpt-ia-edu.github.io/boletin/).
 - **El Bot de IA Educativa**: qué hace en este grupo.
-- **Recursos**: el Marco para la integración de la IA generativa y la guía del
+- **Recursos**: la Sala de lectura (la web de la Biblioteca digital), el Marco para la integración de la IA generativa y la guía del
   INTEF.
 - **Grupos hermanos**: Vibe Coding Educativo y EduMedia-IAG.
 - **Nuestros principios**: el Decálogo del conocimiento abierto.
@@ -29,6 +29,7 @@ recoge datos de quien la visita ni carga nada de otras empresas
 
 | Versión | Fecha | Cambios |
 | --- | --- | --- |
+| 2.2 | 11-12-2026 | La Sala de lectura, la web de la Biblioteca digital, la primera de «Recursos». |
 | 2.1 | 11-12-2026 | Enlace a la nueva Biblioteca digital (`biblioteca/`) y política de privacidad que cuenta lo que guarda. |
 | 2.0 | 09-12-2026 | Portada renovada: el Bot de IA Educativa en lugar del agente de NotebookLM y del GPT Jorge, la semana del grupo en el Diario de IA Educativa, los temas del grupo, estilos propios sin Tailwind ni Google Fonts, tema oscuro, privacidad, imagen para redes y ADR. |
 
