@@ -104,7 +104,7 @@ con `npm install` hecho en `herramientas/`.
 3. El lector abre un PDF del almacén, con índice, miniaturas y descarga.
 4. Un documento sin copia lleva a su web; el audio, al mensaje del grupo; lo
    que no tiene PDF, con su portada genérica.
-5. Filtros de tema, etiquetas, idioma, oficiales y mis lecturas, solos y
+5. Filtros de tema, etiquetas, idioma, oficiales, año y mis lecturas, solos y
    combinados.
 6. Mis lecturas: pasar páginas, cerrar y volver a abrir sigue en la misma
    página; «Leer luego» y «Leído» cambian el lomo y la

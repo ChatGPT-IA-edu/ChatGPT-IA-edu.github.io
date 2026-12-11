@@ -1,5 +1,12 @@
 # Notas de versión
 
+## 1.11.0 · diciembre de 2026
+
+- Filtro por año: el botón «Año», junto a «Oficiales», abre la lista de años de publicación, del más reciente
+  al más antiguo y, al final, los documentos sin fecha. Se pueden marcar uno o varios (salen los de cualquiera
+  de ellos), cada uno con cuántos documentos quedarían, y se combina con los demás filtros y con la búsqueda.
+  Los años marcados quedan en la barra con su × para quitarlos.
+
 ## 1.10.0 · diciembre de 2026
 
 - Cada libro se vuelve a abrir como se dejó: en su página, como libro o en lectura continua, con el mismo

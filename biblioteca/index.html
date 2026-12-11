@@ -132,6 +132,9 @@ svg.i { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-widt
 .pe-lista label.sub { padding-left: 30px; }
 .chip.marcada.proc { background: #e3ecf7; border-color: #7f9cc4; }
 [data-theme="dark"] .chip.marcada.proc { background: #26364d; border-color: #4f6b92; color: #e6eefa; }
+.chip.marcada.anyo { background: #e4f1e8; border-color: #7fb08f; }
+[data-theme="dark"] .chip.marcada.anyo { background: #1f3d2b; border-color: #4f8a64; color: #e3f4e8; }
+.panel-anyo { width: min(260px, 94vw); }
 .pe-cab { display: flex; gap: 6px; align-items: center; padding: 10px 10px 6px; }
 .pe-buscar { flex: 1; display: flex; align-items: center; gap: 6px; border: 2px solid var(--madera); border-radius: 10px; padding: 0 10px; height: 38px; background: #fff; }
 .pe-buscar input { border: 0; outline: none; font: inherit; font-size: 14px; flex: 1; min-width: 0; background: transparent; color: #2a1d12; }
@@ -604,6 +607,7 @@ mark { background: #ffe08a; color: #2a1d12; border-radius: 2px; padding: 0 1px; 
   <symbol id="i-aviso" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></symbol>
   <symbol id="i-luego" viewBox="0 0 24 24"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></symbol>
   <symbol id="i-hecho" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-anyo" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
   <symbol id="i-mias" viewBox="0 0 24 24"><path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/></symbol>
   <symbol id="i-pagekeeper" viewBox="0 0 24 24"><path d="M10 2v8l3-3 3 3V2"/><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/></symbol>
   <symbol id="i-ajustes" viewBox="0 0 24 24"><path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/></symbol>
@@ -651,6 +655,15 @@ mark { background: #ffe08a; color: #2a1d12; border-radius: 2px; padding: 0 1px; 
   <p class="pe-nota">Los publicados por una administración. Si marcas varios, salen los de cualquiera de ellos.</p>
   <div class="pe-lista" id="pp-lista"></div>
   <div class="pe-pie"><button type="button" class="quitar" id="pp-quitar">Quitar todos</button><button type="button" class="btn principal" id="pp-hecho">Ver los documentos</button></div>
+</div>
+
+<div class="panel-etiq panel-proc panel-anyo" id="panel-anyo" hidden role="dialog" aria-label="Año">
+  <div class="pe-cab"><b style="flex:1;padding:0 4px">Año</b>
+    <button type="button" class="btn-icono" id="pa-cerrar" title="Cierra la lista" aria-label="Cierra la lista"><svg class="i"><use href="#i-x"/></svg></button>
+  </div>
+  <p class="pe-nota">El año en que se publicó cada documento. Si marcas varios, salen los de cualquiera de ellos.</p>
+  <div class="pe-lista" id="pa-lista"></div>
+  <div class="pe-pie"><button type="button" class="quitar" id="pa-quitar">Quitar todos</button><button type="button" class="btn principal" id="pa-hecho">Ver los documentos</button></div>
 </div>
 
 <div class="panel-etiq panel-como" id="panel-como" hidden role="dialog" aria-label="Cómo buscar">
@@ -712,7 +725,7 @@ mark { background: #ffe08a; color: #2a1d12; border-radius: 2px; padding: 0 1px; 
 </main>
 <main class="expositor" id="expositor" hidden aria-label="Portadas de la biblioteca"></main>
 
-<footer>Documentos compartidos en el <a href="https://t.me/ChatGPTedu/21753" target="_blank" rel="noopener">tema Biblioteca digital</a> del grupo <a href="../">ChatGPT-IA-edu</a>. Cada uno conserva su autoría y su licencia; aquí solo se guardan los que la licencia permite. · <a href="../privacidad.html">Privacidad</a> · <a href="https://github.com/ChatGPT-IA-edu/ChatGPT-IA-edu.github.io/blob/main/biblioteca/CHANGELOG.md" target="_blank" rel="noopener">Versión 1.10.0</a></footer>
+<footer>Documentos compartidos en el <a href="https://t.me/ChatGPTedu/21753" target="_blank" rel="noopener">tema Biblioteca digital</a> del grupo <a href="../">ChatGPT-IA-edu</a>. Cada uno conserva su autoría y su licencia; aquí solo se guardan los que la licencia permite. · <a href="../privacidad.html">Privacidad</a> · <a href="https://github.com/ChatGPT-IA-edu/ChatGPT-IA-edu.github.io/blob/main/biblioteca/CHANGELOG.md" target="_blank" rel="noopener">Versión 1.11.0</a></footer>
 
 <div class="nota" id="nota" aria-hidden="true"></div>
 
@@ -828,7 +841,7 @@ const norm = s => { let r = ''; for (const ch of s) { const n = ch.normalize('NF
 
 let LIBROS = [], TEXTO = {}, INDICES = {}, INDICE = {}, abiertoId = null, consulta = '', resultados = new Map(), filtroTema = null;
 let vista = sessionStorage.getItem('bibVista') || 'estante';
-const etiquetas = new Set(), idiomas = new Set(), procs = new Set(), lecturas = new Set();
+const etiquetas = new Set(), idiomas = new Set(), procs = new Set(), lecturas = new Set(), anyos = new Set();
 /* Mis lecturas: la página por la que va cada documento y lo marcado para leer luego o como leído.
    Solo en este navegador (localStorage): no sale del dispositivo de quien lee. */
 const CLAVE_LECT = 'salaLecturas';
@@ -853,11 +866,17 @@ function pasaFiltros(l) {
   if (filtroTema && l.tema !== filtroTema) return false;
   if (idiomas.size && !idiomas.has(l.idioma)) return false;
   if (procs.size && !(l.proc || []).some(p => procs.has(p))) return false;
+  if (anyos.size && !anyos.has(claveAnyo(l))) return false;
   if (lecturas.size && !lecturas.has(estadoDe(l.id))) return false;
   for (const e of etiquetas) if (!l.claves.includes(e)) return false;
   return true;
 }
-const hayFiltros = () => !!filtroTema || etiquetas.size > 0 || idiomas.size > 0 || procs.size > 0 || lecturas.size > 0;
+const hayFiltros = () => !!filtroTema || etiquetas.size > 0 || idiomas.size > 0 || procs.size > 0 || lecturas.size > 0 || anyos.size > 0;
+// El año de cada documento como clave del filtro; los que no lo tienen, «sf» (sin fecha)
+const claveAnyo = l => l.anyo ? String(l.anyo) : 'sf';
+const nombreAnyo = k => k === 'sf' ? 'Sin fecha' : k;
+const ordenAnyos = () => [...anyos].sort((a, b) => (b === 'sf' ? -1 : a === 'sf' ? 1 : b - a));
+const textoAnyos = () => { const y = ordenAnyos().filter(k => k !== 'sf'), b = t => '<b>' + t + '</b>'; return [y.length ? 'de ' + y.map(b).join(' o ') : '', anyos.has('sf') ? b('sin fecha') : ''].filter(Boolean).join(' o '); };
 const textoProc = () => [...procs].map(p => PROC[p]).join(' o ');
 const procDe = p => ({ estado: 'del Estado', ue: 'de la Unión Europea', internacional: 'de organismos internacionales' }[p] || 'de ' + PROC[p]);
 const EN_CARRO = 8;
@@ -985,7 +1004,7 @@ function pintarIdiomas() {
 }
 function pintarBarra() {
   const marcadas = [...etiquetas].map(e => `<button type="button" class="chip marcada" data-quita="${esc(e)}" title="Quita esta etiqueta">${esc(rotulo(e))}<span class="x" aria-hidden="true">×</span></button>`).join('');
-  $('#temas-barra').innerHTML = `<button type="button" class="chip etiq" id="b-etiq" aria-haspopup="dialog" aria-expanded="${!$('#panel-etiq').hidden}" title="Elige una o varias etiquetas"><svg class="i"><use href="#i-etiqueta"/></svg>Etiquetas${etiquetas.size ? `<span class="n">${etiquetas.size}</span>` : ''}</button>` + marcadas + '<span class="sep-barra" aria-hidden="true"></span>' + `<button type="button" class="chip etiq" id="b-proc" aria-haspopup="dialog" aria-expanded="${!$('#panel-proc').hidden}" title="Solo los documentos de una administración: el Estado, una comunidad, la UE…"><svg class="i"><use href="#i-oficial"/></svg>Oficiales${procs.size ? `<span class="n">${procs.size}</span>` : ''}</button>` + [...procs].map(p => `<button type="button" class="chip marcada proc" data-quita-proc="${p}" title="Quita «${PROC[p]}»">${PROC[p]}<span class="x" aria-hidden="true">×</span></button>`).join('') + (hayLecturas() || lecturas.size ? '<span class="sep-barra" aria-hidden="true"></span>' + `<button type="button" class="chip etiq" id="b-lect" aria-haspopup="dialog" aria-expanded="${!$('#panel-lect').hidden}" title="Los documentos que estás leyendo, los que dejaste para luego y los que ya has leído"><svg class="i"><use href="#i-mias"/></svg>Mis lecturas${lecturas.size ? `<span class="n">${lecturas.size}</span>` : ''}</button>` + [...lecturas].map(k => `<button type="button" class="chip marcada lect" data-quita-lect="${k}" title="Quita «${LECTURAS[k]}»">${LECTURAS[k]}<span class="x" aria-hidden="true">×</span></button>`).join('') : '') + '<span class="sep-barra" aria-hidden="true"></span>' + pintarIdiomas() + '<span class="sep-barra" aria-hidden="true"></span>' + Object.entries(TEMAS).map(([k, t]) => {
+  $('#temas-barra').innerHTML = `<button type="button" class="chip etiq" id="b-etiq" aria-haspopup="dialog" aria-expanded="${!$('#panel-etiq').hidden}" title="Elige una o varias etiquetas"><svg class="i"><use href="#i-etiqueta"/></svg>Etiquetas${etiquetas.size ? `<span class="n">${etiquetas.size}</span>` : ''}</button>` + marcadas + '<span class="sep-barra" aria-hidden="true"></span>' + `<button type="button" class="chip etiq" id="b-proc" aria-haspopup="dialog" aria-expanded="${!$('#panel-proc').hidden}" title="Solo los documentos de una administración: el Estado, una comunidad, la UE…"><svg class="i"><use href="#i-oficial"/></svg>Oficiales${procs.size ? `<span class="n">${procs.size}</span>` : ''}</button>` + [...procs].map(p => `<button type="button" class="chip marcada proc" data-quita-proc="${p}" title="Quita «${PROC[p]}»">${PROC[p]}<span class="x" aria-hidden="true">×</span></button>`).join('') + '<span class="sep-barra" aria-hidden="true"></span>' + `<button type="button" class="chip etiq" id="b-anyo" aria-haspopup="dialog" aria-expanded="${!$('#panel-anyo').hidden}" title="Elige uno o varios años de publicación"><svg class="i"><use href="#i-anyo"/></svg>Año${anyos.size ? `<span class="n">${anyos.size}</span>` : ''}</button>` + ordenAnyos().map(k => `<button type="button" class="chip marcada anyo" data-quita-anyo="${k}" title="Quita «${nombreAnyo(k)}»">${nombreAnyo(k)}<span class="x" aria-hidden="true">×</span></button>`).join('') + (hayLecturas() || lecturas.size ? '<span class="sep-barra" aria-hidden="true"></span>' + `<button type="button" class="chip etiq" id="b-lect" aria-haspopup="dialog" aria-expanded="${!$('#panel-lect').hidden}" title="Los documentos que estás leyendo, los que dejaste para luego y los que ya has leído"><svg class="i"><use href="#i-mias"/></svg>Mis lecturas${lecturas.size ? `<span class="n">${lecturas.size}</span>` : ''}</button>` + [...lecturas].map(k => `<button type="button" class="chip marcada lect" data-quita-lect="${k}" title="Quita «${LECTURAS[k]}»">${LECTURAS[k]}<span class="x" aria-hidden="true">×</span></button>`).join('') : '') + '<span class="sep-barra" aria-hidden="true"></span>' + pintarIdiomas() + '<span class="sep-barra" aria-hidden="true"></span>' + Object.entries(TEMAS).map(([k, t]) => {
     const n = AULA ? 0 : LIBROS.filter(l => l.tema === k).length; // en un aula, sin botones de tema
     return n ? `<button type="button" class="chip" data-tema="${k}" style="--c:${t.c}" aria-pressed="${filtroTema === k}" title="Muestra solo «${t.nombre}»"><i></i>${t.nombre}<span class="n">${n}</span></button>` : '';
   }).join('');
@@ -1031,7 +1050,7 @@ function pintarExpositor() {
     const lista = LIBROS.filter(l => resultados.has(l.id) && pasaFiltros(l)).sort((a, b) => resultados.get(b.id).puntos - resultados.get(a.id).puntos);
     html += seccion(`Dónde aparece «${esc(consulta)}»`, 'var(--acento)', lista, ', primero los que más lo tratan');
   } else if (hayFiltros()) {
-    const titulo = filtroTema ? TEMAS[filtroTema].nombre : lecturas.size ? 'Mis lecturas: ' + [...lecturas].map(k => LECTURAS[k].toLowerCase()).join(' o ') : procs.size ? 'Oficiales: ' + textoProc() : etiquetas.size ? 'Con ' + (etiquetas.size === 1 ? 'la etiqueta' : 'las etiquetas') + ' ' + [...etiquetas].map(e => '«' + esc(rotulo(e)) + '»').join(' y ') : 'En ' + [...idiomas].map(i => IDIOMAS[i] || i).join(' o ');
+    const titulo = filtroTema ? TEMAS[filtroTema].nombre : lecturas.size ? 'Mis lecturas: ' + [...lecturas].map(k => LECTURAS[k].toLowerCase()).join(' o ') : procs.size ? 'Oficiales: ' + textoProc() : anyos.size ? 'Año: ' + ordenAnyos().map((k, i) => i ? nombreAnyo(k).toLowerCase() : nombreAnyo(k)).join(' o ') : etiquetas.size ? 'Con ' + (etiquetas.size === 1 ? 'la etiqueta' : 'las etiquetas') + ' ' + [...etiquetas].map(e => '«' + esc(rotulo(e)) + '»').join(' y ') : 'En ' + [...idiomas].map(i => IDIOMAS[i] || i).join(' o ');
     html += seccion(titulo, filtroTema ? TEMAS[filtroTema].c : 'var(--madera)', LIBROS.filter(pasaFiltros).sort(porAnyo));
   } else {
     const sigo = LIBROS.filter(l => estadoDe(l.id) === 'leyendo').sort((a, b) => LECT[b.id].t - LECT[a.id].t);
@@ -1045,6 +1064,8 @@ $('#temas-barra').addEventListener('click', e => {
   if (e.target.closest('#b-etiq')) { $('#panel-etiq').hidden ? abrirEtiquetas() : cerrarEtiquetas(); return; }
   if (e.target.closest('#b-proc')) { $('#panel-proc').hidden ? abrirProc() : cerrarProc(); return; }
   if (e.target.closest('#b-lect')) { $('#panel-lect').hidden ? abrirLect() : cerrarLect(); return; }
+  if (e.target.closest('#b-anyo')) { $('#panel-anyo').hidden ? abrirAnyo() : cerrarAnyo(); return; }
+  const qa = e.target.closest('[data-quita-anyo]'); if (qa) { anyos.delete(qa.dataset.quitaAnyo); cambiaronEtiquetas(); return; }
   const ql = e.target.closest('[data-quita-lect]'); if (ql) { lecturas.delete(ql.dataset.quitaLect); cambiaronEtiquetas(); return; }
   const qp = e.target.closest('[data-quita-proc]'); if (qp) { procs.delete(qp.dataset.quitaProc); cambiaronEtiquetas(); return; }
   const q = e.target.closest('[data-quita]'); if (q) { etiquetas.delete(q.dataset.quita); cambiaronEtiquetas(); return; }
@@ -1068,7 +1089,7 @@ function pintarEtiquetas() {
   $('#pe-nota').textContent = etiquetas.size > 1 ? `${base.length} documentos tienen las ${etiquetas.size} etiquetas a la vez.` : `${cuenta.size} etiquetas. Si marcas varias, salen los documentos que las tienen todas.`;
   $('#pe-quitar').hidden = !etiquetas.size;
 }
-function colocarEtiquetas() { colocarPanel('#b-etiq', '#panel-etiq'); colocarPanel('#b-proc', '#panel-proc'); colocarPanel('#b-lect', '#panel-lect'); }
+function colocarEtiquetas() { colocarPanel('#b-etiq', '#panel-etiq'); colocarPanel('#b-proc', '#panel-proc'); colocarPanel('#b-lect', '#panel-lect'); colocarPanel('#b-anyo', '#panel-anyo'); }
 function colocarPanel(bs, ps) {
   const b = $(bs), p = $(ps); if (!b || p.hidden) return;
   const r = b.getBoundingClientRect();
@@ -1076,7 +1097,7 @@ function colocarPanel(bs, ps) {
   p.style.top = (r.bottom + 8) + 'px';
 }
 function abrirEtiquetas() {
-  cerrarProc(); cerrarLect(); cerrarComo();
+  cerrarProc(); cerrarLect(); cerrarAnyo(); cerrarComo();
   $('#panel-etiq').hidden = false; $('#b-etiq').setAttribute('aria-expanded', 'true');
   pintarEtiquetas(); colocarEtiquetas();
   if (!matchMedia('(hover: none)').matches) $('#pe-q').focus();
@@ -1091,6 +1112,7 @@ function cambiaronEtiquetas() {
   if (!$('#panel-etiq').hidden) { pintarEtiquetas(); colocarEtiquetas(); }
   if (!$('#panel-proc').hidden) { pintarProc(); colocarPanel('#b-proc', '#panel-proc'); }
   if (!$('#panel-lect').hidden) { pintarLect(); colocarPanel('#b-lect', '#panel-lect'); }
+  if (!$('#panel-anyo').hidden) { pintarAnyo(); colocarPanel('#b-anyo', '#panel-anyo'); }
 }
 /* Panel de mis lecturas */
 function pintarLect() {
@@ -1101,7 +1123,7 @@ function pintarLect() {
   const b = $('#pl-borrar'); b.classList.remove('seguro'); b.textContent = 'Borrar mis lecturas';
 }
 function abrirLect() {
-  cerrarEtiquetas(); cerrarProc(); cerrarComo();
+  cerrarEtiquetas(); cerrarProc(); cerrarAnyo(); cerrarComo();
   $('#panel-lect').hidden = false; $('#b-lect').setAttribute('aria-expanded', 'true');
   pintarLect(); colocarPanel('#b-lect', '#panel-lect');
 }
@@ -1144,7 +1166,7 @@ function pintarProc() {
   $('#pp-quitar').hidden = !procs.size;
 }
 function abrirProc() {
-  cerrarEtiquetas(); cerrarLect(); cerrarComo();
+  cerrarEtiquetas(); cerrarLect(); cerrarAnyo(); cerrarComo();
   $('#panel-proc').hidden = false; $('#b-proc').setAttribute('aria-expanded', 'true');
   pintarProc(); colocarPanel('#b-proc', '#panel-proc');
 }
@@ -1162,6 +1184,29 @@ $('#pp-cerrar').addEventListener('click', cerrarProc);
 $('#pp-hecho').addEventListener('click', cerrarProc);
 $('#pp-quitar').addEventListener('click', () => { procs.clear(); cambiaronEtiquetas(); });
 document.addEventListener('pointerdown', e => { if (!$('#panel-proc').hidden && !e.target.closest('#panel-proc, #b-proc')) cerrarProc(); });
+/* Panel de años: del más reciente al más antiguo y, al final, los que no tienen fecha; el número, con los demás filtros */
+function pintarAnyo() {
+  const guarda = new Set(anyos); anyos.clear();
+  const base = LIBROS.filter(l => pasaFiltros(l) && (!hayBusqueda() || resultados.has(l.id)));
+  guarda.forEach(k => anyos.add(k));
+  const hay = [...new Set(LIBROS.map(claveAnyo))].sort((a, b) => (b === 'sf' ? -1 : a === 'sf' ? 1 : b - a));
+  $('#pa-lista').innerHTML = hay.map(k => `<label><input type="checkbox" value="${k}"${anyos.has(k) ? ' checked' : ''}><span class="t">${nombreAnyo(k)}</span><span class="n">${base.filter(l => claveAnyo(l) === k).length}</span></label>`).join('');
+  $('#pa-quitar').hidden = !anyos.size;
+}
+function abrirAnyo() {
+  cerrarEtiquetas(); cerrarProc(); cerrarLect(); cerrarComo();
+  $('#panel-anyo').hidden = false; $('#b-anyo').setAttribute('aria-expanded', 'true');
+  pintarAnyo(); colocarPanel('#b-anyo', '#panel-anyo');
+}
+function cerrarAnyo() {
+  $('#panel-anyo').hidden = true;
+  const b = $('#b-anyo'); if (b) b.setAttribute('aria-expanded', 'false');
+}
+$('#pa-lista').addEventListener('change', e => { const k = e.target.value; e.target.checked ? anyos.add(k) : anyos.delete(k); cambiaronEtiquetas(); });
+$('#pa-cerrar').addEventListener('click', cerrarAnyo);
+$('#pa-hecho').addEventListener('click', cerrarAnyo);
+$('#pa-quitar').addEventListener('click', () => { anyos.clear(); cambiaronEtiquetas(); });
+document.addEventListener('pointerdown', e => { if (!$('#panel-anyo').hidden && !e.target.closest('#panel-anyo, #b-anyo')) cerrarAnyo(); });
 function marcarEtiqueta(k) { etiquetas.add(k); cambiaronEtiquetas(); }
 $('#pe-lista').addEventListener('change', e => { const k = e.target.value; e.target.checked ? etiquetas.add(k) : etiquetas.delete(k); cambiaronEtiquetas(); });
 $('#pe-q').addEventListener('input', pintarEtiquetas);
@@ -1396,7 +1441,7 @@ function aplicarBusqueda() {
   const res = $('#resultado');
   const esp = Object.keys(PROC).filter(p => !FUERA.includes(p) && LIBROS.some(l => (l.proc || []).includes(p))), todaEsp = esp.length > 1 && esp.every(p => procs.has(p));
   const ofi = n => (n === 1 ? 'oficial ' : 'oficiales ') + (todaEsp ? ['de <b>España</b>'] : []).concat([...procs].filter(p => !(todaEsp && esp.includes(p))).map(p => procDe(p).replace(/^(del?|de la) /, '$1 <b>') + '</b>')).join(' o ');
-  const filtros = n => [lecturas.size ? [...lecturas].map(k => LECTURAS_FRASE[k]).join(' o ') : '', procs.size ? ofi(n) : '', idiomas.size ? 'en <b>' + [...idiomas].map(i => IDIOMAS[i] || i).join('</b> o <b>') + '</b>' : '', filtroTema ? `del tema <b>${TEMAS[filtroTema].nombre}</b>` : '', etiquetas.size ? `con ${etiquetas.size === 1 ? 'la etiqueta' : 'las etiquetas'} ${[...etiquetas].map(e => '<b>' + esc(rotulo(e)) + '</b>').join(' y ')}` : ''].filter(Boolean).join(' ');
+  const filtros = n => [lecturas.size ? [...lecturas].map(k => LECTURAS_FRASE[k]).join(' o ') : '', procs.size ? ofi(n) : '', anyos.size ? textoAnyos() : '', idiomas.size ? 'en <b>' + [...idiomas].map(i => IDIOMAS[i] || i).join('</b> o <b>') + '</b>' : '', filtroTema ? `del tema <b>${TEMAS[filtroTema].nombre}</b>` : '', etiquetas.size ? `con ${etiquetas.size === 1 ? 'la etiqueta' : 'las etiquetas'} ${[...etiquetas].map(e => '<b>' + esc(rotulo(e)) + '</b>').join(' y ')}` : ''].filter(Boolean).join(' ');
   if (buscando) {
     const lista = [...resultados].filter(([id]) => pasaFiltros(LIBROS.find(l => l.id === id)));
     const n = lista.length, pags = lista.reduce((s, [, r]) => s + r.trozos.length, 0);
@@ -1409,7 +1454,7 @@ function aplicarBusqueda() {
   }
   if (activo) {
     res.insertAdjacentHTML('beforeend', '<button type="button" class="quitar" id="quitar-b">Ver todos</button>');
-    $('#quitar-b').onclick = () => { $('#q').value = ''; etiquetas.clear(); idiomas.clear(); procs.clear(); lecturas.clear(); filtroTema = null; buscar(''); pintarBarra(); alEscribir(); };
+    $('#quitar-b').onclick = () => { $('#q').value = ''; etiquetas.clear(); idiomas.clear(); procs.clear(); lecturas.clear(); anyos.clear(); filtroTema = null; buscar(''); pintarBarra(); alEscribir(); };
   } else if (ultimaLectura()) {
     const l = ultimaLectura(), r = LECT[l.id];
     res.innerHTML = `<span>Ibas por la p. ${r.p} de ${r.n} de <b>«${esc(l.corto)}»</b></span><button type="button" class="sigue" id="sigue-b" title="Abre «${esc(l.corto)}» en la página ${r.p}"><svg class="i"><use href="#i-leer"/></svg>Seguir leyendo</button>`;
@@ -1438,7 +1483,7 @@ function pistaComillas() {
 }
 /* Cómo buscar */
 function abrirComo() {
-  cerrarEtiquetas(); cerrarProc(); cerrarLect();
+  cerrarEtiquetas(); cerrarProc(); cerrarLect(); cerrarAnyo();
   $('#panel-como').hidden = false; $('#b-como').setAttribute('aria-expanded', 'true');
   colocarPanel('#b-como', '#panel-como');
   $(`#pc-modos input[value="${MODO}"]`).focus();
@@ -2344,6 +2389,7 @@ document.addEventListener('keydown', e => {
   if (!$('#panel-como').hidden) { cerrarComo(); $('#b-como').focus(); return; }
   if (!$('#panel-etiq').hidden) { cerrarEtiquetas(); return; }
   if (!$('#panel-proc').hidden) { cerrarProc(); return; }
+  if (!$('#panel-anyo').hidden) { cerrarAnyo(); return; }
   if (!$('#ind').hidden) { cerrarIndice(); return; }
   if (!$('#lector').hidden && !document.fullscreenElement) cerrarLector(false);
   else if (abiertoId != null) cerrar();
