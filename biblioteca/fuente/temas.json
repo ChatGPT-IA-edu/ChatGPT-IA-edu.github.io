@@ -11,5 +11,18 @@
   "estudios": "Estudios e informes",
   "futuro": "Futuro de la educación",
   "tecnica": "Cómo funciona la IA por dentro"
+ },
+ "colores": {
+  "centros": "#2f6f5e",
+  "marcos": "#3b5a9a",
+  "normativa": "#7a2e2e",
+  "aula": "#9a7a1f",
+  "prompts": "#2f7f8f",
+  "etica": "#8a3b5a",
+  "evaluacion": "#9a541f",
+  "universidad": "#4a5d2a",
+  "estudios": "#5b4a8a",
+  "futuro": "#2a4f6e",
+  "tecnica": "#5a5a5a"
  }
 }

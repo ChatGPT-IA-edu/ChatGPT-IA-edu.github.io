@@ -6,10 +6,21 @@ momento solo en castellano; las demás versiones se harán al final.
 
 ## La fuente: `fuente/documentos.json`
 
-Una entrada por documento del tema 21753 del grupo, `id` = número del mensaje.
-Es lo único que se edita a mano; `datos/` se regenera con
+Una entrada por documento del tema 21753 del grupo, `id` = número del mensaje,
+también los que se aportaron solo como enlace. `datos/` se regenera con
 `python3 herramientas/construir.py`, que es incremental: solo saca el texto, la
-portada y el índice de lo que no los tiene.
+portada y el índice de lo que no los tiene. A lo que no tiene PDF a mano le
+hace una portada genérica (color de su tema, título y autoría).
+
+**La mantiene el bot** (ADR 0068 del repositorio `bot-chatgpt-ia-edu`): lo que
+se publica en el tema a partir del mensaje 55431 lo prepara el Bot de IA
+Educativa en el NAS y, pasadas 48 horas, lo añade aquí, sube el PDF al almacén
+y hace el commit, firmado «Bot de IA Educativa». Antes de tocar la fuente a
+mano, `git pull`: el bot puede haber publicado mientras tanto.
+
+`fuente/descartados.json` recoge los mensajes del tema anteriores al 55431 que
+no son documentos (vídeos, noticias, publicaciones de redes, enlaces rotos), con
+el motivo, para no volver a revisarlos.
 
 | Campo | Qué es |
 |---|---|
@@ -25,6 +36,7 @@ portada y el índice de lo que no los tiene.
 | `sustituido_por` | Si hay una versión más reciente en la biblioteca: su `id`. |
 | `sin_indice` | El índice que se saca de este PDF no sirve: no se enseña. |
 | `audio` | No es un PDF (lleva al mensaje del grupo). |
+| `no_descargable` | La licencia permite guardarlo, pero su web no deja bajar el PDF de forma automática: va como `solo_enlace` y la ficha lo explica. |
 
 ## Normas
 

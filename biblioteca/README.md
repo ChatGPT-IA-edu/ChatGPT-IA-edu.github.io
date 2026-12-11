@@ -11,7 +11,7 @@ directamente con `#libro=<id>`, el número de su mensaje en el grupo.
 ## Cómo funciona
 
 - **Qué se guarda.** Solo los documentos cuya licencia permite redistribuirlos
-  (89 de 118). Los demás tienen ficha, pero se leen en la web de quien los
+  (97 de 139). Los demás tienen ficha, pero se leen en la web de quien los
   publica. La licencia Creative Commons del propio documento manda sobre lo
   que diga su web; si el documento no dice nada, vale la de la web
   ([ADR 1](docs/adr/0001-que-documentos-se-guardan.md)).
@@ -29,6 +29,9 @@ directamente con `#libro=<id>`, el número de su mensaje en el grupo.
 - **Una sola fuente.** Todo sale de `fuente/documentos.json`; lo que lee la
   web, en `datos/`, lo genera `herramientas/construir.py`
   ([ADR 4](docs/adr/0004-una-fuente-y-una-orden.md)).
+- **Se mantiene sola.** Lo que se publica en el tema lo prepara el Bot de IA
+  Educativa y lo añade a la web 48 horas después, el plazo que tiene quien lo
+  aporta para quitarlo ([ADR 5](docs/adr/0005-la-mantiene-el-bot.md)).
 
 La página no recoge datos de quien la visita ni carga nada de terceros. Solo
 guarda, mientras dura la pestaña, la vista elegida y que ya se ha visto el
@@ -41,7 +44,8 @@ aviso de bienvenida.
 | `index.html` | La página entera: estilos, iconos, temas, procedencias y código. |
 | `pdfjs/` | pdf.js 6.5.438 (Apache 2.0), para el lector. |
 | `fuente/documentos.json` | **La fuente**: una entrada por mensaje del tema, con su ficha, su licencia y la decisión de guardarlo o no. |
-| `fuente/temas.json` | Los 11 temas. Sus colores están en `TEMAS` de `index.html`. |
+| `fuente/temas.json` | Los 11 temas y sus colores (los de la web están también en `TEMAS` de `index.html`). |
+| `fuente/descartados.json` | Mensajes del tema que no son documentos, con el motivo. |
 | `fuente/etiquetas.txt` | Vocabulario cerrado de etiquetas: las fichas solo usan estas. |
 | `herramientas/construir.py` | Genera `datos/` a partir de la fuente. |
 | `herramientas/indices.mjs` | Saca el índice de un PDF (pdf.js en node); lo llama `construir.py`. |
@@ -51,7 +55,9 @@ aviso de bienvenida.
 | `CHANGELOG.md` | Notas de cada versión. |
 | `LICENSE.txt`, `LICENSE-CONTENIDOS` | Licencias del código (AGPL v3 o posterior) y de los contenidos (CC BY-SA 4.0). Cada documento conserva la suya. |
 
-## Añadir un documento
+## Añadir un documento a mano
+
+Lo normal es que lo haga el bot. A mano, primero `git pull`, y después:
 
 1. Añadir su entrada a `fuente/documentos.json` (los campos, en `AGENTS.md`).
 2. Si se puede guardar, subir el PDF como `<id>.pdf` al almacén abierto y
@@ -68,7 +74,8 @@ con `npm install` hecho en `herramientas/`.
 1. La estantería y las portadas muestran todos los documentos.
 2. Una búsqueda da los documentos y las páginas, y la ficha lleva a la página.
 3. El lector abre un PDF del almacén, con índice, miniaturas y descarga.
-4. Un documento sin copia lleva a su web; el audio, al mensaje del grupo.
+4. Un documento sin copia lleva a su web; el audio, al mensaje del grupo; lo
+   que no tiene PDF, con su portada genérica.
 5. Filtros de tema, etiquetas, idioma y oficiales, solos y combinados.
 6. Chromium, Firefox y WebKit, en escritorio, móvil y tableta, tema claro y
    oscuro, y axe-core sin fallos.

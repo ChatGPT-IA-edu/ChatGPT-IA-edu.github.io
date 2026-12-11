@@ -73,6 +73,37 @@ def extraer(i, pdf, abierta, tec):
     print(i, pags, 'págs.', tec[str(i)]['letras'], 'letras', flush=True)
 
 
+def portada_generica(d):
+    """Para lo que solo se enlaza y no tiene PDF: una cubierta del color de su tema con el título y la autoría."""
+    from PIL import ImageDraw, ImageFont
+    color = json.load(open(f'{BIB}/fuente/temas.json'))['colores'].get(d.get('tema'), '#5a5a5a')
+    w, h = 368, 520
+    im = Image.new('RGB', (w, h), color); dib = ImageDraw.Draw(im)
+    def letra(tam, negrita=True):
+        for f in ('DejaVuSans-Bold.ttf' if negrita else 'DejaVuSans.ttf',):
+            for base in ('/usr/share/fonts/truetype/dejavu/', '/usr/share/fonts/TTF/', ''):
+                try: return ImageFont.truetype(base + f, tam)
+                except OSError: pass
+        return ImageFont.load_default(tam)
+    def lineas(texto, fuente, ancho):
+        out, actual = [], ''
+        for p in texto.split():
+            prueba = (actual + ' ' + p).strip()
+            if dib.textlength(prueba, font=fuente) <= ancho: actual = prueba
+            else: out.append(actual); actual = p
+        return out + [actual] if actual else out
+    dib.rectangle([24, 24, w - 24, h - 24], outline='#ffffff66', width=2)
+    y, f = 70, letra(26)
+    for l in lineas(d['titulo'], f, w - 90)[:8]:
+        dib.text((45, y), l, font=f, fill='#ffffff'); y += 34
+    f2 = letra(17, False)
+    y = max(y + 24, h - 120)
+    for l in lineas(d.get('autor') or '', f2, w - 90)[:3]:
+        dib.text((45, y), l, font=f2, fill='#ffffffcc'); y += 23
+    os.makedirs(f'{D}/portadas', exist_ok=True)
+    im.save(f'{D}/portadas/{d["id"]}.webp', 'WEBP', quality=80)
+
+
 # --- Índices: los saca indices.mjs (pdf.js en node) y aquí se limpian ---
 SIG = {'IA', 'AI', 'ODITE', 'UNESCO', 'UE', 'EU', 'TFG', 'TFM', 'STEM', 'STEAM', 'LLM', 'LLMS', 'OCDE', 'OECD', 'RGPD', 'GDPR', 'ESO', 'FP',
        'TIC', 'TAC', 'TEP', 'ABP', 'DUA', 'NEE', 'EDUTEC', 'INTEF', 'AEPD', 'PISA', 'ISTE', 'CSTA', 'REA', 'OER', 'DIGCOMP', 'MOOC', 'UOC',
@@ -107,7 +138,9 @@ def limpiar_indice(v):
                 t[:1] in '(¿' or re.search(r'\b(la|el|de|del|en|para|y|con|los|las|a|the|of|and|for|in|to|per|i|amb)$|[:,\-–]$', r[-1]['t'], re.I))):
             r[-1]['t'] = (r[-1]['t'] + ' ' + t).replace('  ', ' '); continue
         r.append(dict(e, t=frase(t)))
-    return r if len(r) >= 3 else []
+    # Fuera las frases (párrafos que algunos PDF meten en su índice) y los índices que solo miran la portada
+    r = [e for e in r if len(e['t']) <= 140 and not (e['t'].endswith('.') and len(e['t'].split()) > 12)]
+    return r if len(r) >= 3 and any(e['p'] > 2 for e in r) else []
 
 
 def sacar_indices(pdfs):
@@ -138,7 +171,10 @@ def main():
             falta = str(i) not in tec or not os.path.exists(f'{D}/portadas/{i}.webp') or (abierta and not os.path.exists(f'{D}/textos/{i}.json'))
             if d.get('audio') or not (falta or (abierta and str(i) not in ind)): continue
             pdf = buscar_pdf(d, a.pdfs, tmp)
-            if not pdf: print('Sin PDF:', i, '(pásalo con --pdfs)', file=sys.stderr); continue
+            if not pdf:
+                if abierta: print('Sin PDF:', i, '(pásalo con --pdfs)', file=sys.stderr); continue
+                portada_generica(d); tec[str(i)] = dict(sin_pdf=True)   # solo enlace y sin PDF a mano
+                print(i, 'portada genérica', flush=True); continue
             if falta: extraer(i, pdf, abierta, tec)
             if abierta and str(i) not in ind: nuevos_ind[i] = pdf
         for i, v in sacar_indices(nuevos_ind).items():
@@ -148,7 +184,7 @@ def main():
     libros = []
     for d in docs:
         i, t, abierta = d['id'], tec.get(str(d['id']), {}), d['veredicto'] == 'guardar'
-        lic, lic_url = licn(d['licencia']) if abierta else (d.get('licencia') or 'Sin licencia abierta', None)
+        lic, lic_url = licn(d['licencia']) if abierta or d.get('no_descargable') else (d.get('licencia') or 'Sin licencia abierta', None)
         url = d.get('url_oficial')
         if url and url.startswith('https://t.me/'): url = None
         l = dict(id=i, titulo=d['titulo'], corto=d['corto'], autor=d['autor'], firma=d['firma'], anyo=d.get('anyo'),
@@ -159,6 +195,7 @@ def main():
                  pdf=f"../{d['almacen']}/{i}.pdf" if abierta and d.get('almacen') else None,
                  proporcion=t.get('proporcion', 1.414), mb=t.get('mb') or d.get('mb'), audio=bool(d.get('audio')))
         if d.get('sustituido_por'): l['sustituido_por'] = d['sustituido_por']
+        if d.get('no_descargable'): l['no_descargable'] = True
         if abierta and not l['pdf']: print('Aviso:', i, 'se puede guardar pero no tiene almacén', file=sys.stderr)
         libros.append(l)
     guardar(f'{D}/libros.json', libros, indent=1)

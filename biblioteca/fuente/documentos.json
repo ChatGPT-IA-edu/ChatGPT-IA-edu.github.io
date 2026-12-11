@@ -32,6 +32,38 @@
   "almacen": "biblioteca-pdf"
  },
  {
+  "id": 54810,
+  "llegada": "2026-11-30",
+  "mb": 1.2,
+  "titulo": "Guía sobre protección de datos personales en el ámbito educativo",
+  "corto": "Protección de datos en educación",
+  "autor": "Agencia Española de Protección de Datos",
+  "firma": "AEPD",
+  "anyo": 2026,
+  "idioma": "es",
+  "resumen": "Orienta sobre cómo aplicar la normativa de protección de datos en los centros educativos. Explica conceptos básicos, bases de legitimación, responsabilidades, recogida de datos, grabación de imágenes, publicación de datos del alumnado, entornos digitales y derechos de las personas interesadas. Se dirige a equipos directivos, profesorado, familias y administraciones, con ejemplos prácticos y anexos de apoyo.",
+  "claves": [
+   "Protección de datos",
+   "Normativa",
+   "Equipos directivos",
+   "Profesorado",
+   "Familias",
+   "Administraciones educativas"
+  ],
+  "tema": "normativa",
+  "procedencia": [
+   "estado"
+  ],
+  "veredicto": "guardar",
+  "licencia": "CC BY-NC-SA 4.0",
+  "evidencia": "«Las infografías y guías de la Agencia se publican con una licencia de uso CC BY-NC-SA 4.0 que permite su reutilización para uso no comercial, atribuyendo la autoría y manteniendo las mismas condiciones.»",
+  "donde": "https://www.aepd.es/politica-de-privacidad-y-aviso-legal (apartado «Propiedad intelectual e industrial»)",
+  "url_oficial": "https://www.aepd.es/guias/guia-proteccion-datos-ambito-educativo.pdf",
+  "confianza": "alta",
+  "nota": "Guía de noviembre de 2026, 104 páginas. El PDF no lleva licencia; vale la del aviso legal de la AEPD, que la da expresamente para sus guías (la prohibición general de reproducir del mismo aviso es para el resto del portal).",
+  "almacen": "biblioteca-pdf"
+ },
+ {
   "id": 54678,
   "llegada": "2026-11-25",
   "archivo": "toma_de_decisiones_fundamentadas_sobre_contenidos_NC0125180ESN.pdf",
@@ -160,6 +192,62 @@
   "almacen": "biblioteca-pdf"
  },
  {
+  "id": 54561,
+  "llegada": "2026-11-20",
+  "titulo": "Cuadernos de Pedagogía, n.º 580: Educar en tiempos de IA",
+  "corto": "Cuadernos de Pedagogía 580: IA",
+  "autor": "Cuadernos de Pedagogía (Wolters Kluwer); Carlos Magro Mazo (coord. del Tema del Mes) y otras firmas",
+  "firma": "Cuadernos de Pedagogía",
+  "anyo": 2026,
+  "idioma": "es",
+  "resumen": "Número de noviembre de 2026 de la revista, con monográfico sobre la IA generativa en la educación. Analiza el marco político y la equidad, la inspección educativa, la pregunta «¿y ahora qué hacemos?», y experiencias de aula en infantil, música y matemáticas, con aportaciones de Ilkka Tuomi, Carmen Pellicer, Mariana Ferrarelli y otras personas expertas.",
+  "claves": [
+   "IA generativa",
+   "Profesorado",
+   "Políticas educativas",
+   "Proyectos de aula",
+   "Educación infantil",
+   "Equipos directivos"
+  ],
+  "tema": "futuro",
+  "procedencia": [],
+  "veredicto": "solo_enlace",
+  "licencia": "",
+  "evidencia": "Revista comercial de suscripción; no se ha visto licencia abierta",
+  "donde": "https://www.cuadernosdepedagogia.com",
+  "url_oficial": "https://www.cuadernosdepedagogia.com",
+  "confianza": "baja",
+  "nota": "Resumen basado en el mensaje, no en el número. Sin PDF accesible."
+ },
+ {
+  "id": 54560,
+  "llegada": "2026-11-20",
+  "titulo": "La IA agéntica en educación: Cuando la tecnología deja de responder y comienza a actuar",
+  "corto": "La IA agéntica en educación",
+  "autor": "Jorge Alejandro Rey Valzacchi",
+  "firma": "Rey Valzacchi, J. A.",
+  "anyo": 2026,
+  "idioma": "es",
+  "resumen": "Libro de 105 páginas que examina el paso de una IA asistiva a sistemas con autonomía operativa en entornos educativos. Propone un marco conceptual y pedagógico con criterios de gobernanza, límites éticos y el papel insustituible de la decisión humana ante la automatización. Trata oportunidades, riesgos y retos institucionales para docentes, investigadores y equipos educativos.",
+  "claves": [
+   "Agentes de IA",
+   "Ética de la IA",
+   "Políticas educativas",
+   "Profesorado",
+   "Aprendizaje personalizado",
+   "Evaluación"
+  ],
+  "tema": "futuro",
+  "procedencia": [],
+  "veredicto": "solo_enlace",
+  "licencia": "",
+  "evidencia": "© 2026 Aprende Virtual; descarga gratuita previo formulario, sin licencia indicada",
+  "donde": "https://www.aprendevirtual.org/centro-documentacion/",
+  "url_oficial": "https://www.aprendevirtual.org/centro-documentacion/",
+  "confianza": "media",
+  "nota": "La descarga exige dejar nombre y correo. Academia.edu devuelve 403. Se publica en Aprende Virtual (Centro de Documentación) y en Academia.edu (https://www.academia.edu/165097834/Libro_IA_agentica)."
+ },
+ {
   "id": 54509,
   "llegada": "2026-11-18",
   "archivo": "TURNING_ERRORS_INTO_SUCCESSES_DESIGNING_LLM_TUTORING_AROUND_SCAF.pdf",
@@ -251,6 +339,35 @@
   "almacen": "biblioteca-pdf"
  },
  {
+  "id": 53925,
+  "llegada": "2026-11-03",
+  "mb": 2.3,
+  "titulo": "Report of MIT’s Ad Hoc Committee on AI Use in Teaching, Learning, and Research Training",
+  "corto": "MIT: IA en docencia e investigación",
+  "autor": "Ad Hoc Committee on AI Use in Teaching, Learning, and Research Training, Massachusetts Institute of Technology",
+  "firma": "MIT Ad Hoc Committee",
+  "anyo": 2026,
+  "idioma": "en",
+  "resumen": "Informe de un comité del MIT sobre cómo afecta la IA generativa a la enseñanza, el aprendizaje y la formación investigadora. Propone ocho principios y recomendaciones para adaptar objetivos, evaluación y políticas de aula, reforzar la comunidad presencial y crear estructuras de apoyo al profesorado. Sirve a instituciones y docentes que quieran revisar su práctica educativa.",
+  "claves": [
+   "Universidad",
+   "Evaluación",
+   "Integridad académica",
+   "Profesorado",
+   "Políticas educativas",
+   "Formación del profesorado"
+  ],
+  "tema": "universidad",
+  "procedencia": [],
+  "veredicto": "solo_enlace",
+  "licencia": "",
+  "evidencia": "No consta licencia en el documento (40 páginas, fechado 13-8-2026) ni en la página.",
+  "donde": "documento y https://aiandeducation.mit.edu/",
+  "url_oficial": "https://aiandeducation.mit.edu/",
+  "confianza": "alta",
+  "nota": ""
+ },
+ {
   "id": 53646,
   "llegada": "2026-10-20",
   "archivo": "Tecnologies-educatives-al-servei-de-laprenentatge_def_acc.pdf",
@@ -310,6 +427,168 @@
   "evidencia": "Licencia de la ficha, comprobada en el texto",
   "donde": "ficha y documento",
   "confianza": "alta",
+  "almacen": "biblioteca-pdf"
+ },
+ {
+  "id": 53435,
+  "llegada": "2026-10-11",
+  "mb": 3.2,
+  "titulo": "Children's Safety and Well-Being in the Age of AI: Best Practices and Incentives",
+  "corto": "Children's Safety and AI (WEF)",
+  "autor": "World Economic Forum (Global Coalition for Digital Safety)",
+  "firma": "World Economic Forum",
+  "anyo": 2026,
+  "idioma": "en",
+  "resumen": "Documento de posición del Foro Económico Mundial sobre cómo proteger a la infancia en la era de la IA. Propone buenas prácticas para entornos de IA seguros y favorecedores: diseño según edad, uso beneficioso, prevención de daños, privacidad, aprendizaje y pensamiento crítico, supervisión humana e inclusión, y analiza incentivos como la regulación y la contratación pública.",
+  "claves": [
+   "Ética de la IA",
+   "Seguridad de la IA",
+   "Protección de datos",
+   "Bienestar digital",
+   "Políticas educativas",
+   "IA generativa"
+  ],
+  "tema": "etica",
+  "procedencia": [],
+  "veredicto": "solo_enlace",
+  "licencia": "Todos los derechos reservados",
+  "evidencia": "© 2026 World Economic Forum. All rights reserved. No part of this publication may be reproduced",
+  "donde": "documento, p. 2",
+  "url_oficial": "https://www.weforum.org/publications/childrens-safety-and-well-being-in-the-age-of-ai-best-practices-and-incentives/",
+  "confianza": "alta",
+  "nota": "Septiembre de 2026, 28 páginas."
+ },
+ {
+  "id": 53434,
+  "llegada": "2026-10-11",
+  "mb": 2.4,
+  "titulo": "Is there a right age for AI in education? Deciding whether AI is age-appropriate and why",
+  "corto": "¿Hay una edad para la IA en educación?",
+  "autor": "Sonia Livingstone, Kim R. Sylwander, Sandra El Gemayel y Ayça Atabey (documento de trabajo encargado por la UNESCO)",
+  "firma": "Livingstone et al.",
+  "anyo": 2026,
+  "idioma": "en",
+  "resumen": "Documento de trabajo encargado por la UNESCO que revisa la evidencia sobre la IA en educación infantil, primaria y secundaria. Rechaza fijar una edad única y propone preguntar si un sistema concreto es adecuado para cada alumnado y finalidad, con enfoque de precaución y evaluaciones de impacto sobre los derechos de la infancia. Dirigido a responsables de políticas educativas.",
+  "claves": [
+   "Educación infantil",
+   "Educación primaria",
+   "Educación secundaria",
+   "Alumnado",
+   "IA generativa",
+   "Políticas educativas",
+   "Bienestar digital"
+  ],
+  "tema": "estudios",
+  "procedencia": [
+   "internacional"
+  ],
+  "veredicto": "guardar",
+  "licencia": "CC BY-SA 3.0 IGO",
+  "evidencia": "This work is available under the Creative Commons Attribution-ShareAlike 3.0 IGO licence (CC BY-SA 3.0 IGO)",
+  "donde": "documento, p. 2 (créditos)",
+  "url_oficial": "https://unesdoc.unesco.org/ark:/48223/pf0000399343",
+  "confianza": "alta",
+  "nota": "UNESDOC rechaza descargas automáticas (403); el PDF se bajó de una copia en edupedu.ro y es solo para la portada. Registro UNESCO pf0000399343. La referencia del documento es de 2026 (el mensaje no da año).",
+  "almacen": "biblioteca-pdf"
+ },
+ {
+  "id": 53421,
+  "llegada": "2026-10-10",
+  "titulo": "Manual urgente sobre IA en el aula: miradas y análisis de la esfera digital desde Abya Yala - Mariana Ferrarelli y Natalia Corvalán. Con prólogo de Flora Partenio, editado por el CESDI - UNSAM.",
+  "duplicado_de": 54608,
+  "veredicto": "solo_enlace",
+  "licencia": "",
+  "nota": "Repetido: otra aportación del mismo documento."
+ },
+ {
+  "id": 53420,
+  "llegada": "2026-10-10",
+  "mb": 2.3,
+  "titulo": "Inteligencia artificial generativa en la educación superior: Análisis empírico y modelado predictivo con Python",
+  "corto": "IA generativa en educación superior",
+  "autor": "Marcos Antonio Espinoza-Mina y Alejandra Mercedes Colina-Vargas",
+  "firma": "Espinoza-Mina y Colina-Vargas",
+  "anyo": 2025,
+  "idioma": "es",
+  "resumen": "Libro que analiza cómo usa la IA generativa el alumnado universitario, a partir de una encuesta a 474 estudiantes. Combina estadística y modelos de aprendizaje automático en Python para identificar tres perfiles de uso, y recoge su valoración de la utilidad, los riesgos y la falta de normas claras. Propone políticas institucionales más proactivas en las universidades.",
+  "claves": [
+   "Universidad",
+   "IA generativa",
+   "Alumnado",
+   "Investigación educativa",
+   "Políticas educativas",
+   "Ética de la IA"
+  ],
+  "tema": "universidad",
+  "procedencia": [],
+  "veredicto": "guardar",
+  "licencia": "Reutilización no comercial citando la autoría",
+  "evidencia": "Los contenidos de este libro pueden ser descargados, reproducidos difundidos e impresos con fines de estudio, investigación y docencia o para su utilización en productos o servicios no comerciales, siempre que se reconozca adecuadamente a los autores",
+  "donde": "documento, créditos",
+  "url_oficial": "https://doi.org/10.55813/egaea.l.143",
+  "confianza": "media",
+  "nota": "Disponible para descarga gratuita en la web de la editorial; 126 páginas.",
+  "almacen": "biblioteca-pdf"
+ },
+ {
+  "id": 53159,
+  "llegada": "2026-09-28",
+  "mb": 4.6,
+  "titulo": "Pedagogy First. Technology Second.",
+  "corto": "Pedagogy First. Technology Second.",
+  "autor": "Mark Anderson (ICT Evangelist)",
+  "firma": "Anderson, M.",
+  "anyo": 2026,
+  "idioma": "en",
+  "resumen": "Guía de 35 páginas con seis guías sobre la ciencia del aprendizaje y 144 estrategias para el aula, para probar con o sin tecnología. Se organiza en seis áreas: práctica de recuperación, evaluación formativa, retroalimentación, cuestionamiento, explicaciones y modelado, y metacognición. Funciona como caja de herramientas para docentes que quieren decidir con criterio pedagógico antes de incorporar tecnología.",
+  "claves": [
+   "Profesorado",
+   "Metodologías activas",
+   "Evaluación formativa",
+   "Pensamiento crítico",
+   "Herramientas de IA",
+   "Investigación educativa"
+  ],
+  "tema": "aula",
+  "procedencia": [],
+  "veredicto": "guardar",
+  "licencia": "CC BY-NC-ND 4.0",
+  "evidencia": "© Mark Anderson 2026 — CC BY NC ND (icono en la portada); en la web: «La guía: CC BY-NC-ND 4.0»",
+  "donde": "documento, portada; https://pedagogyfirst.ictevangelist.com/",
+  "url_oficial": "https://pedagogyfirst.ictevangelist.com/",
+  "confianza": "alta",
+  "nota": "Se confirma que la web es además un recurso vivo (companion); el libro es el PDF. Las infografías llevan CC BY-NC-SA 4.0.",
+  "almacen": "biblioteca-pdf"
+ },
+ {
+  "id": 52981,
+  "llegada": "2026-09-23",
+  "mb": 1.7,
+  "titulo": "Artificial intelligence and children's rights: A narrative review of the evidence",
+  "corto": "AI and children's rights",
+  "autor": "Smera Jayadeva y Sonia Livingstone (Digital Futures for Children centre, LSE)",
+  "firma": "Jayadeva y Livingstone",
+  "anyo": 2026,
+  "idioma": "en",
+  "resumen": "Revisión narrativa de la investigación internacional sobre la IA y los derechos de la infancia, organizada según los once temas de la Declaración conjunta de 2025 sobre IA y derechos del niño. Recoge daños y buenas prácticas en gobernanza, seguridad, protección de datos, no discriminación, participación y educación, y señala los vacíos de evidencia. Útil para quien decide políticas y para docentes.",
+  "claves": [
+   "Ética de la IA",
+   "Protección de datos",
+   "Sesgos",
+   "Inclusión y equidad",
+   "Políticas educativas",
+   "Investigación educativa",
+   "Revisión de la literatura"
+  ],
+  "tema": "etica",
+  "procedencia": [],
+  "veredicto": "guardar",
+  "licencia": "CC BY-NC",
+  "evidencia": "Creative Commons licence (CC BY-NC)",
+  "donde": "documento, p. 126 (última página); LSE Research Online: CC BY-NC 4.0",
+  "url_oficial": "https://researchonline.lse.ac.uk/id/eprint/140815/",
+  "confianza": "alta",
+  "nota": "El mensaje solo trae un resumen traducido y el enlace a la página del centro; el informe completo tiene 126 páginas.",
   "almacen": "biblioteca-pdf"
  },
  {
@@ -405,6 +684,44 @@
   "almacen": "biblioteca-pdf"
  },
  {
+  "id": 52166,
+  "llegada": "2026-09-06",
+  "titulo": "APA expert report on children’s and adolescents’ learning with educational technology",
+  "corto": "APA report: learning with ed tech",
+  "autor": "Nicole Barnes et al., American Psychological Association",
+  "firma": "Barnes et al. (APA)",
+  "anyo": 2026,
+  "idioma": "en",
+  "resumen": "Informe de personas expertas de la American Psychological Association que sintetiza la evidencia sobre tecnología educativa con estudiantes de 5 a 18 años y formula diez recomendaciones. Prioriza el aprendizaje duradero frente al rendimiento inmediato o la participación, aconseja cautela con las herramientas generativas, y subraya la accesibilidad, la privacidad, la implicación adulta y el apoyo institucional.",
+  "claves": [
+   "Educación primaria",
+   "Educación secundaria",
+   "Bachillerato",
+   "IA generativa",
+   "Contenidos educativos digitales",
+   "Investigación educativa",
+   "Políticas educativas"
+  ],
+  "tema": "estudios",
+  "procedencia": [],
+  "veredicto": "solo_enlace",
+  "licencia": "",
+  "evidencia": "No se pudo acceder al informe ni a su aviso de derechos (apa.org bloquea el acceso automático).",
+  "donde": "https://www.apa.org/pubs/reports/children-adolescent-learning-educational-technology",
+  "url_oficial": "https://www.apa.org/pubs/reports/children-adolescent-learning-educational-technology",
+  "confianza": "baja",
+  "nota": "Publicado el 3-9-2026. Sin PDF localizado; ficha de la información del mensaje y de la prensa."
+ },
+ {
+  "id": 52135,
+  "llegada": "2026-09-05",
+  "titulo": "EDUCACIÓN PARA LA ERA DE LA INTELIGENCIA ARTIFICIAL",
+  "duplicado_de": 34251,
+  "veredicto": "solo_enlace",
+  "licencia": "",
+  "nota": "Repetido: otra aportación del mismo documento."
+ },
+ {
   "id": 50953,
   "llegada": "2026-08-05",
   "archivo": "ResponsibleAssessmentintheAIEra_StanfordAcceleratorforLearning.pdf",
@@ -465,6 +782,15 @@
   "confianza": "media",
   "nota": "El PDF dice reproducción no comercial citando la fuente; la ficha del repositorio indica CC BY-NC 3.0 IGO (dato visto en resultado de búsqueda; la ficha devolvió 403 al abrirla). Ambas coinciden en lo esencial.",
   "almacen": "biblioteca-pdf"
+ },
+ {
+  "id": 50894,
+  "llegada": "2026-08-02",
+  "titulo": "EL TIEMPO FRENTE A LA PANTALLA EN LA EDUCACIÓN INFANTIL: EQUILIBRAR LA BALANZA DIGITAL",
+  "duplicado_de": 50895,
+  "veredicto": "solo_enlace",
+  "licencia": "",
+  "nota": "Repetido: otra aportación del mismo documento."
  },
  {
   "id": 50884,
@@ -533,6 +859,15 @@
   "almacen": "biblioteca-pdf"
  },
  {
+  "id": 50331,
+  "llegada": "2026-07-14",
+  "titulo": "📘 INTEF publica la versión 3.0 de las «Orientaciones sobre el uso de herramientas digitales en el ámbito educativo desde la perspectiva de la protección de datos»",
+  "duplicado_de": 50332,
+  "veredicto": "solo_enlace",
+  "licencia": "",
+  "nota": "Repetido: otra aportación del mismo documento."
+ },
+ {
   "id": 49714,
   "llegada": "2026-06-22",
   "archivo": "AILF_es.pdf",
@@ -567,6 +902,15 @@
   "almacen": "biblioteca-pdf"
  },
  {
+  "id": 49394,
+  "llegada": "2026-06-07",
+  "titulo": "DOCENCIA UNIVERSITARIA EN TRANSFORMACIÓN: METODOLOGÍAS ACTIVAS, INTELIGENCIA ARTIFICIAL Y NUEVAS COMPETENCIAS",
+  "duplicado_de": 49393,
+  "veredicto": "solo_enlace",
+  "licencia": "",
+  "nota": "Repetido: otra aportación del mismo documento."
+ },
+ {
   "id": 49393,
   "llegada": "2026-06-07",
   "archivo": "9788410792753.pdf",
@@ -596,6 +940,15 @@
   "confianza": "media",
   "nota": "El texto dice NoComercial pero enlaza a la URL de by-sa/4.0 (incoherencia del editor). La ficha de Octaedro confirma Reconocimiento-NoComercial 4.0 y es la que se toma. Cualquiera de las dos permite copiar sin cambios.",
   "almacen": "biblioteca-pdf"
+ },
+ {
+  "id": 49392,
+  "llegada": "2026-06-07",
+  "titulo": "Docencia Universitaria en Transformación: metodologías activas, inteligencia artificial y nuevas competencias",
+  "duplicado_de": 49393,
+  "veredicto": "solo_enlace",
+  "licencia": "",
+  "nota": "Repetido: otra aportación del mismo documento."
  },
  {
   "id": 48298,
@@ -712,6 +1065,15 @@
   "duplicado_de": 47002
  },
  {
+  "id": 47003,
+  "llegada": "2026-03-16",
+  "titulo": "**ARTIFICIAL INTELLIGENCE IN SCIENCE EDUCATION: GLOBAL INSIGHTS AND FUTURE DIRECTIONS**",
+  "duplicado_de": 47002,
+  "veredicto": "solo_enlace",
+  "licencia": "",
+  "nota": "Repetido: otra aportación del mismo documento."
+ },
+ {
   "id": 47002,
   "llegada": "2026-03-16",
   "archivo": "Artificial_intelligence_in_science_education_global_insghts_and.pdf",
@@ -741,6 +1103,15 @@
   "confianza": "alta",
   "nota": "Editorial de Disciplinary and Interdisciplinary Science Education Research (Springer Open).",
   "almacen": "biblioteca-pdf"
+ },
+ {
+  "id": 45816,
+  "llegada": "2026-02-10",
+  "titulo": "USER PROFILES AND PERCEPTIONS OF ARTIFICIAL INTELLIGENCE IN HIGHER EDUCATION PHYSICS",
+  "duplicado_de": 45815,
+  "veredicto": "solo_enlace",
+  "licencia": "",
+  "nota": "Repetido: otra aportación del mismo documento."
  },
  {
   "id": 45815,
@@ -836,6 +1207,15 @@
   "nota": "Ni el PDF ni Crossref muestran licencia Creative Commons (solo la de minería de datos de T&F). La página de tandfonline devolvió 403, así que no se pudo ver si hay opción de acceso abierto; si la hubiera, el PDF llevaría la nota CC, que no tiene."
  },
  {
+  "id": 45359,
+  "llegada": "2026-02-05",
+  "titulo": "TRANSFORMING SCIENCE TEACHER EDUCATION IN THE ERA OF GENERATIVE ARTIFICIAL INTELLIGENCE: GLOBAL PERSPECTIVES",
+  "duplicado_de": 45360,
+  "veredicto": "solo_enlace",
+  "licencia": "",
+  "nota": "Repetido: otra aportación del mismo documento."
+ },
+ {
   "id": 44714,
   "llegada": "2026-01-24",
   "archivo": "El_mapa_docente_de_la_inteligencia_artificial.m4a",
@@ -911,6 +1291,15 @@
   "donde": "ficha y documento",
   "confianza": "alta",
   "almacen": "biblioteca-pdf"
+ },
+ {
+  "id": 44219,
+  "llegada": "2026-01-10",
+  "titulo": "UN MODELO DE IA AGENTICA PARA LA GESTION INTEGRAL DEL ABSENTISMO ESCOLAR",
+  "duplicado_de": 44218,
+  "veredicto": "solo_enlace",
+  "licencia": "",
+  "nota": "Repetido: otra aportación del mismo documento."
  },
  {
   "id": 44218,
@@ -1069,6 +1458,15 @@
   "almacen": "biblioteca-pdf"
  },
  {
+  "id": 43774,
+  "llegada": "2025-12-22",
+  "titulo": "INTEGRATING GENERATIVE ARTIFICIAL INTELLIGENCE IN K-12 EDUCATION: EXAMINING TEACHERS’ PREPAREDNESS, PRACTICES, AND BARRIERS",
+  "duplicado_de": 43775,
+  "veredicto": "solo_enlace",
+  "licencia": "",
+  "nota": "Repetido: otra aportación del mismo documento."
+ },
+ {
   "id": 43741,
   "llegada": "2025-12-20",
   "archivo": "JRC144345_01.pdf",
@@ -1099,6 +1497,15 @@
   "confianza": "alta",
   "nota": "La ficha del repositorio JRC no muestra licencia y trae avisos genéricos contradictorios («solo visible a nivel de la Comisión»), pero el PDF es explícito. Las fotos o elementos de terceros pueden requerir permiso aparte («unless otherwise noted»).",
   "almacen": "biblioteca-pdf"
+ },
+ {
+  "id": 43740,
+  "llegada": "2025-12-20",
+  "titulo": "GENERATIVE ARTIFICIAL INTELLIGENCE IN SECONDARY EDUCATION: USES AND PERCEPTIONS FROM THE PERSPECTIVE OF EARLY ADOPTERS ACROSS FIVE EU MEMBER STATES",
+  "duplicado_de": 43741,
+  "veredicto": "solo_enlace",
+  "licencia": "",
+  "nota": "Repetido: otra aportación del mismo documento."
  },
  {
   "id": 43421,
@@ -1180,6 +1587,24 @@
   "almacen": "biblioteca-pdf"
  },
  {
+  "id": 43071,
+  "llegada": "2025-12-01",
+  "titulo": "Testear la inteligencia artificial para el bien común. Guía práctica de Red Teaming",
+  "duplicado_de": 43072,
+  "veredicto": "solo_enlace",
+  "licencia": "",
+  "nota": "Repetido: otra aportación del mismo documento."
+ },
+ {
+  "id": 42901,
+  "llegada": "2025-11-27",
+  "titulo": "DIGCOMP 3.0: EUROPEAN DIGITAL COMPETENCE FRAMEWORK - FIFTH EDITION",
+  "duplicado_de": 42900,
+  "veredicto": "solo_enlace",
+  "licencia": "",
+  "nota": "Repetido: otra aportación del mismo documento."
+ },
+ {
   "id": 42900,
   "llegada": "2025-11-27",
   "archivo": "JRC144121_01.pdf",
@@ -1242,6 +1667,15 @@
   "almacen": "biblioteca-pdf"
  },
  {
+  "id": 41430,
+  "llegada": "2025-10-27",
+  "titulo": "https://www.linkedin.com/posts/alextaya_el-arte-del-prompt-educativo-con-chatgpt-activity-7384005060193722368-lKcF?utm_source=social_share_send&utm_medium=android_app&rcm=ACoAAAoot_gBsUCmtTBrbTQ3BpH7p",
+  "duplicado_de": 44023,
+  "veredicto": "solo_enlace",
+  "licencia": "",
+  "nota": "Repetido: otra aportación del mismo documento."
+ },
+ {
   "id": 40778,
   "llegada": "2025-10-20",
   "archivo": "Guía cómo citar IA con APA. Actualización 2025-2.pdf",
@@ -1301,6 +1735,46 @@
   "nota": "Documento sin créditos ni web; autoría solo por el nombre que aparece en la portada."
  },
  {
+  "id": 40030,
+  "llegada": "2025-10-12",
+  "mb": 2.9,
+  "titulo": "Llibre blanc sobre la Intel·ligència Artificial aplicada a l'Educació i també a la Llengua",
+  "corto": "Llibre blanc IA, Educació i Llengua",
+  "autor": "CIDAI (Centre of Innovation for Data Tech and Artificial Intelligence)",
+  "firma": "CIDAI",
+  "anyo": 2023,
+  "idioma": "ca",
+  "resumen": "Libro blanco del centro catalán CIDAI sobre cómo la inteligencia artificial puede responder a los retos del sector educativo y de la lengua catalana. Describe el sector y sus tendencias, analiza la IA como factor de transformación, estudia su situación en Cataluña y recoge casos de uso. Útil para administraciones, centros y responsables de políticas educativas y lingüísticas.",
+  "claves": [
+   "Políticas educativas",
+   "Administraciones educativas",
+   "Herramientas de IA",
+   "IA generativa",
+   "Futuro del trabajo"
+  ],
+  "tema": "futuro",
+  "procedencia": [
+   "cataluna"
+  ],
+  "veredicto": "guardar",
+  "licencia": "CC BY-NC-SA 4.0",
+  "evidencia": "Drets reservats. Aquest treball està disponible sota la llicencia Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0).",
+  "donde": "documento, p. 2",
+  "url_oficial": "https://cidai.eu/es/libros-blancos/libro-blanco-sobre-la-inteligencia-artificial-aplicada-a-la-educacion-y-la-lengua/",
+  "confianza": "alta",
+  "nota": "El mensaje enlaza la colección de nueve libros blancos de CIDAI (https://cidai.eu/es/libros-blancos/); se ha elegido el de educación y lengua por ser el relacionado con el grupo. Los demás (logística, industria, energía, agua, ciberseguridad, agroalimentario, industrias creativas, salud) no son educativos. La licencia está comprobada solo en este; el PDF está en catalán.",
+  "almacen": "biblioteca-pdf"
+ },
+ {
+  "id": 38878,
+  "llegada": "2025-09-26",
+  "titulo": "LEVERAGING ARTIFICIAL INTELLIGENCE TO SUPPORT STUDENTS WITH SPECIAL EDUCATION NEEDS",
+  "duplicado_de": 38877,
+  "veredicto": "solo_enlace",
+  "licencia": "",
+  "nota": "Repetido: otra aportación del mismo documento."
+ },
+ {
   "id": 38877,
   "llegada": "2025-09-26",
   "archivo": "ai_support_special_needs.pdf",
@@ -1333,6 +1807,15 @@
   "almacen": "biblioteca-pdf"
  },
  {
+  "id": 38071,
+  "llegada": "2025-09-12",
+  "titulo": "PROMPTS SOCRATICOS: UNA PROPUESTA DE USO PEDAGOGICO EN UN CURSO DE FILOSOFIA DEL DERECHO",
+  "duplicado_de": 38070,
+  "veredicto": "solo_enlace",
+  "licencia": "",
+  "nota": "Repetido: otra aportación del mismo documento."
+ },
+ {
   "id": 38070,
   "llegada": "2025-09-12",
   "archivo": "benfeld+(1).pdf",
@@ -1361,6 +1844,65 @@
   "confianza": "alta",
   "nota": "La ficha de la revista (revistas.uchile.cl) no se pudo abrir (bloqueo anti-robots). El PDF dice «de este artículo», así que se refiere a él.",
   "almacen": "biblioteca-pdf"
+ },
+ {
+  "id": 37884,
+  "llegada": "2025-09-09",
+  "mb": 3.8,
+  "titulo": "Teaching for Tomorrow: Unlocking Six Weeks a Year With AI",
+  "corto": "Teaching for Tomorrow: AI y docentes",
+  "autor": "Walton Family Foundation y Gallup",
+  "firma": "Walton Foundation y Gallup",
+  "anyo": 2025,
+  "idioma": "en",
+  "resumen": "Informe basado en una encuesta a 2.232 docentes de educación obligatoria de Estados Unidos sobre el uso de herramientas de IA en su trabajo. Cuantifica el ahorro de tiempo del profesorado que las usa cada semana, la mejora percibida en materiales, evaluaciones y retroalimentación, y las dudas sobre el efecto en el alumnado. Subraya el papel de las políticas de centro y de la formación.",
+  "claves": [
+   "Profesorado",
+   "Herramientas de IA",
+   "IA generativa",
+   "Investigación educativa",
+   "Políticas educativas",
+   "Educación primaria",
+   "Educación secundaria"
+  ],
+  "tema": "estudios",
+  "procedencia": [],
+  "veredicto": "solo_enlace",
+  "licencia": "",
+  "evidencia": "may be downloaded and/or copied provided that all copies retain the copyright... No changes may be made to this document without the express written permission of Gallup, Inc.",
+  "donde": "documento, p. 2",
+  "url_oficial": "https://www.gallup.com/analytics/659819/k-12-teacher-research.aspx",
+  "confianza": "alta",
+  "nota": "La página de Gallup enlazada en el mensaje ahora muestra otro informe (2026); el PDF de 2025 está en la web de la Walton Family Foundation. Permite copiar sin cambios pero no es una licencia abierta."
+ },
+ {
+  "id": 37673,
+  "llegada": "2025-09-05",
+  "mb": 7.3,
+  "titulo": "La inteligencia artificial en el sistema educativo",
+  "corto": "La IA en el sistema educativo",
+  "autor": "Ismael Sanz (coord.); Funcas",
+  "firma": "Sanz (coord.), Funcas",
+  "anyo": 2025,
+  "idioma": "es",
+  "resumen": "Número monográfico de Papeles de Economía Española (n.º 184) sobre la IA en la educación. Reúne estudios sobre tutores individualizados, función docente, IA generativa frente a pruebas como PISA, desinformación adolescente, preparación de los centros, uso en la universidad y primas salariales de las competencias en IA. Dirigido a docentes, investigadores y responsables de políticas educativas.",
+  "claves": [
+   "IA generativa",
+   "Tutoría con IA",
+   "Políticas educativas",
+   "Desinformación",
+   "Universidad",
+   "Futuro del trabajo"
+  ],
+  "tema": "estudios",
+  "procedencia": [],
+  "veredicto": "solo_enlace",
+  "licencia": "Todos los derechos reservados (versión digital gratuita)",
+  "evidencia": "© Funcas. Todos los derechos reservados. Queda prohibida la reproducción total o parcial de esta publicación",
+  "donde": "documento, p. 2",
+  "url_oficial": "https://www.funcas.es/revista/la-inteligencia-artificial-en-el-sistema-educativo/",
+  "confianza": "alta",
+  "nota": ""
  },
  {
   "id": 37465,
@@ -1447,6 +1989,15 @@
   "almacen": "biblioteca-pdf"
  },
  {
+  "id": 37423,
+  "llegada": "2025-09-01",
+  "titulo": "El informe AI and the Future of Education: Disruptions, Dilemmas and Directions (UNESCO, 2025) reúne 21 contribuciones de expertos internacionales que exploran el impacto de la inteligencia artificial",
+  "duplicado_de": 44069,
+  "veredicto": "solo_enlace",
+  "licencia": "",
+  "nota": "Repetido: otra aportación del mismo documento."
+ },
+ {
   "id": 36906,
   "llegada": "2025-08-26",
   "archivo": "Marco de competencies docentes en materia de Ia 2025.pdf",
@@ -1480,6 +2031,15 @@
   "almacen": "biblioteca-pdf"
  },
  {
+  "id": 36905,
+  "llegada": "2025-08-26",
+  "titulo": "AI COMPETENCY FRAMEWORK FOR TEACHERS",
+  "duplicado_de": 36906,
+  "veredicto": "solo_enlace",
+  "licencia": "",
+  "nota": "Repetido: otra aportación del mismo documento."
+ },
+ {
   "id": 36208,
   "llegada": "2025-08-15",
   "archivo": "Guía_sobre_el_futuro_de_la_enseñanza_de_las_Ciencias_de_la_Computación.pdf",
@@ -1510,6 +2070,24 @@
   "almacen": "biblioteca-pdf"
  },
  {
+  "id": 36207,
+  "llegada": "2025-08-15",
+  "titulo": "Ahora en castellano! \"Guía sobre el futuro de la enseñanza de Ciencias de la Computación en la era de la IA\"",
+  "duplicado_de": 36208,
+  "veredicto": "solo_enlace",
+  "licencia": "",
+  "nota": "Repetido: otra aportación del mismo documento."
+ },
+ {
+  "id": 36039,
+  "llegada": "2025-08-13",
+  "titulo": "GUÍA SOBRE LA UTILIZACIÓN DE LA IA EN EDUCACIÓN INFANTIL Y PRIMARIA",
+  "duplicado_de": 36038,
+  "veredicto": "solo_enlace",
+  "licencia": "",
+  "nota": "Repetido: otra aportación del mismo documento."
+ },
+ {
   "id": 36038,
   "llegada": "2025-08-13",
   "archivo": "Guia_IA_infantil_y_primaria.pdf",
@@ -1538,6 +2116,15 @@
   "url_oficial": "http://www.tecnologiaseducativas.es/",
   "confianza": "media",
   "nota": "El PDF no lleva licencia; el aviso de derechos reservados es el de la web del autor, no el de la guía en concreto. Sin licencia abierta en ningún sitio. Sin año."
+ },
+ {
+  "id": 35967,
+  "llegada": "2025-08-12",
+  "titulo": "CURSO SOBRE TECNOLOGÍAS INTELIGENTES EN LA EDUCACIÓN",
+  "duplicado_de": 35966,
+  "veredicto": "solo_enlace",
+  "licencia": "",
+  "nota": "Repetido: otra aportación del mismo documento."
  },
  {
   "id": 35966,
@@ -1594,6 +2181,42 @@
   "url_oficial": "https://www.quill.org/ethical_ai",
   "confianza": "alta",
   "nota": "El texto local del PDF está vacío (PDF de imágenes) y el PDF de 10 MB no se pudo leer; la página de Quill enlaza el playbook por DocSend, sin licencia visible. Si el PDF no lleva licencia, sería solo_enlace por defecto. Conviene mirar sus primeras páginas a mano."
+ },
+ {
+  "id": 34673,
+  "llegada": "2025-08-01",
+  "titulo": "BEYOND EFFICIENCY: EMPIRICAL INSIGHTS ON GENERATIVE AI'S IMPACT ON COGNITION, METACOGNITION AND EPISTEMIC AGENCY IN LEARNING  ",
+  "duplicado_de": 34668,
+  "veredicto": "solo_enlace",
+  "licencia": "",
+  "nota": "Repetido: otra aportación del mismo documento."
+ },
+ {
+  "id": 34668,
+  "llegada": "2025-08-01",
+  "titulo": "Beyond efficiency: Empirical insights on generative AI's impact on cognition, metacognition and epistemic agency in learning",
+  "corto": "Beyond efficiency: GenAI y cognición",
+  "autor": "Lixiang Yan, Viktoria Pammer-Schindler, Caitlin Mills, Andy Nguyen y Dragan Gašević",
+  "firma": "Yan et al.",
+  "anyo": 2025,
+  "idioma": "en",
+  "resumen": "Editorial de un número especial del British Journal of Educational Technology sobre el impacto de la IA generativa en el aprendizaje más allá de la eficiencia. Reúne evidencias empíricas sobre cómo afecta a la cognición, la metacognición y la agencia epistémica de quien aprende. Dirigido a investigación y docencia universitaria interesadas en los riesgos y beneficios cognitivos de la IA.",
+  "claves": [
+   "IA generativa",
+   "Pensamiento crítico",
+   "Investigación educativa",
+   "Publicación científica",
+   "Universidad"
+  ],
+  "tema": "estudios",
+  "procedencia": [],
+  "veredicto": "solo_enlace",
+  "licencia": "",
+  "evidencia": "© 2025 British Educational Research Association; no consta acceso abierto",
+  "donde": "https://bera-journals.onlinelibrary.wiley.com/doi/abs/10.1111/bjet.70000",
+  "url_oficial": "https://bera-journals.onlinelibrary.wiley.com/doi/10.1111/bjet.70000",
+  "confianza": "media",
+  "nota": "Wiley devuelve 403 a las descargas automáticas; la ausencia de licencia abierta se dedujo de los registros de Wiley y de repositorios institucionales. Es un editorial (BJET 56(5), pp. 1675-1685)."
  },
  {
   "id": 34388,
@@ -1659,6 +2282,15 @@
   "almacen": "biblioteca-pdf"
  },
  {
+  "id": 34283,
+  "llegada": "2025-07-23",
+  "titulo": "**INTELIGENCIA ARTIFICIAL GENERATIVA: ENFOQUES PRÁCTICOS PARA DOCENTES**",
+  "duplicado_de": 34281,
+  "veredicto": "solo_enlace",
+  "licencia": "",
+  "nota": "Repetido: otra aportación del mismo documento."
+ },
+ {
   "id": 34281,
   "llegada": "2025-07-23",
   "archivo": "Edu-Book-IA-Generativa.pdf",
@@ -1690,6 +2322,15 @@
   "almacen": "biblioteca-pdf"
  },
  {
+  "id": 34253,
+  "llegada": "2025-07-23",
+  "titulo": "EDUCACIÓN PARA LA ERA DE LA INTELIGENCIA ARTIFICIAL",
+  "duplicado_de": 34251,
+  "veredicto": "solo_enlace",
+  "licencia": "",
+  "nota": "Repetido: otra aportación del mismo documento."
+ },
+ {
   "id": 34251,
   "llegada": "2025-07-23",
   "archivo": "educacaoIA_espanhol_completo-1.pdf",
@@ -1718,6 +2359,15 @@
   "url_oficial": "https://www.fundacionsantillana.com/wp-content/uploads/2025/06/educacaoIA_espanhol_completo-1.pdf",
   "confianza": "alta",
   "nota": "La edición original en inglés es © 2024 The Center for Curriculum Redesign. La web no muestra ninguna licencia abierta."
+ },
+ {
+  "id": 34243,
+  "llegada": "2025-07-22",
+  "titulo": "**PLAN DIGITAL DOCENTE VOL. 2**",
+  "duplicado_de": 34241,
+  "veredicto": "solo_enlace",
+  "licencia": "",
+  "nota": "Repetido: otra aportación del mismo documento."
  },
  {
   "id": 34241,
@@ -1831,6 +2481,15 @@
   "almacen": "biblioteca-pdf"
  },
  {
+  "id": 33820,
+  "llegada": "2025-07-14",
+  "titulo": "Ficha bibliográfica:",
+  "duplicado_de": 33818,
+  "veredicto": "solo_enlace",
+  "licencia": "",
+  "nota": "Repetido: otra aportación del mismo documento."
+ },
+ {
   "id": 33818,
   "llegada": "2025-07-14",
   "archivo": "AILitFramework_ReviewDraft.pdf",
@@ -1897,6 +2556,65 @@
   "nota": "El PDF no lleva licencia. En arXiv va con la licencia no exclusiva de arXiv, que no permite redistribuir. Es producto de un contrato de la Comisión Europea (EACEA): podría aplicarse la reutilización UE, pero no lo he podido confirmar. Habría que consultarlo a la Comisión o enlazar."
  },
  {
+  "id": 32578,
+  "llegada": "2025-06-28",
+  "titulo": "La intel·ligència artificial en la gestió de la informació (Item, núm. 78)",
+  "corto": "Item 78: IA i gestió de la informació",
+  "autor": "Col·legi Oficial de Bibliotecaris i Documentalistes de Catalunya (COBDC); varios autores",
+  "firma": "COBDC (Item 78)",
+  "anyo": 2025,
+  "idioma": "ca",
+  "resumen": "Número monográfico de la revista Item, de biblioteconomía y documentación, dedicado a la inteligencia artificial. Reúne artículos sobre una introducción de bolsillo a la IA, la confianza en ella, su uso en empresas, la ética en bibliotecas, el impacto ambiental y el cambio de rol de los profesionales de la documentación, además de experiencias y una caja de herramientas.",
+  "claves": [
+   "IA generativa",
+   "Ética de la IA",
+   "Alfabetización en IA",
+   "Futuro del trabajo",
+   "Herramientas de IA"
+  ],
+  "tema": "estudios",
+  "procedencia": [],
+  "veredicto": "solo_enlace",
+  "licencia": "",
+  "evidencia": "No se pudo comprobar: raco.cat devolvió 403.",
+  "donde": "https://raco.cat/index.php/Item/issue/view/32491",
+  "url_oficial": "https://raco.cat/index.php/Item/issue/view/32491",
+  "confianza": "baja",
+  "nota": "Es un número de revista con varios artículos; cada uno puede tener licencia distinta. Autoría de la entidad editora supuesta."
+ },
+ {
+  "id": 31801,
+  "llegada": "2025-06-18",
+  "titulo": "Generative AI Outlook Report: Exploring the Intersection of Technology, Society and Policy",
+  "corto": "Generative AI Outlook Report",
+  "autor": "Joint Research Centre (JRC), Comisión Europea",
+  "firma": "JRC, Comisión Europea",
+  "anyo": 2025,
+  "idioma": "en",
+  "resumen": "Informe de perspectivas del JRC sobre la IA generativa en la Unión Europea. Repasa los aspectos tecnológicos, las implicaciones económicas y los impactos sociales, los riesgos (desinformación, sesgos, empleo, privacidad), el marco regulatorio como el Reglamento de IA y varios sectores, entre ellos la educación y la formación profesional. Orienta a responsables políticos, educadores e innovadores.",
+  "claves": [
+   "IA generativa",
+   "Políticas educativas",
+   "Reglamento europeo de IA",
+   "Futuro del trabajo",
+   "Formación profesional",
+   "Desinformación",
+   "Sesgos"
+  ],
+  "tema": "estudios",
+  "procedencia": [
+   "ue"
+  ],
+  "veredicto": "solo_enlace",
+  "licencia": "CC BY 4.0 (Decisión 2011/833/UE de reutilización)",
+  "evidencia": "Unless otherwise noted, the reuse of this document is authorised under the Creative Commons Attribution 4.0 International (CC BY 4.0) licence",
+  "donde": "documento (copia del PDF oficial en coit.es), página de créditos; EUR 40337, DOI 10.2760/1109679",
+  "url_oficial": "https://publications.jrc.ec.europa.eu/repository/handle/JRC142598",
+  "confianza": "media",
+  "nota": "No se pudo bajar el PDF oficial: el servidor del JRC rechaza las descargas automáticas (PDF oficial: https://publications.jrc.ec.europa.eu/repository/bitstream/JRC142598/JRC142598_01.pdf). La licencia se leyó en una copia en coit.es. La página del repositorio muestra avisos contradictorios. El mensaje es un resumen de LinkedIn; el documento es el informe del JRC. Su licencia permite guardarlo, pero el servidor del JRC rechaza las descargas automáticas.",
+  "no_descargable": true
+ },
+ {
   "id": 31717,
   "llegada": "2025-06-17",
   "archivo": "978-65-5360-555-8.pdf",
@@ -1926,6 +2644,34 @@
   "confianza": "media",
   "nota": "Editora Científica Digital añade: «É proibida a catalogação em plataformas com acesso restrito e/ou com fins comerciais». Una biblioteca abierta y gratuita cumple, pero conviene respetarlo. No se abrió la ficha del DOI.",
   "almacen": "biblioteca-pdf"
+ },
+ {
+  "id": 31646,
+  "llegada": "2025-06-15",
+  "mb": 0.4,
+  "titulo": "Empfehlungen für eine veränderte Lern- und Prüfungskultur. Plädoyer für mutige Entscheidungen",
+  "corto": "Empfehlungen: Lern- und Prüfungskultur",
+  "autor": "Martina Diedrich, Kai Maaz, Renato Albustin, Silvia-Iris Beutel, Désirée Burba, Günter Klein, Vittorio Lazaridis, Birgit Pikowsky, Elke Schott, Anne Sliwka y Thomas Wehr (Bertelsmann Stiftung)",
+  "firma": "Diedrich, Maaz et al.",
+  "anyo": 2025,
+  "idioma": "de",
+  "resumen": "Documento breve de once personas expertas de ministerios de educación, institutos regionales y universidades alemanas, publicado por la Fundación Bertelsmann. Propone recomendaciones para renovar la cultura de aprendizaje y la de evaluación de las escuelas, uniendo ambos procesos, y pide a los responsables educativos que tomen decisiones audaces. Sirve a equipos directivos y administraciones educativas.",
+  "claves": [
+   "Evaluación",
+   "Evaluación formativa",
+   "Políticas educativas",
+   "Administraciones educativas",
+   "Equipos directivos"
+  ],
+  "tema": "evaluacion",
+  "procedencia": [],
+  "veredicto": "solo_enlace",
+  "licencia": "",
+  "evidencia": "© Bertelsmann Stiftung, Gütersloh, Juni 2025 (sin licencia abierta)",
+  "donde": "documento, p. 2",
+  "url_oficial": "https://www.bertelsmann-stiftung.de/de/publikationen/publikation/did/empfehlungen-fuer-eine-veraenderte-lern-und-pruefungskultur",
+  "confianza": "alta",
+  "nota": "Es el original alemán; la ficha 31644 es la versión en castellano del mismo documento (que usa este mismo enlace), así que se trata como documento distinto. Existe además una versión en inglés en la web de la fundación."
  },
  {
   "id": 31644,
@@ -1988,6 +2734,33 @@
   "confianza": "alta",
   "nota": "Existe una actualización de 2026 (intef.es/…_Actualizacion_2026.pdf) que no he revisado; el documento del grupo es el de 2025.",
   "almacen": "biblioteca-pdf"
+ },
+ {
+  "id": 30892,
+  "llegada": "2025-06-07",
+  "titulo": "De googlear con la IA al diálogo mediado",
+  "corto": "De googlear con la IA al diálogo",
+  "autor": "Carlos Bravo Reyes y estudiantes de Tecnología Educativa (Ciencias de la Educación, Bolivia)",
+  "firma": "Bravo Reyes",
+  "anyo": 2025,
+  "idioma": "es",
+  "resumen": "Libro multimedia, con canciones, diálogos y resúmenes de capítulos, elaborado con estudiantes de Ciencias de la Educación en Bolivia con ayuda de varias herramientas de IA. Propone pasar de usar la IA como un buscador a dialogar con ella con intención educativa, contrastar sus respuestas y emplearla como extensión del juicio docente, no como sustituto.",
+  "claves": [
+   "IA generativa",
+   "Profesorado",
+   "Aprendizaje personalizado",
+   "Pensamiento crítico",
+   "Herramientas de IA"
+  ],
+  "tema": "aula",
+  "procedencia": [],
+  "veredicto": "solo_enlace",
+  "licencia": "",
+  "evidencia": "El archivo de Drive no muestra licencia ni autoría visibles.",
+  "donde": "https://drive.google.com/file/d/1V37lke1aUbrbuGoVHMuxoyyJ8QF2mv_l/view",
+  "url_oficial": "https://drive.google.com/file/d/1V37lke1aUbrbuGoVHMuxoyyJ8QF2mv_l/view?usp=sharing",
+  "confianza": "baja",
+  "nota": "Ficha hecha solo con el mensaje; el enlace (bit.ly/googlear-a-la-ia) lleva a un PDF en Drive que no se pudo abrir. Autoría de estudiantes supuesta por el mensaje."
  },
  {
   "id": 30282,
@@ -2055,6 +2828,15 @@
   "almacen": "biblioteca-pdf"
  },
  {
+  "id": 30122,
+  "llegada": "2025-05-27",
+  "titulo": "EXPLAINABLE AI IN EDUCATION: FOSTERING HUMAN OVERSIGHT AND SHARED RESPONSIBILITY",
+  "duplicado_de": 30123,
+  "veredicto": "solo_enlace",
+  "licencia": "",
+  "nota": "Repetido: otra aportación del mismo documento."
+ },
+ {
   "id": 29378,
   "llegada": "2025-05-16",
   "archivo": "Doc.-basico-2023-v2-WEB.pdf",
@@ -2115,6 +2897,24 @@
   "almacen": "biblioteca-pdf"
  },
  {
+  "id": 29299,
+  "llegada": "2025-05-15",
+  "titulo": "INTELIGENCIA ARTIFICIAL GENERATIVA. BUENAS PRÁCTICAS DOCENTES EN EDUCACIÓN SUPERIOR",
+  "duplicado_de": 29300,
+  "veredicto": "solo_enlace",
+  "licencia": "",
+  "nota": "Repetido: otra aportación del mismo documento."
+ },
+ {
+  "id": 29252,
+  "llegada": "2025-05-14",
+  "titulo": "POLIMATAS: EL PERFIL ANTIDISCIPLINARIO DEL TRABAJADOR DEL FUTURO",
+  "duplicado_de": 29378,
+  "veredicto": "solo_enlace",
+  "licencia": "",
+  "nota": "Repetido: otra aportación del mismo documento."
+ },
+ {
   "id": 29224,
   "llegada": "2025-05-13",
   "archivo": "AOSMA34_FINAL.pdf",
@@ -2168,6 +2968,15 @@
   "donde": "documento (sin mención)",
   "confianza": "media",
   "nota": "No se encontró web de origen ni ficha. Documento de 2 páginas sin licencia."
+ },
+ {
+  "id": 28726,
+  "llegada": "2025-05-08",
+  "titulo": "LA IA COMO ALIADA PEDAGÓGICA TRANSFORMADORA",
+  "duplicado_de": 28727,
+  "veredicto": "solo_enlace",
+  "licencia": "",
+  "nota": "Repetido: otra aportación del mismo documento."
  },
  {
   "id": 28713,
@@ -2285,6 +3094,33 @@
   "nota": "No se encontró web de origen ni ficha."
  },
  {
+  "id": 26691,
+  "llegada": "2025-04-10",
+  "mb": 4.1,
+  "titulo": "Inteligencia artificial: transformación, retos y prospectiva social",
+  "corto": "IA, retos y prospectiva social",
+  "autor": "José Antonio García Macías, Isaac de Jesús Palazuelos Rojo y Diego Alfredo Pérez Rivas (coords.)",
+  "firma": "García Macías et al.",
+  "anyo": 2024,
+  "idioma": "es",
+  "resumen": "Obra colectiva que reflexiona sobre el impacto social de la inteligencia artificial desde cuatro miradas: filosófica, social, educativa y científica. Reúne propuestas sobre IA indígena, inclusión, aplicaciones en salud y agricultura, y desafíos éticos y regulatorios. Resulta útil para docentes y personas investigadoras que busquen enfoques críticos y contextualizados, con especial atención al contexto latinoamericano.",
+  "claves": [
+   "Ética de la IA",
+   "Inclusión y equidad",
+   "Normativa",
+   "Políticas educativas"
+  ],
+  "tema": "etica",
+  "procedencia": [],
+  "veredicto": "solo_enlace",
+  "licencia": "Todos los derechos reservados",
+  "evidencia": "D. R. © copyright 2024 ... Se prohíbe la reproducción, el registro o la transmisión parcial o total de esta [obra] ... sin permiso previo, por escrito, del titular de los derechos.",
+  "donde": "documento, créditos",
+  "url_oficial": "https://astraeditorialshop.com/archivo-doi/inteligencia-artificial-transformacion-retos/",
+  "confianza": "alta",
+  "nota": ""
+ },
+ {
   "id": 26656,
   "llegada": "2025-04-10",
   "archivo": "2501.08292v1.pdf",
@@ -2370,6 +3206,46 @@
   "nota": "Presentación en diapositivas sin año ni créditos claros; incluye capturas y material de terceros (OpenAI, Bing, UNESCO). Sin web de origen localizada."
  },
  {
+  "id": 25439,
+  "llegada": "2025-03-26",
+  "titulo": "Si, debe ser demasiado pronto para que el DOI funcione. Te paso la dirección del artículo en la revista: https://revistaseug.ugr.es/index.php/profesorado/article/view/30861",
+  "duplicado_de": 25432,
+  "veredicto": "solo_enlace",
+  "licencia": "",
+  "nota": "Repetido: otra aportación del mismo documento."
+ },
+ {
+  "id": 25432,
+  "llegada": "2025-03-26",
+  "mb": 0.4,
+  "titulo": "Tecno-imaginarios de la Inteligencia Artificial sobre la identidad docente: un estudio exploratorio",
+  "corto": "Tecno-imaginarios de la IA y docencia",
+  "autor": "Laura Fontán de Bedout, Antonio Lovato Sagrado, Amanda Aliende da Matta y Èric Ortega González (Universitat de Barcelona)",
+  "firma": "Fontán de Bedout et al.",
+  "anyo": 2025,
+  "idioma": "es",
+  "resumen": "Artículo exploratorio que entrevista a cinco plataformas de IA generativa (ChatGPT, Bard, Gemini, Perplexity y Claude) para ver cómo representan al profesorado. Las IA le atribuyen un papel central en la formación integral del alumnado y priorizan su vocación y sus competencias personales y sociales, restando peso al dominio de la materia. Invita a cuestionar esos estereotipos en la digitalización educativa.",
+  "claves": [
+   "Profesorado",
+   "IA generativa",
+   "ChatGPT",
+   "Modelos de lenguaje",
+   "Sesgos",
+   "Investigación educativa",
+   "Análisis cualitativo"
+  ],
+  "tema": "estudios",
+  "procedencia": [],
+  "veredicto": "guardar",
+  "licencia": "CC BY-NC-ND 4.0",
+  "evidencia": "cc-by-nc-nd (c) Fontán de Bedout, L. et al., 2025",
+  "donde": "https://diposit.ub.edu/items/e94a8dba-0c11-43d6-b1aa-36aef0bfef87 (repositorio de la UB; el PDF no lleva licencia)",
+  "url_oficial": "https://revistaseug.ugr.es/index.php/profesorado/article/view/30861",
+  "confianza": "media",
+  "nota": "El repositorio DIGIBUG de la UGR indica Atribución-NoComercial 4.0; en ambos casos es Creative Commons abierta. No se pudo abrir la página de la revista (bloqueo Anubis). Hay una ficha en la respuesta del mensaje.",
+  "almacen": "biblioteca-pdf"
+ },
+ {
   "id": 24621,
   "llegada": "2025-03-17",
   "archivo": "FlashApps_Napkin.pdf",
@@ -2426,6 +3302,36 @@
   "confianza": "alta",
   "nota": "Las menciones CC BY-NC-ND del final son de fotos de terceros (Flickr), no del informe. No se abrió la ficha web.",
   "sin_indice": true,
+  "almacen": "biblioteca-pdf"
+ },
+ {
+  "id": 24417,
+  "llegada": "2025-03-15",
+  "mb": 0.2,
+  "titulo": "Inteligencia artificial generativa en la educación universitaria: la urgencia de una perspectiva crítica",
+  "corto": "IA generativa en la universidad",
+  "autor": "Ariel Guersenzvaig, Javier Sánchez-Monedero, Belén Gopegui y Maria Picassó i Piquer",
+  "firma": "Guersenzvaig et al.",
+  "anyo": 2025,
+  "idioma": "es",
+  "resumen": "Artículo académico, aceptado en Daimon Revista Internacional de Filosofía, que examina con espíritu crítico el informe de CRUE Universidades Españolas sobre IA generativa en la educación superior. Cuestiona que su adopción sea inevitable, señala la falta de evidencia científica que respalde sus recomendaciones y reclama un debate más profundo sobre los fines educativos y las implicaciones éticas y sociales. Dirigido a docentes e instituciones universitarias.",
+  "claves": [
+   "Universidad",
+   "Ética de la IA",
+   "IA generativa",
+   "Pensamiento crítico",
+   "Políticas educativas",
+   "Profesorado"
+  ],
+  "tema": "etica",
+  "procedencia": [],
+  "veredicto": "guardar",
+  "licencia": "CC BY-NC-ND 3.0 España",
+  "evidencia": "Licencia Creative Commons Reconocimiento-NoComercial-SinObraDerivada 3.0 España",
+  "donde": "documento, p. 1",
+  "url_oficial": "https://revistas.um.es/daimon/libraryFiles/downloadPublic/17851",
+  "confianza": "alta",
+  "nota": "El PDF es la versión aceptada («en prensa») de Daimon, DOI 10.6018/daimon.636721; el mensaje enlaza el preprint de SSRN (5006444).",
   "almacen": "biblioteca-pdf"
  },
  {
@@ -2569,6 +3475,15 @@
   "almacen": "biblioteca-pdf"
  },
  {
+  "id": 23806,
+  "llegada": "2025-03-06",
+  "titulo": "1800 días atrás, estábamos en nuestras casas, pasando clases de cualquier manera y con cualquier medio, que tuvimos que aprender con rapidez. En ese momento, publicamos la primera recomendación; hoy p",
+  "duplicado_de": 23853,
+  "veredicto": "solo_enlace",
+  "licencia": "",
+  "nota": "Repetido: otra aportación del mismo documento."
+ },
+ {
   "id": 23721,
   "llegada": "2025-03-05",
   "archivo": "ESP_Guia IA PDC.pdf",
@@ -2686,6 +3601,24 @@
   "nota": "Artículo periodístico de Nature (Springer Nature) sin licencia abierta en el PDF; no se pudo abrir la página de Nature para ver sus derechos."
  },
  {
+  "id": 23685,
+  "llegada": "2025-03-05",
+  "titulo": "STUDENTS FIND NEW USES FOR CHATBOTS",
+  "duplicado_de": 23686,
+  "veredicto": "solo_enlace",
+  "licencia": "",
+  "nota": "Repetido: otra aportación del mismo documento."
+ },
+ {
+  "id": 23188,
+  "llegada": "2025-02-24",
+  "titulo": "AGENTES DE INTELIGENCIA ARTIFICIAL Y WORKFLOWS AGÉNTICOS: LA NUEVA FRONTERA DE LA AUTOMATIZACIÓN",
+  "duplicado_de": 23187,
+  "veredicto": "solo_enlace",
+  "licencia": "",
+  "nota": "Repetido: otra aportación del mismo documento."
+ },
+ {
   "id": 23187,
   "llegada": "2025-02-24",
   "archivo": "Agentes-de-inteligencia-artificial-y-workflows-agenticos.pdf",
@@ -2715,6 +3648,24 @@
   "confianza": "alta",
   "nota": "Contradicción: el PDF declara CC BY-SA 3.0 IGO, pero la web del editor (ficha y pie) dice «© 2025 UBA IALAB. Todos los derechos reservados» sin mencionar licencia. La frase parece copiada de una plantilla de la OCDE/UNESCO (habla de «IGO» y remite a «condiciones de utilización de UBA Ialab»). Habría que preguntar a UBA Ialab. Criterio (11-12-2026): si el documento lleva licencia Creative Commons, manda sobre lo que diga la web.",
   "almacen": "biblioteca-pdf"
+ },
+ {
+  "id": 23179,
+  "llegada": "2025-02-24",
+  "titulo": "https://ialab.com.ar/webia/wp-content/uploads/2025/02/Agentes-de-inteligencia-artificial-y-workflows-agenticos.pdf Un interesante libro los agentes de inteligencia artificial y otros elementos.",
+  "duplicado_de": 23187,
+  "veredicto": "solo_enlace",
+  "licencia": "",
+  "nota": "Repetido: otra aportación del mismo documento."
+ },
+ {
+  "id": 22592,
+  "llegada": "2025-02-20",
+  "titulo": "INTELIGENCIA ARTIFICIAL Y EDUCACIÓN: RETOS Y OPORTUNIDADES EN ESPAÑA",
+  "duplicado_de": 22591,
+  "veredicto": "solo_enlace",
+  "licencia": "",
+  "nota": "Repetido: otra aportación del mismo documento."
  },
  {
   "id": 22591,

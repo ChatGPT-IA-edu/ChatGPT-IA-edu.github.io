@@ -1,5 +1,16 @@
 # Notas de versión
 
+## 1.1.0 · diciembre de 2026
+
+- 21 documentos más, los que se aportaron al tema solo como enlace: 139 en
+  total, 97 con copia en la biblioteca.
+- La biblioteca se mantiene sola: el Bot de IA Educativa añade lo que se
+  publica en el tema 48 horas después.
+- Portada genérica, con el color de su tema, para los documentos que solo se
+  enlazan y no tienen PDF.
+- La ficha explica cuándo la licencia permitiría guardar un documento pero su
+  web no deja descargarlo.
+
 ## 1.0.0 · diciembre de 2026
 
 Primera versión. Los 118 documentos distintos del tema Biblioteca digital del

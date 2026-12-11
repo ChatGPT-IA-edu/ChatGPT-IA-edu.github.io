@@ -17,11 +17,11 @@ def norm(s):
         if re.search(r'sin ?obra ?derivada|noderiv|no deriv', t): partes.append('nd')
         if re.search(r'compartir ?igual|sharealike|share alike', t): partes.append('sa')
     v = re.search(r'([34])\.0', t); v = v.group(1) + '.0' if v else None
-    sufijo = ' IGO' if 'igo' in t else ' ES' if re.search(r'4\.0 es\b', t) else ' CR' if 'costa rica' in t else ''
+    sufijo = ' IGO' if 'igo' in t else ' ES' if re.search(r'[34]\.0 es\b|españa', t) else ' CR' if 'costa rica' in t else ''
     nombre = 'CC BY' + ''.join('-' + p.upper() for p in partes) + (' ' + v if v else '') + sufijo
     url = None
     if v:
-        url = f"https://creativecommons.org/licenses/{'-'.join(['by'] + partes)}/{v}/" + ('igo/' if sufijo == ' IGO' and v == '3.0' else 'cr/' if sufijo == ' CR' else '')
+        url = f"https://creativecommons.org/licenses/{'-'.join(['by'] + partes)}/{v}/" + ('igo/' if sufijo == ' IGO' and v == '3.0' else 'es/' if sufijo == ' ES' and v == '3.0' else 'cr/' if sufijo == ' CR' else '')
     else:
         url = None
     return nombre + ('' if v else ' (versión no indicada)'), url
