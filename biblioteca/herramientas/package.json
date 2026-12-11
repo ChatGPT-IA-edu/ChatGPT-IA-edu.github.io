@@ -1,0 +1,6 @@
+{
+  "private": true,
+  "description": "Para sacar el índice de los PDF (indices.mjs): npm install",
+  "type": "module",
+  "dependencies": { "pdfjs-dist": "6.5.438" }
+}

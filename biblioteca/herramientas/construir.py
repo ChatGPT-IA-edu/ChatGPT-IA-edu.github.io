@@ -1,0 +1,181 @@
+#!/usr/bin/env python3
+"""Genera los datos de la web de la biblioteca a partir de fuente/documentos.json.
+
+    python3 herramientas/construir.py [--pdfs CARPETA ...]
+
+Es incremental: de cada documento nuevo saca, una sola vez, su número de páginas, su portada,
+el texto de cada página (solo si se puede guardar) y su índice; lo ya sacado se queda como está.
+Después rehace libros.json y el índice de búsqueda. Busca el PDF de cada documento, por este
+orden, en las carpetas de --pdfs (<id>.pdf), en los almacenes clonados junto a este repositorio
+(../biblioteca-pdf*) y, si no, lo baja de su almacén publicado.
+
+Salida, en datos/:
+  libros.json          las fichas que lee la web
+  indices.json         el índice de cada documento ({id: [{t, p, n}]}; [] si no tiene)
+  tecnico.json         páginas, proporción, peso y letras de cada PDF
+  portadas/<id>.webp   portada, 520 px de alto
+  textos/<id>.json     texto de cada página, solo de los que tienen copia
+  buscar/<2 letras>.json  {palabra: [[posición en libros.json, veces], ...]}
+"""
+import argparse, collections, glob, json, os, re, shutil, subprocess, sys, tempfile, unicodedata, urllib.request
+from PIL import Image
+
+AQUI = os.path.dirname(os.path.abspath(__file__))
+BIB = os.path.dirname(AQUI)
+RAIZ = os.path.dirname(BIB)
+D = os.path.join(BIB, 'datos')
+sys.path.insert(0, AQUI)
+from licnorm import norm as licn
+
+WEB = 'https://chatgpt-ia-edu.github.io'
+# Tope de cada almacén de PDF (GitHub Pages no publica más de 1 GB por sitio)
+TOPE_MB = 800
+
+
+def leer(p, defecto):
+    return json.load(open(p)) if os.path.exists(p) else defecto
+
+
+def guardar(p, x, **kw):
+    with open(p, 'w') as f: json.dump(x, f, ensure_ascii=False, **kw)
+
+
+def buscar_pdf(doc, carpetas, tmp):
+    i = doc['id']
+    for c in carpetas + sorted(glob.glob(os.path.join(os.path.dirname(RAIZ), 'biblioteca-pdf*'))):
+        p = os.path.join(c, f'{i}.pdf')
+        if os.path.exists(p): return p
+    if doc.get('almacen'):
+        p = os.path.join(tmp, f'{i}.pdf')
+        try:
+            urllib.request.urlretrieve(f"{WEB}/{doc['almacen']}/{i}.pdf", p)
+            return p
+        except OSError as e:
+            print(f"No se ha podido bajar {i}.pdf de {doc['almacen']}: {e}", file=sys.stderr)
+    return None
+
+
+def extraer(i, pdf, abierta, tec):
+    info = subprocess.run(['pdfinfo', pdf], capture_output=True, text=True).stdout
+    pags = int(re.search(r'Pages:\s+(\d+)', info).group(1))
+    os.makedirs(f'{D}/portadas', exist_ok=True); os.makedirs(f'{D}/textos', exist_ok=True)
+    with tempfile.TemporaryDirectory() as t:
+        subprocess.run(['pdftoppm', '-f', '1', '-l', '1', '-scale-to', '520', '-png', pdf, f'{t}/p'], check=True, capture_output=True)
+        im = Image.open(glob.glob(f'{t}/p*.png')[0]).convert('RGB')
+        im.save(f'{D}/portadas/{i}.webp', 'WEBP', quality=78)
+    w, h = im.size
+    txt = subprocess.run(['pdftotext', '-enc', 'UTF-8', pdf, '-'], capture_output=True, text=True).stdout
+    paginas = [re.sub(r'\s+', ' ', p).strip() for p in txt.split('\f')][:pags]
+    paginas += [''] * (pags - len(paginas))
+    if abierta: guardar(f'{D}/textos/{i}.json', paginas)
+    tec[str(i)] = dict(paginas=pags, proporcion=round(h / w, 3), mb=round(os.path.getsize(pdf) / 1048576, 1),
+                       letras=sum(map(len, paginas)), vacias=sum(1 for p in paginas if len(p) < 30))
+    print(i, pags, 'págs.', tec[str(i)]['letras'], 'letras', flush=True)
+
+
+# --- Índices: los saca indices.mjs (pdf.js en node) y aquí se limpian ---
+SIG = {'IA', 'AI', 'ODITE', 'UNESCO', 'UE', 'EU', 'TFG', 'TFM', 'STEM', 'STEAM', 'LLM', 'LLMS', 'OCDE', 'OECD', 'RGPD', 'GDPR', 'ESO', 'FP',
+       'TIC', 'TAC', 'TEP', 'ABP', 'DUA', 'NEE', 'EDUTEC', 'INTEF', 'AEPD', 'PISA', 'ISTE', 'CSTA', 'REA', 'OER', 'DIGCOMP', 'MOOC', 'UOC',
+       'UC3M', 'UPM', 'IAG', 'GPT', 'CHATGPT', 'K-12', 'ODS', 'SDG', 'ONU', 'UN', 'XXI', 'II', 'III', 'IV', 'APA', 'EE.UU.', 'EEUU', 'USA',
+       'UK', 'JRC', 'CC', 'BY', 'ML', 'NLP', 'PLN', 'API', 'PDF', 'URL', 'TEA', 'TDAH', 'EBAU', 'PAU', 'JSON'}
+TOC = re.compile(r'^(índice( general)?|indice|contents?|table of contents.*|tabla de contenidos?|sumario|contenido|índex)$', re.I)
+NUM = re.compile(r'^(\d+(\.\d+)*\.?|[a-z]\.|[IVX]+\.|cap[íi]tulo|chapter|annex|anexo|art[íi]culo|secci[óo]n)\s', re.I)
+
+
+def frase(t):
+    """Pasa a minúsculas los títulos en mayúsculas, respetando las siglas."""
+    letras = [c for c in t if c.isalpha()]
+    if not letras or sum(c.isupper() for c in letras) / len(letras) < .7: return t
+    out, primero = [], True
+    for w in re.split(r'(\s+)', t.lower()):
+        core = re.sub(r'[^\wà-ÿ.-]', '', w).upper()
+        if core in SIG or core.rstrip('.,:') in SIG: w = w.upper()
+        elif primero and re.search(r'[a-zà-ÿ]', w):
+            j = re.search(r'[a-zà-ÿ]', w).start(); w = w[:j] + w[j].upper() + w[j + 1:]
+        if re.search(r'\w', w): primero = bool(re.search(r'[.:?!]$', w))
+        out.append(w)
+    return ''.join(out)
+
+
+def limpiar_indice(v):
+    r = []
+    for e in v:
+        t = re.sub(r'(\w)- (?=[a-zà-ÿ])', r'\1-', e['t'].strip())
+        if TOC.match(t): continue
+        # Una línea de la misma página que sigue a un título sin terminar es su continuación
+        if r and r[-1]['p'] == e['p'] and not re.search(r'[.?!]$', r[-1]['t']) and not NUM.match(t) and (t[:1].islower() or len(r[-1]['t']) < 70 and (
+                t[:1] in '(¿' or re.search(r'\b(la|el|de|del|en|para|y|con|los|las|a|the|of|and|for|in|to|per|i|amb)$|[:,\-–]$', r[-1]['t'], re.I))):
+            r[-1]['t'] = (r[-1]['t'] + ' ' + t).replace('  ', ' '); continue
+        r.append(dict(e, t=frase(t)))
+    return r if len(r) >= 3 else []
+
+
+def sacar_indices(pdfs):
+    """pdfs: {id: ruta}. Necesita node y pdfjs-dist (npm install en herramientas/)."""
+    if not pdfs: return {}
+    with tempfile.TemporaryDirectory() as t:
+        for i, p in pdfs.items(): os.symlink(os.path.abspath(p), f'{t}/{i}.pdf')
+        subprocess.run(['node', f'{AQUI}/indices.mjs', t, f'{t}/salida.json', *map(str, pdfs)], check=True,
+                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        return {i: limpiar_indice(v) for i, v in json.load(open(f'{t}/salida.json')).items()}
+
+
+# --- Búsqueda: mismas reglas que norm() de la web (minúsculas y sin tildes, letra a letra) ---
+def norm(s):
+    return ''.join((unicodedata.normalize('NFD', ch)[0].lower() if len(unicodedata.normalize('NFD', ch)[0]) == 1 else ch.lower()) for ch in s)
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('--pdfs', nargs='*', default=[], help='carpetas donde buscar <id>.pdf antes que en los almacenes')
+    a = ap.parse_args()
+    docs = [d for d in json.load(open(f'{BIB}/fuente/documentos.json')) if not d.get('duplicado_de')]
+    tec, ind = leer(f'{D}/tecnico.json', {}), leer(f'{D}/indices.json', {})
+    nuevos_ind = {}
+    with tempfile.TemporaryDirectory() as tmp:
+        for d in docs:
+            i, abierta = d['id'], d['veredicto'] == 'guardar'
+            falta = str(i) not in tec or not os.path.exists(f'{D}/portadas/{i}.webp') or (abierta and not os.path.exists(f'{D}/textos/{i}.json'))
+            if d.get('audio') or not (falta or (abierta and str(i) not in ind)): continue
+            pdf = buscar_pdf(d, a.pdfs, tmp)
+            if not pdf: print('Sin PDF:', i, '(pásalo con --pdfs)', file=sys.stderr); continue
+            if falta: extraer(i, pdf, abierta, tec)
+            if abierta and str(i) not in ind: nuevos_ind[i] = pdf
+        for i, v in sacar_indices(nuevos_ind).items():
+            ind[str(i)] = [] if next(d for d in docs if d['id'] == int(i)).get('sin_indice') else v
+    guardar(f'{D}/tecnico.json', dict(sorted(tec.items(), key=lambda kv: int(kv[0]))), indent=1)
+
+    libros = []
+    for d in docs:
+        i, t, abierta = d['id'], tec.get(str(d['id']), {}), d['veredicto'] == 'guardar'
+        lic, lic_url = licn(d['licencia']) if abierta else (d.get('licencia') or 'Sin licencia abierta', None)
+        url = d.get('url_oficial')
+        if url and url.startswith('https://t.me/'): url = None
+        l = dict(id=i, titulo=d['titulo'], corto=d['corto'], autor=d['autor'], firma=d['firma'], anyo=d.get('anyo'),
+                 llegada=d['llegada'], paginas=t.get('paginas'), idioma=d['idioma'], tema=d['tema'], proc=d.get('procedencia', []),
+                 abierta=abierta, licencia=lic, licencia_url=lic_url, resumen=d['resumen'], claves=d['claves'],
+                 cita=f"{d['autor']}. ({d.get('anyo') or 's. f.'}). {d['titulo']}." + (f' {url}' if url else ''), url=url,
+                 telegram=f'https://t.me/ChatGPTedu/21753/{i}',
+                 pdf=f"../{d['almacen']}/{i}.pdf" if abierta and d.get('almacen') else None,
+                 proporcion=t.get('proporcion', 1.414), mb=t.get('mb') or d.get('mb'), audio=bool(d.get('audio')))
+        if d.get('sustituido_por'): l['sustituido_por'] = d['sustituido_por']
+        if abierta and not l['pdf']: print('Aviso:', i, 'se puede guardar pero no tiene almacén', file=sys.stderr)
+        libros.append(l)
+    guardar(f'{D}/libros.json', libros, indent=1)
+    guardar(f'{D}/indices.json', {k: v for k, v in ind.items() if any(l['id'] == int(k) and l['abierta'] for l in libros)})
+
+    idx = collections.defaultdict(lambda: collections.defaultdict(int))
+    for k, l in enumerate(libros):
+        if not l['abierta'] or not os.path.exists(f"{D}/textos/{l['id']}.json"): continue
+        for p in json.load(open(f"{D}/textos/{l['id']}.json")):
+            for w in re.findall(r'\w{3,}', norm(p)):
+                if len(w) <= 30 and not w.isdigit(): idx[w][k] += 1
+    trozos = collections.defaultdict(dict)
+    for w, ds in idx.items(): trozos[w[:2]][w] = sorted(([k, n] for k, n in ds.items()), key=lambda x: -x[1])
+    shutil.rmtree(f'{D}/buscar', ignore_errors=True); os.makedirs(f'{D}/buscar')
+    for k, v in trozos.items(): guardar(f'{D}/buscar/{k}.json', v, separators=(',', ':'))
+    print(len(libros), 'documentos;', sum(l['abierta'] for l in libros), 'con copia;', len(idx), 'palabras en', len(trozos), 'trozos')
+
+
+if __name__ == '__main__':
+    main()

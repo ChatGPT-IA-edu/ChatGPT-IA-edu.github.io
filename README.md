@@ -16,6 +16,10 @@ Telegram de docentes sobre la inteligencia artificial en la educación:
   INTEF.
 - **Grupos hermanos**: Vibe Coding Educativo y EduMedia-IAG.
 - **Nuestros principios**: el Decálogo del conocimiento abierto.
+- **[Biblioteca digital](https://chatgpt-ia-edu.github.io/biblioteca/)**: los
+  documentos del tema Biblioteca digital, para buscarlos, leerlos y
+  descargarlos; en `biblioteca/`, con su propio README (de momento, solo en
+  castellano).
 
 En castellano, català, galego, euskara e inglés, con tema claro u oscuro. No
 recoge datos de quien la visita ni carga nada de otras empresas
@@ -25,6 +29,7 @@ recoge datos de quien la visita ni carga nada de otras empresas
 
 | Versión | Fecha | Cambios |
 | --- | --- | --- |
+| 2.1 | 11-12-2026 | Enlace a la nueva Biblioteca digital (`biblioteca/`) y política de privacidad que cuenta lo que guarda. |
 | 2.0 | 09-12-2026 | Portada renovada: el Bot de IA Educativa en lugar del agente de NotebookLM y del GPT Jorge, la semana del grupo en el Diario de IA Educativa, los temas del grupo, estilos propios sin Tailwind ni Google Fonts, tema oscuro, privacidad, imagen para redes y ADR. |
 
 ## Licencias

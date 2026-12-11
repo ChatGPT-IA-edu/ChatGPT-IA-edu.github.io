@@ -1,0 +1,58 @@
+# AGENTS.md · Biblioteca digital
+
+Lee antes el `README.md` de esta carpeta y sus ADR. Las normas del sitio
+(`../AGENTS.md`) valen también aquí, salvo los idiomas: la biblioteca está de
+momento solo en castellano; las demás versiones se harán al final.
+
+## La fuente: `fuente/documentos.json`
+
+Una entrada por documento del tema 21753 del grupo, `id` = número del mensaje.
+Es lo único que se edita a mano; `datos/` se regenera con
+`python3 herramientas/construir.py`, que es incremental: solo saca el texto, la
+portada y el índice de lo que no los tiene.
+
+| Campo | Qué es |
+|---|---|
+| `id`, `llegada`, `archivo`, `mb` | Mensaje, fecha (AAAA-MM-DD), nombre del archivo y peso en Telegram. |
+| `titulo`, `corto`, `autor`, `firma`, `anyo`, `idioma` | `corto` ≤ 38 caracteres (el lomo); `firma` ≤ 32 (autoría abreviada); `idioma`: es, ca, en, gl, eu…; `anyo` puede faltar. |
+| `resumen`, `claves` | Resumen de 45 a 75 palabras; de 3 a 7 etiquetas, solo de `fuente/etiquetas.txt`. |
+| `tema` | Uno de `fuente/temas.json`. |
+| `procedencia` | Lista: `estado`, una comunidad (`cataluna`, `canarias`…), `ue` o `internacional`; vacía si no es de una administración. Las claves, en `PROC` de `index.html`. |
+| `veredicto` | `guardar` (la licencia permite redistribuirlo) o `solo_enlace`. |
+| `licencia`, `evidencia`, `donde`, `url_oficial`, `confianza`, `nota` | La licencia, la prueba (cita literal), dónde se vio, la web oficial del documento y lo seguro que es. |
+| `almacen` | Repositorio donde está su PDF (`biblioteca-pdf`…), solo si se guarda. |
+| `duplicado_de` | Si es un repetido: el `id` que se queda. No sale en la web. |
+| `sustituido_por` | Si hay una versión más reciente en la biblioteca: su `id`. |
+| `sin_indice` | El índice que se saca de este PDF no sirve: no se enseña. |
+| `audio` | No es un PDF (lleva al mensaje del grupo). |
+
+## Normas
+
+- **Licencias** (ADR 1): solo se guarda lo que la licencia permite. La CC del
+  propio documento manda sobre lo que diga su web; si el documento no dice
+  nada, vale la de su web. Ante la duda, `solo_enlace`.
+- **Almacenes** (ADR 2): los PDF solo se añaden, nunca se reescriben. Tope de
+  800 MB por almacén; las normas para abrir el siguiente están en el
+  `AGENTS.md` del almacén. El texto de los documentos que no se guardan no se
+  publica (`datos/textos/` solo tiene los de `guardar`).
+- **Repetidos**: antes de añadir, buscar por título y autoría en la fuente. Si
+  es otra versión del mismo documento, la antigua lleva `sustituido_por`.
+- **`datos/` no se edita a mano**, salvo una portada hecha a propósito (la del
+  audio 44714), que `construir.py` respeta porque ya existe. Para rehacer algo
+  de un documento, se borra lo suyo (su texto, su portada, su entrada en
+  `tecnico.json` o en `indices.json`) y se vuelve a construir.
+- **Privacidad**: nada que cargue recursos de terceros ni recoja datos. Si
+  cambia lo que se guarda en el navegador, se cambia `../privacidad.html`
+  (claves `privP2` de `../assets/main.js`, en los cinco idiomas).
+- **Versiones**: número en el pie, fila en `CHANGELOG.md` y etiqueta
+  `biblioteca-vX.Y.Z`.
+
+## Probar
+
+```bash
+# La web con el almacén al lado, como en GitHub Pages
+mkdir -p /tmp/sitio && ln -sfn ~/Documentos/github/chatgpt-ia-edu.github.io/* /tmp/sitio/ \
+  && ln -sfn ~/Documentos/github/biblioteca-pdf /tmp/sitio/biblioteca-pdf
+cd /tmp/sitio && python3 -m http.server 8793
+probar-web http://127.0.0.1:8793/biblioteca/ -n chromium,firefox,webkit -d escritorio,movil,tableta -t ambos
+```

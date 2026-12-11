@@ -3,7 +3,9 @@
 Página principal de la comunidad ChatGPT-IA-edu
 (<https://chatgpt-ia-edu.github.io/>). Estática, servida tal cual por GitHub
 Pages, sin paso de construcción ni dependencias externas. En `resumen/` está
-«Resumen de documentos», con su propio README, AGENTS y ADR.
+«Resumen de documentos», y en `biblioteca/`, la Biblioteca digital, cada una
+con su propio README, AGENTS y ADR. Los PDF de la biblioteca están en otro
+repositorio, `ChatGPT-IA-edu/biblioteca-pdf`.
 
 ## Archivos
 
