@@ -1,6 +1,6 @@
-# Biblioteca digital
+# Sala de lectura
 
-Página de la comunidad ChatGPT-IA-edu con los documentos sobre IA en educación
+La Sala de lectura de la Biblioteca digital es la página de la comunidad ChatGPT-IA-edu con los documentos sobre IA en educación
 que se comparten en el [tema Biblioteca digital](https://t.me/ChatGPTedu/21753)
 del grupo de Telegram: guías, marcos, normativa, estudios e informes, cada uno
 con su ficha, para buscarlos, leerlos y descargarlos.

@@ -1,5 +1,10 @@
 # Notas de versión
 
+## 1.2.0 · diciembre de 2026
+
+- La web se llama «Sala de lectura», para no confundirla con el tema
+  Biblioteca digital del grupo de Telegram, de donde salen sus documentos.
+
 ## 1.1.2 · diciembre de 2026
 
 - El índice de búsqueda guarda el número de cada documento y no su sitio en

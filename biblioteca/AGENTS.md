@@ -1,4 +1,8 @@
-# AGENTS.md · Biblioteca digital
+# AGENTS.md · Sala de lectura
+
+La web se llama «Sala de lectura» (desde la 1.2.0): «Biblioteca digital» es el
+tema 21753 del grupo de Telegram, de donde salen los documentos. En los textos
+de la web y del bot no se llama «Biblioteca digital» a la web.
 
 Lee antes el `README.md` de esta carpeta y sus ADR. Las normas del sitio
 (`../AGENTS.md`) valen también aquí, salvo los idiomas: la biblioteca está de
