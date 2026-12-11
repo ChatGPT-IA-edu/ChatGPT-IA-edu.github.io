@@ -37,7 +37,9 @@ directamente con `#libro=<id>`, el número de su mensaje en el grupo.
 
 - **Mis lecturas.** La Sala recuerda la página por la que va cada documento
   y lo que se marca «para leer luego» o como leído, para seguir donde se dejó
-  y filtrar por ello. Para notas, subrayados o seguir en otro dispositivo, cada
+  y filtrar por ello. Lo empezado deja su balda y va a una mesa de lectura,
+  tumbado y con la página por la que se va; «solo estaba hojeando» lo
+  devuelve. Para notas, subrayados o seguir en otro dispositivo, cada
   ficha lleva a PageKeeper con el documento ya cargado
   ([ADR 6](docs/adr/0006-mis-lecturas-en-el-navegador.md)).
 
@@ -97,8 +99,11 @@ con `npm install` hecho en `herramientas/`.
    combinados.
 6. Mis lecturas: pasar páginas, cerrar y volver a abrir sigue en la misma
    página; «Leer luego» y «Leído» cambian el lomo y la
-   portada; «Seguir leyendo» arriba; «Borrar mis lecturas» lo deja todo
-   limpio. El botón de PageKeeper abre el documento allí con su título.
+   portada; lo empezado pasa a la mesa (el último abierto, arriba; de cinco en
+   cinco, otro montón) y «solo estaba hojeando» lo devuelve a su balda; la mesa
+   y el carro se ocultan si se quedan sin libros a la vista, y caben a 900 px
+   y en el móvil; «Cómo se lee» abre y cierra la leyenda; «Seguir leyendo»
+   arriba; «Borrar mis lecturas» lo deja todo limpio. El botón de PageKeeper abre el documento allí con su título.
 7. «Aspecto»: con la página oscura, el papel y el texto se invierten; «Imágenes
    en su color» devuelve el suyo a las fotos; al cambiar el tema de la Sala,
    la página lo sigue. En las dos páginas, la continua y las miniaturas.
