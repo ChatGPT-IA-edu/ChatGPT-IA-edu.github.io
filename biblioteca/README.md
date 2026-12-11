@@ -78,6 +78,11 @@ Lo normal es que lo haga el bot. A mano, primero `git pull`, y después:
 Necesita `pdfinfo`, `pdftoppm` y `pdftotext` (poppler-utils), Pillow, y node
 con `npm install` hecho en `herramientas/`.
 
+- **Página clara u oscura.** El menú «Aspecto» del lector oscurece la página,
+  como PageKeeper, y deja elegir si las imágenes se invierten con ella o
+  conservan su color; sigue el tema de la Sala mientras no se cambie
+  ([ADR 8](docs/adr/0008-pagina-clara-u-oscura.md)).
+
 ## Comprobaciones tras cada cambio
 
 1. La estantería y las portadas muestran todos los documentos.
@@ -94,7 +99,10 @@ con `npm install` hecho en `herramientas/`.
    página; «Leer luego» y «Leído» cambian el lomo y la
    portada; «Seguir leyendo» arriba; «Borrar mis lecturas» lo deja todo
    limpio. El botón de PageKeeper abre el documento allí con su título.
-7. Chromium, Firefox y WebKit, en escritorio, móvil y tableta, tema claro y
+7. «Aspecto»: con la página oscura, el papel y el texto se invierten; «Imágenes
+   en su color» devuelve el suyo a las fotos; al cambiar el tema de la Sala,
+   la página lo sigue. En las dos páginas, la continua y las miniaturas.
+8. Chromium, Firefox y WebKit, en escritorio, móvil y tableta, tema claro y
    oscuro, y axe-core sin fallos.
 
 ## Créditos

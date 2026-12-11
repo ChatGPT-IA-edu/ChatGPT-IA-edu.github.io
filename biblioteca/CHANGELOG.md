@@ -1,5 +1,14 @@
 # Notas de versión
 
+## 1.5.0 · diciembre de 2026
+
+- **Página clara u oscura.** Un menú nuevo, «Aspecto», en la barra del lector:
+  la página oscura invierte el papel y el texto, como en PageKeeper. De serie
+  sigue el tema de la Sala.
+- **Imágenes en su color.** Con la página oscura, las imágenes se invierten
+  con ella; si se marca la casilla, las fotos y los gráficos conservan su
+  color.
+
 ## 1.4.0 · diciembre de 2026
 
 - **Frase exacta.** Entre comillas, `"pensamiento crítico"` busca las palabras

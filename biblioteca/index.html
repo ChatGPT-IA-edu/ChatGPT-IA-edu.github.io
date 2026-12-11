@@ -336,7 +336,26 @@ mark { background: #ffe08a; color: #2a1d12; border-radius: 2px; padding: 0 1px; 
 .cara.der::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 40px; background: linear-gradient(90deg, #00000024, transparent); pointer-events: none; }
 .dos .cara.vacia + .cara.der::after, .uno .cara::after { display: none; }
 .cara .cargando { position: absolute; inset: 0; display: grid; place-items: center; color: #9a8a74; font-size: 13px; }
-.marca { position: absolute; background: #ffd34d66; mix-blend-mode: multiply; border-radius: 2px; pointer-events: none; }
+.marca { position: absolute; z-index: 3; background: #ffd34d66; mix-blend-mode: multiply; border-radius: 2px; pointer-events: none; }
+/* Página oscura, como en PageKeeper: un PDF ya viene dibujado, así que se invierte la página entera con un
+   filtro, y una copia sin filtro de sus ilustraciones, encima, les devuelve su color (ADR 8) */
+.lector.papel-oscuro :is(.cara, .hojilla, .hojita) canvas:not(.capa-img) { filter: invert(.93) hue-rotate(180deg); }
+.lector.papel-oscuro .cara:not(.vacia), .lector.papel-oscuro .hojilla > div, .lector.papel-oscuro .hojita { background: #121212; }
+.lector.papel-oscuro .marca { mix-blend-mode: screen; background: #ffd34d55; }
+.lector canvas.capa-img { position: absolute !important; top: 0; left: 0; z-index: 2 !important; pointer-events: none; }
+.lector:not(.papel-oscuro) .capa-img, .lector:not(.img-color) .capa-img { display: none !important; }
+.hojita { position: relative; }
+.aspecto { position: fixed; z-index: 30; width: min(300px, calc(100vw - 16px)); background: #2a1d12; color: #f6ead0; border: 1px solid #5a4330; border-radius: 12px; box-shadow: 0 18px 50px #0008; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+.aspecto[hidden] { display: none; }
+.as-tit { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: #d8c6a6; }
+.as-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: #1a110a; border-radius: 10px; padding: 4px; }
+.as-seg button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 38px; border: 0; border-radius: 8px; background: transparent; color: #f6ead0; font: inherit; font-size: 14px; cursor: pointer; }
+.as-seg button:hover { background: #ffffff14; }
+.as-seg button[aria-pressed="true"] { background: #f6ead0; color: #2a1d12; font-weight: 700; }
+.as-img { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; cursor: pointer; padding: 2px; }
+.as-img input { width: 18px; height: 18px; margin: 1px 0 0; accent-color: #3fae74; flex: none; }
+.as-img small, .as-nota { display: block; font-size: 12px; color: #d8c6a6; margin: 2px 0 0; }
+.as-img[hidden] { display: none; }
 .hojilla { position: absolute; top: 0; transform-style: preserve-3d; z-index: 4; pointer-events: none; }
 .hojilla > div { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; background: #fff; overflow: hidden; }
 .hojilla .dorso { transform: rotateY(180deg); }
@@ -503,6 +522,8 @@ mark { background: #ffe08a; color: #2a1d12; border-radius: 2px; padding: 0 1px; 
   <symbol id="i-mias" viewBox="0 0 24 24"><path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/></symbol>
   <symbol id="i-pagekeeper" viewBox="0 0 24 24"><path d="M10 2v8l3-3 3 3V2"/><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/></symbol>
   <symbol id="i-ajustes" viewBox="0 0 24 24"><path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/></symbol>
+  <symbol id="i-contraste" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 18a6 6 0 0 0 0-12v12z"/></symbol>
+  <symbol id="i-imagen" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></symbol>
   <symbol id="i-enlace" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
 </svg>
 
@@ -596,7 +617,7 @@ mark { background: #ffe08a; color: #2a1d12; border-radius: 2px; padding: 0 1px; 
 </main>
 <main class="expositor" id="expositor" hidden aria-label="Portadas de la biblioteca"></main>
 
-<footer>Documentos compartidos en el <a href="https://t.me/ChatGPTedu/21753" target="_blank" rel="noopener">tema Biblioteca digital</a> del grupo <a href="../">ChatGPT-IA-edu</a>. Cada uno conserva su autoría y su licencia; aquí solo se guardan los que la licencia permite. · <a href="../privacidad.html">Privacidad</a> · <a href="https://github.com/ChatGPT-IA-edu/ChatGPT-IA-edu.github.io/blob/main/biblioteca/CHANGELOG.md" target="_blank" rel="noopener">Versión 1.4.0</a></footer>
+<footer>Documentos compartidos en el <a href="https://t.me/ChatGPTedu/21753" target="_blank" rel="noopener">tema Biblioteca digital</a> del grupo <a href="../">ChatGPT-IA-edu</a>. Cada uno conserva su autoría y su licencia; aquí solo se guardan los que la licencia permite. · <a href="../privacidad.html">Privacidad</a> · <a href="https://github.com/ChatGPT-IA-edu/ChatGPT-IA-edu.github.io/blob/main/biblioteca/CHANGELOG.md" target="_blank" rel="noopener">Versión 1.5.0</a></footer>
 
 <div class="nota" id="nota" aria-hidden="true"></div>
 
@@ -631,9 +652,19 @@ mark { background: #ffe08a; color: #2a1d12; border-radius: 2px; padding: 0 1px; 
       <button type="button" class="btn-icono" id="lb-sig" title="Va a la página siguiente donde aparece" aria-label="Va a la página siguiente donde aparece"><svg class="i"><use href="#i-der"/></svg></button>
     </div>
     <button type="button" class="btn-icono" id="lb-abrir" title="Busca dentro de este libro" aria-label="Busca dentro de este libro"><svg class="i"><use href="#i-buscar"/></svg></button>
+    <button type="button" class="btn-icono volver" id="b-aspecto" aria-haspopup="dialog" aria-expanded="false" aria-controls="aspecto" title="Página clara u oscura, e imágenes en su color"><svg class="i"><use href="#i-contraste"/></svg><span>Aspecto</span></button>
     <button type="button" class="btn-icono" id="lector-bajar" title="Descarga el documento en PDF" aria-label="Descarga el documento en PDF"><svg class="i"><use href="#i-bajar"/></svg></button>
     <button type="button" class="btn-icono" id="lector-pantalla" title="Lee a pantalla completa (Esc para salir)" aria-label="Lee a pantalla completa"><svg class="i"><use href="#i-pantalla"/></svg></button>
     <button type="button" class="btn-icono" id="lector-cerrar" title="Cierra el libro y vuelve a la estantería" aria-label="Cierra el libro y vuelve a la estantería"><svg class="i"><use href="#i-x"/></svg></button>
+  </div>
+  <div class="aspecto" id="aspecto" hidden role="dialog" aria-label="Aspecto de la página">
+    <div class="as-tit">Página</div>
+    <div class="as-seg" role="group" aria-label="Color de la página">
+      <button type="button" data-papel="claro" aria-pressed="true"><svg class="i"><use href="#i-sol"/></svg>Clara</button>
+      <button type="button" data-papel="oscuro" aria-pressed="false"><svg class="i"><use href="#i-luna"/></svg>Oscura</button>
+    </div>
+    <label class="as-img" id="as-img-fila"><input type="checkbox" id="as-img"><span>Imágenes en su color<small>Si no, las fotos y los gráficos se invierten con la página y salen en negativo.</small></span></label>
+    <p class="as-nota" id="as-nota">Sigue el tema de la Sala mientras no lo cambies aquí.</p>
   </div>
   <aside class="ind-panel" id="ind" hidden aria-label="Índice del libro">
     <div class="ind-pestanas" role="tablist">
@@ -1445,13 +1476,51 @@ async function lienzo(n, w, h) {
     const vp = pag.getViewport({ scale: esc * Math.min(2, devicePixelRatio || 1) });
     const c = document.createElement('canvas'); c.width = Math.floor(vp.width); c.height = Math.floor(vp.height);
     await pag.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
+    try { c.regiones = await regionesDeImagen(pag, vp, c.width, c.height); } catch (e) { c.regiones = []; }
     return c;
   })();
   CACHE.set(clave, prom);
   if (CACHE.size > 40) CACHE.delete(CACHE.keys().next().value);
   return prom;
 }
-function copia(c) { const d = document.createElement('canvas'); d.width = c.width; d.height = c.height; d.getContext('2d').drawImage(c, 0, 0); return d; }
+// Copia de la página para ponerla en pantalla y, si tiene ilustraciones, su capa: esas zonas sin filtro, para la página oscura
+function copia(c) {
+  const d = document.createElement('canvas'); d.width = c.width; d.height = c.height; d.getContext('2d').drawImage(c, 0, 0);
+  d.regiones = c.regiones;
+  if (!c.regiones?.length) return d;
+  const f = document.createDocumentFragment(), k = document.createElement('canvas'), x = k.getContext('2d');
+  k.className = 'capa-img'; k.width = c.width; k.height = c.height;
+  for (const r of c.regiones) {
+    // Un píxel de margen para que no asome el borde invertido por el redondeo
+    const rx = Math.floor(r.x) + 1, ry = Math.floor(r.y) + 1, ra = Math.ceil(r.ancho) - 2, rh = Math.ceil(r.alto) - 2;
+    if (ra > 0 && rh > 0) x.drawImage(c, rx, ry, ra, rh, rx, ry, ra, rh);
+  }
+  f.append(d, k); return f;
+}
+/* Dónde pinta la página sus imágenes, en píxeles del lienzo. De PageKeeper (js/lector.js e imagenes-pdf.js, del
+   mismo autor, licencia MIT): cada imagen se pinta sobre el cuadrado unidad, así que su sitio sale de la matriz
+   acumulada en ese punto de la lista de operaciones. */
+const componerMatriz = (a, b) => [a[0] * b[0] + a[2] * b[1], a[1] * b[0] + a[3] * b[1], a[0] * b[2] + a[2] * b[3], a[1] * b[2] + a[3] * b[3], a[0] * b[4] + a[2] * b[5] + a[4], a[1] * b[4] + a[3] * b[5] + a[5]];
+async function regionesDeImagen(pag, vp, ancho, alto) {
+  const { OPS } = pdfjs, lista = await pag.getOperatorList(), pila = [], regiones = [];
+  const pinta = new Set([OPS.paintImageXObject, OPS.paintJpegXObject, OPS.paintInlineImageXObject, OPS.paintImageMaskXObject].filter(v => v != null));
+  let m = vp.transform;
+  for (let i = 0; i < lista.fnArray.length; i++) {
+    const op = lista.fnArray[i];
+    if (op === OPS.save) pila.push(m.slice());
+    else if (op === OPS.restore) m = pila.pop() ?? vp.transform;
+    else if (op === OPS.transform) m = componerMatriz(m, lista.argsArray[i]);
+    else if (pinta.has(op)) {
+      const xs = [m[4], m[0] + m[4], m[2] + m[4], m[0] + m[2] + m[4]], ys = [m[5], m[1] + m[5], m[3] + m[5], m[1] + m[3] + m[5]];
+      const x = Math.min(...xs), y = Math.min(...ys), w = Math.max(...xs) - x, h = Math.max(...ys) - y;
+      if (w >= 4 && h >= 4) regiones.push({ x, y, ancho: w, alto: h });   // las de un píxel son rellenos o filetes
+    }
+  }
+  // Una imagen casi a toda plana es la página escaneada, no una ilustración: esa se invierte con lo demás
+  const area = r => r.ancho * r.alto, pagina = ancho * alto;
+  const ilus = regiones.filter(r => area(r) < pagina * .7);
+  return ilus.reduce((s, r) => s + area(r), 0) >= pagina * .85 ? [] : ilus;
+}
 // Resalta en la página los renglones con lo buscado: la frase entera si cabe en uno; si no, su palabra más larga
 async function marcar(cara, n, w) {
   cara.querySelectorAll('.marca').forEach(m => m.remove());
@@ -1728,6 +1797,7 @@ async function descargar(l) {
   } catch (e) { avisar('No se ha podido descargar. Prueba otra vez en un momento.'); }
 }
 function cerrarLector(tambienLibro) {
+  cerrarAspecto();
   const lec = $('#lector'); lec.classList.remove('ver');
   refrescarLecturas();
   if (!tambienLibro && abiertoId != null) abrir(abiertoId, true);
@@ -1853,6 +1923,40 @@ function avisar(txt, ms = 3500) {
   clearTimeout(avisoT); avisoT = setTimeout(() => a.classList.remove('ver'), ms);
 }
 
+/* Aspecto de la página: clara u oscura. Sigue el tema de la Sala; lo elegido aquí dura mientras el tema no
+   cambie, y solo en esta pestaña, como el tema (ADR 8) */
+const CLAVE_PAPEL = 'salaPapel';
+let IMG_COLOR = sessionStorage.getItem('salaImgColor') === '1';   // de serie se invierten con la página, como en PageKeeper
+function papelElegido() {
+  try { const e = JSON.parse(sessionStorage.getItem(CLAVE_PAPEL) || 'null'); return e && window.cieTema && e.tema === cieTema.actual() ? e.papel : null; } catch (e) { return null; }
+}
+const papelActual = () => papelElegido() || (window.cieTema && cieTema.actual() === 'dark' ? 'oscuro' : 'claro');
+function aplicarPapel() {
+  const osc = papelActual() === 'oscuro', lec = $('#lector');
+  lec.classList.toggle('papel-oscuro', osc); lec.classList.toggle('img-color', osc && IMG_COLOR);
+  document.querySelectorAll('.as-seg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.papel === papelActual())));
+  $('#as-img-fila').hidden = !osc; $('#as-img').checked = IMG_COLOR;
+  $('#as-nota').textContent = papelElegido() ? 'Elegida aquí: vuelve a seguir el tema de la Sala cuando este cambie.' : 'Sigue el tema de la Sala mientras no la cambies aquí.';
+}
+function abrirAspecto() {
+  const b = $('#b-aspecto'), p = $('#aspecto'); p.hidden = false; b.setAttribute('aria-expanded', 'true');
+  const r = b.getBoundingClientRect();
+  p.style.left = Math.max(8, Math.min(innerWidth - p.offsetWidth - 8, r.right - p.offsetWidth)) + 'px';
+  p.style.top = (r.bottom + 6) + 'px';
+  p.querySelector('[aria-pressed="true"]').focus();
+}
+function cerrarAspecto() { $('#aspecto').hidden = true; $('#b-aspecto').setAttribute('aria-expanded', 'false'); }
+$('#b-aspecto').addEventListener('click', () => $('#aspecto').hidden ? abrirAspecto() : cerrarAspecto());
+document.querySelectorAll('.as-seg button').forEach(b => b.addEventListener('click', () => {
+  const tema = window.cieTema ? cieTema.actual() : 'light', siguiendo = (tema === 'dark' ? 'oscuro' : 'claro') === b.dataset.papel;
+  try { siguiendo ? sessionStorage.removeItem(CLAVE_PAPEL) : sessionStorage.setItem(CLAVE_PAPEL, JSON.stringify({ papel: b.dataset.papel, tema })); } catch (e) {}
+  aplicarPapel();
+}));
+$('#as-img').addEventListener('change', e => { IMG_COLOR = e.target.checked; try { sessionStorage.setItem('salaImgColor', IMG_COLOR ? '1' : '0'); } catch (x) {} aplicarPapel(); });
+document.addEventListener('pointerdown', e => { if (!$('#aspecto').hidden && !e.target.closest('#aspecto, #b-aspecto')) cerrarAspecto(); });
+document.addEventListener('cie:tema', aplicarPapel);
+aplicarPapel();
+
 /* Tema */
 function rotularTema() {
   const osc = window.cieTema && cieTema.actual() === 'dark';
@@ -1907,6 +2011,7 @@ document.addEventListener('keydown', e => {
     if (e.key === '0') { e.preventDefault(); cambiarZoom(1); return; }
   }
   if (e.key !== 'Escape') return;
+  if (!$('#aspecto').hidden) { cerrarAspecto(); $('#b-aspecto').focus(); return; }
   if (!$('#panel-como').hidden) { cerrarComo(); $('#b-como').focus(); return; }
   if (!$('#panel-etiq').hidden) { cerrarEtiquetas(); return; }
   if (!$('#panel-proc').hidden) { cerrarProc(); return; }
