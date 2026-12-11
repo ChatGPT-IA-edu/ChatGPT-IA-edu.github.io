@@ -1,5 +1,12 @@
 # Notas de versión
 
+## 1.1.1 · diciembre de 2026
+
+- El año va siempre abajo en todos los lomos, por debajo de la raya, y el
+  sello «WEB» queda por encima, sin pisarla.
+- En el móvil, el carro de recién llegados lleva solo los que caben en la
+  pantalla; los demás, en su balda.
+
 ## 1.1.0 · diciembre de 2026
 
 - 21 documentos más, los que se aportaron al tema solo como enlace: 139 en
