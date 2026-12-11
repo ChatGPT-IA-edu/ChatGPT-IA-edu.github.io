@@ -1,5 +1,12 @@
 # Notas de versión
 
+## 1.8.1 · diciembre de 2026
+
+- La nota con el título de un libro ya no se corta por abajo: si no cabe
+  debajo del libro (las baldas de abajo, la mesa, el carro), sale encima.
+- Fuera el globo del navegador que repetía el título encima de la nota en los
+  libros de la mesa.
+
 ## 1.8.0 · diciembre de 2026
 
 - **Menú de cada libro.** Con el botón derecho del ratón, o dejando el dedo

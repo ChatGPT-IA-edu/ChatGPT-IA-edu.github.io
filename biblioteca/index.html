@@ -320,6 +320,9 @@ footer a { color: inherit; }
 .nota { position: fixed; z-index: 30; width: max-content; max-width: min(380px, 92vw); background: #fbf3dc; color: #2a1d12; border: 1px solid #b89a5a; border-radius: 4px; padding: 7px 12px 8px; box-shadow: 0 6px 16px #0006; font-size: 13px; line-height: 1.35; pointer-events: none; opacity: 0; transform: translateY(-4px); transition: opacity .15s, transform .15s, left .12s ease-out; }
 .nota::before { content: ""; position: absolute; top: -7px; left: var(--pico, 50%); width: 12px; height: 12px; margin-left: -6px; background: #fbf3dc; border-left: 1px solid #b89a5a; border-top: 1px solid #b89a5a; transform: rotate(45deg); }
 .nota.ver { opacity: 1; transform: none; }
+.nota.arriba { transform: translateY(4px); }
+.nota.arriba.ver { transform: none; }
+.nota.arriba::before { top: auto; bottom: -7px; border: 0; border-right: 1px solid #b89a5a; border-bottom: 1px solid #b89a5a; }
 .nota b { display: block; font-size: 14.5px; line-height: 1.3; }
 .nota .meta { color: #6b5643; font-size: 12px; margin-top: 2px; }
 .nota .rojo { color: #b3261e; }
@@ -699,7 +702,7 @@ mark { background: #ffe08a; color: #2a1d12; border-radius: 2px; padding: 0 1px; 
 </main>
 <main class="expositor" id="expositor" hidden aria-label="Portadas de la biblioteca"></main>
 
-<footer>Documentos compartidos en el <a href="https://t.me/ChatGPTedu/21753" target="_blank" rel="noopener">tema Biblioteca digital</a> del grupo <a href="../">ChatGPT-IA-edu</a>. Cada uno conserva su autoría y su licencia; aquí solo se guardan los que la licencia permite. · <a href="../privacidad.html">Privacidad</a> · <a href="https://github.com/ChatGPT-IA-edu/ChatGPT-IA-edu.github.io/blob/main/biblioteca/CHANGELOG.md" target="_blank" rel="noopener">Versión 1.8.0</a></footer>
+<footer>Documentos compartidos en el <a href="https://t.me/ChatGPTedu/21753" target="_blank" rel="noopener">tema Biblioteca digital</a> del grupo <a href="../">ChatGPT-IA-edu</a>. Cada uno conserva su autoría y su licencia; aquí solo se guardan los que la licencia permite. · <a href="../privacidad.html">Privacidad</a> · <a href="https://github.com/ChatGPT-IA-edu/ChatGPT-IA-edu.github.io/blob/main/biblioteca/CHANGELOG.md" target="_blank" rel="noopener">Versión 1.8.1</a></footer>
 
 <div class="nota" id="nota" aria-hidden="true"></div>
 
@@ -936,7 +939,7 @@ function libroAbierto(l) {
   b.className = 'abierto-mesa enmesa'; b.dataset.id = l.id;
   b.style.setProperty('--c', TEMAS[l.tema].c);
   b.innerHTML = `<svg class="dib" viewBox="0 0 230 112" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="lomo-sombra" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".42" stop-color="#000" stop-opacity=".05"/><stop offset=".5" stop-color="#000" stop-opacity=".2"/><stop offset=".58" stop-color="#000" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient></defs><path class="tapa" d="M4 16 Q60 9 115 18 Q170 9 226 16 L226 104 Q170 98 115 108 Q60 98 4 104 Z"/><path class="canto" d="M9 13 Q60 5 115 15 L115 104 Q60 94 9 100 Z"/><path class="canto" d="M12 11 Q60 3 115 13 L115 102 Q60 92 12 98 Z"/><path class="canto" d="M221 13 Q170 5 115 15 L115 104 Q170 94 221 100 Z"/><path class="canto" d="M218 11 Q170 3 115 13 L115 102 Q170 92 218 98 Z"/><path class="pag" d="M15 8 Q62 0 115 11 L115 100 Q62 89 15 95 Z"/><path class="pag" d="M215 8 Q168 0 115 11 L115 100 Q168 89 215 95 Z"/><rect x="85" y="4" width="60" height="100" fill="url(#lomo-sombra)"/><g class="renglones"><path d="M26 62 Q62 57 104 64"/><path d="M26 70 Q62 65 104 72"/><path d="M26 78 Q62 73 104 80"/><path d="M26 86 Q62 81 90 86"/><path d="M126 70 Q168 65 204 68"/><path d="M126 78 Q168 73 204 76"/><path d="M126 86 Q168 81 190 83"/></g></svg><span class="ptx izq" aria-hidden="true"><span class="tt">${esc(l.corto || tituloLomo(l))}</span></span><span class="ptx der" aria-hidden="true"><b>p. ${r.p}</b><span>de ${r.n}</span><span class="avance"><i style="width:${pc}%"></i></span></span><span class="marcapag" aria-hidden="true"></span>` +
-    `<button type="button" class="am-abre" title="Sigue leyendo «${esc(l.corto || l.titulo)}» en la p. ${r.p}"><span class="vh">Sigue leyendo «${esc(l.titulo)}» en la página ${r.p} de ${r.n}</span></button>` + botonQuitar(l);
+    `<button type="button" class="am-abre"><span class="vh">Sigue leyendo «${esc(l.titulo)}» en la página ${r.p} de ${r.n}</span></button>` + botonQuitar(l);
   b.querySelector('.am-abre').addEventListener('click', () => { abrir(l.id); leer(l, r.p); });
   b.querySelector('.quita-mesa').addEventListener('click', () => devolver(l));
   b.addEventListener('mouseenter', e => { if (e.pointerType !== 'touch') verNota(l, b); });
@@ -947,7 +950,7 @@ function tumbado(l) {
   const r = LECT[l.id], b = document.createElement('div');
   b.className = 'tumbado enmesa'; b.dataset.id = l.id;
   b.style.cssText = `--c:${TEMAS[l.tema].c};--lw:${172 + (l.id % 5) * 7}px;--lg:${Math.round(20 + Math.min(10, (l.paginas || 60) / 40))}px;--dx:${((l.id % 5) - 2) * 4}px`;
-  b.innerHTML = `<button type="button" class="tb-abre" title="${esc(l.titulo)}. Vas por la página ${r.p} de ${r.n}. Abre su ficha"><span class="tt">${esc(l.corto || tituloLomo(l))}</span><span class="pg">p. ${r.p}</span></button>` + botonQuitar(l);
+  b.innerHTML = `<button type="button" class="tb-abre"><span class="tt">${esc(l.corto || tituloLomo(l))}</span><span class="pg">p. ${r.p}</span><span class="vh">: ${esc(l.titulo)}. Vas por la página ${r.p} de ${r.n}. Abre su ficha</span></button>` + botonQuitar(l);
   b.querySelector('.tb-abre').addEventListener('click', () => abrir(l.id));
   b.querySelector('.quita-mesa').addEventListener('click', () => devolver(l));
   b.addEventListener('mouseenter', e => { if (e.pointerType !== 'touch') verNota(l, b); });
@@ -1179,7 +1182,11 @@ function verNota(l, el) {
   n.classList.add('ver');
   const w = n.offsetWidth, x = Math.max(8, Math.min(innerWidth - w - 8, centro - w / 2));
   n.style.left = x + 'px';
-  n.style.top = (rr.bottom + 9 + (parseFloat(getComputedStyle(el).getPropertyValue('--saca')) || 0) * (el.classList.contains('coincide') ? 1 : 0)) + 'px';
+  // Debajo del libro; si no cabe en la pantalla, encima, con el pico hacia abajo
+  const abajo = rr.bottom + 9 + (parseFloat(getComputedStyle(el).getPropertyValue('--saca')) || 0) * (el.classList.contains('coincide') ? 1 : 0);
+  const h = n.offsetHeight, arriba = abajo + h > innerHeight - 8 && rr.top - 9 - h >= 8;
+  n.classList.toggle('arriba', arriba);
+  n.style.top = (arriba ? rr.top - 9 - h : abajo) + 'px';
   n.style.setProperty('--pico', (centro - x) + 'px');
 }
 function ocultarNota(espera = 120) { clearTimeout(notaT); notaT = setTimeout(() => { $('#nota').classList.remove('ver'); notaId = null; }, espera); }
