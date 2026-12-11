@@ -1,5 +1,13 @@
 # Notas de versión
 
+## 1.9.0 · diciembre de 2026
+
+- **La Sala, dentro del campus virtual.** Cada aula de la Biblioteca digital
+  del Campus virtual de Vibe Coding Educativo y ChatGPT-IA-edu abre la Sala con
+  un solo tema: el tema como título, sin botones de tema, con la búsqueda, los
+  filtros y los idiomas dentro de él, y un botón «Volver al aula». Abierta
+  directamente, la Sala no cambia.
+
 ## 1.8.1 · diciembre de 2026
 
 - La nota con el título de un libro ya no se corta por abajo: si no cabe

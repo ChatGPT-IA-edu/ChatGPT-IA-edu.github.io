@@ -47,6 +47,10 @@ directamente con `#libro=<id>`, el número de su mensaje en el grupo.
   en el móvil, sobre un lomo, un libro de la mesa o una portada: leer, la
   ficha, leer luego, leído, devolver a la estantería, descargar, PageKeeper y
   compartir ([ADR 9](docs/adr/0009-menu-contextual-de-los-libros.md)).
+- **Dentro del campus virtual.** Con `?aula=<tema>`, la Sala de un solo tema,
+  sin botones de tema y con «Volver al aula»: así la incrusta cada aula de la
+  Biblioteca digital del campus de Vibe Coding Educativo y ChatGPT-IA-edu
+  ([ADR 10](docs/adr/0010-la-sala-dentro-del-campus.md)).
 
 La página no recoge datos de quien la visita ni carga nada de terceros. Guarda
 en el navegador, sin que salga de él, lo de «Mis lecturas» (se borra desde su
