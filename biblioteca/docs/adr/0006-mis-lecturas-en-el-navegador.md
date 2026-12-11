@@ -42,11 +42,18 @@ La Sala no tiene servidor ni cuentas, y no recoge datos de quien la visita
   marcas no bastaban para ver qué se está leyendo). Como los recién llegados
   en su carro, los libros empezados dejan su balda y pasan a una mesa, a la
   izquierda de la estantería: todos, tumbados para que el título se lea en
-  horizontal y quepa al lado la página por la que se va, en montones de cinco
-  (el último abierto, arriba; el montón de los más recientes, a la izquierda;
-  desde el tercer montón, en otra fila). Filtrar o buscar los trata como al
-  resto. En la ficha, «solo estaba hojeando» olvida la página guardada y lo
-  devuelve a su balda; «Leído» también, con su marca. Entre 821 y 1180 px de
+  horizontal y quepa al lado la página por la que se va, en montones de ocho
+  (el último abierto, arriba; desde el segundo montón, en otra fila, detrás).
+  El último que se abrió está abierto sobre la mesa (1.7.0, a petición de
+  Juanjo: «el libro que se está leyendo debería aparecer abierto»): título en
+  la página izquierda; en la derecha, la página y una barra de avance; al
+  tocarlo sigue la lectura en esa página. Filtrar o buscar los trata como al
+  resto.
+- **Sacarlos de la mesa, a la vista** (1.7.0, Juanjo pidió «algo que sea
+  fácil de ver y hacer»): cada libro de la mesa lleva una × siempre visible, y
+  la ficha, el botón «Devolver a la estantería». Olvida la página guardada y
+  lo devuelve a su balda sin preguntar; el aviso de abajo lleva «Deshacer»
+  durante siete segundos. «Leído» también lo saca, con su marca. Entre 821 y 1180 px de
   ancho, la mesa y el carro van en una fila encima de la estantería, para que
   quepa todo; en el móvil, encima, como ya iba el carro.
 - **La leyenda, plegada.** Estorbaba al lado de la estantería: ahora es un
@@ -69,5 +76,9 @@ portadas. El enlace a PageKeeper se comprobó abriéndolo en PageKeeper.
 
 Mesa (1.6.0): con siete empezados, dos montones, el más reciente arriba,
 ninguno repetido en las baldas ni en el carro; un filtro de tema deja en la
-mesa solo el que cumple; «solo estaba hojeando» lo devuelve a su balda y borra
-su registro. Sin desbordamiento en el móvil ni a 900, 1000 y 1200 px.
+mesa solo el que cumple; devolverlo lo pone en su balda y borra su registro.
+1.7.0: con uno y con siete empezados, el más reciente sale abierto y al
+tocarlo sigue en su página; la × de un tumbado y la del abierto lo devuelven
+(la del abierto no lo abre), «Deshacer» lo vuelve a poner con su página y el
+botón de la ficha también lo devuelve, en los tres navegadores, los tres
+tamaños y los dos temas; axe-core sin fallos. Sin desbordamiento en el móvil ni a 900, 1000 y 1200 px.

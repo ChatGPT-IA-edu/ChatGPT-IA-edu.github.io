@@ -1,5 +1,17 @@
 # Notas de versión
 
+## 1.7.0 · diciembre de 2026
+
+- **El libro que estás leyendo, abierto sobre la mesa.** Con el título en una
+  página y, en la otra, la página por la que vas y cuánto llevas. Al tocarlo,
+  sigues leyendo ahí. Los demás empezados, tumbados a su lado, en montones de
+  ocho.
+- **Sacar un libro de la mesa.** Cada uno lleva una × a la vista y la ficha,
+  el botón «Devolver a la estantería»: vuelve a su balda y se olvida la página.
+  El aviso deja deshacerlo. Sustituye a «solo estaba hojeando».
+- «Cómo se lee» recuerda que se pueden ver las portadas de frente, con un
+  botón que lleva a ellas.
+
 ## 1.6.0 · diciembre de 2026
 
 - **Mesa de lectura.** Lo que estás leyendo deja su balda y pasa a una mesa,

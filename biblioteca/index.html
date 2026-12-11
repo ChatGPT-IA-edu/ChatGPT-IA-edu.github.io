@@ -235,19 +235,47 @@ button.enlace { border: 0; background: none; padding: 0; font: inherit; color: #
 .ley-cab { display: flex; align-items: center; justify-content: space-between; margin: -4px -6px 0 0; }
 .ley-cab .btn-icono { width: 30px; height: 30px; color: #6b5643; }
 .leyenda[hidden] { display: none; }
+.ley-nota { margin: 4px 0 0; padding-top: 8px; border-top: 1px solid var(--borde); font-size: 12.5px; line-height: 1.4; max-width: 270px; color: #4a3a2a; }
+.ley-nota .enlace { font-weight: 700; }
 .leyenda { position: absolute; top: 54px; left: 16px; z-index: 6; background: var(--papel); color: #2a1d12; border: 2px solid var(--madera); border-radius: 8px; padding: 12px 14px; box-shadow: var(--sombra); font-size: 13px; display: grid; gap: 7px; min-width: 200px; }
 .leyenda strong { font-size: 14px; }
 /* La mesa de lectura: lo empezado, tumbado en montones de cinco, el último abierto arriba */
 .mesita { position: sticky; bottom: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; margin-bottom: 10px; }
 .mesita[hidden] { display: none; }
-.montones { display: flex; flex-wrap: wrap-reverse; justify-content: center; align-items: flex-end; gap: 0 10px; padding: 0 14px; max-width: 470px; }
+/* wrap-reverse cambia el sentido: flex-start es abajo, sobre el tablero */
+.montones { display: flex; flex-wrap: wrap-reverse; justify-content: center; align-items: flex-start; gap: 0 10px; padding: 0 14px; max-width: 470px; }
 .monton { display: flex; flex-direction: column-reverse; align-items: center; }
 .tumbado { --c: #555; position: relative; display: flex; align-items: center; gap: 8px; width: var(--lw, 196px); height: var(--lg, 24px); margin-left: var(--dx, 0); padding: 0 8px 0 10px; border: 0; border-radius: 2px 4px 4px 2px; background: linear-gradient(180deg, color-mix(in srgb, var(--c) 82%, #fff) 0%, var(--c) 30%, color-mix(in srgb, var(--c) 80%, #000) 100%); color: #f8f1e1; font: inherit; font-size: 12px; font-weight: 600; text-align: left; cursor: pointer; box-shadow: 0 2px 2px #0004, inset 4px 0 0 #0002; transition: transform .2s, opacity .2s, filter .2s; }
-.tumbado:hover, .tumbado:focus-visible { transform: translateX(6px); }
+.tumbado:hover, .tumbado:focus-within { transform: translateX(6px); }
+.tb-abre { flex: 1; min-width: 0; height: 100%; display: flex; align-items: center; gap: inherit; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.tb-abre:focus-visible, .am-abre:focus-visible, .quita-mesa:focus-visible { outline: 2px solid #ffd34d; outline-offset: 2px; }
+/* La × para devolverlo a su balda: siempre a la vista, en cada libro de la mesa */
+.quita-mesa { flex: none; display: grid; place-items: center; width: 18px; height: 18px; margin-right: -3px; padding: 0; border: 0; border-radius: 50%; background: #0000004d; color: #fff; cursor: pointer; }
+.quita-mesa .i { width: 11px; height: 11px; stroke-width: 3; }
+.quita-mesa:hover { background: var(--rojo); }
+.abierto-mesa .am-abre { position: absolute; inset: 0; z-index: 1; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 6px; }
+.abierto-mesa .quita-mesa { position: absolute; top: -8px; right: -9px; z-index: 2; width: 22px; height: 22px; background: #2a1d12; border: 2px solid #f8f1e1; box-shadow: 0 2px 4px #0004; }
+.abierto-mesa .quita-mesa .i { width: 12px; height: 12px; }
+.aviso .deshacer { margin-left: 8px; border: 1px solid #ffffff66; background: #ffffff1a; color: #fff; border-radius: 999px; padding: 3px 12px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.aviso .deshacer:hover { background: #ffffff33; }
 .tumbado .tt { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 1px 1px #0007; }
 .tumbado .pg { flex: none; font-size: 10.5px; background: #f8f1e1; color: #2a1d12; border-radius: 3px; padding: 1px 5px; font-weight: 700; }
-.tumbado.fuera { visibility: hidden; }
-.buscando .tumbado:not(.coincide), .filtrando .tumbado:not(.coincide) { opacity: .28; filter: grayscale(.7); }
+.enmesa.fuera { visibility: hidden; }
+.buscando .enmesa:not(.coincide), .filtrando .enmesa:not(.coincide) { opacity: .28; filter: grayscale(.7); }
+/* El que estás leyendo, abierto sobre la mesa: el título en la página izquierda; en la derecha, por dónde vas */
+.abierto-mesa { --c: #555; position: relative; flex: none; width: 214px; height: 96px; margin: 0 4px 5px; padding: 0; border: 0; background: none; font: inherit; color: #2a1d12; cursor: pointer; transition: transform .2s, opacity .2s, filter .2s; }
+.abierto-mesa:hover, .abierto-mesa:focus-within { transform: translateY(-4px); }
+.abierto-mesa .tapa { position: absolute; left: -5px; right: -5px; top: 8px; bottom: -5px; background: linear-gradient(color-mix(in srgb, var(--c) 85%, #fff), var(--c) 40%, color-mix(in srgb, var(--c) 75%, #000)); border-radius: 4px; box-shadow: 0 4px 6px #0005; }
+.abierto-mesa .hoja { position: absolute; top: 0; bottom: 0; width: 50%; display: flex; flex-direction: column; gap: 3px; padding: 10px 11px 8px; text-align: left; overflow: hidden; box-shadow: 0 1px 1px #0002;
+  background-image: repeating-linear-gradient(#0000 0 9px, #2a1d1214 9px 10px); background-position: 0 44px; background-repeat: repeat-x; background-size: 100% calc(100% - 52px); }
+.abierto-mesa .izq { left: 0; border-radius: 10px 2px 0 3px / 7px 2px 0 3px; background-color: #fbf6ea; background-image: repeating-linear-gradient(#0000 0 9px, #2a1d1214 9px 10px), linear-gradient(90deg, #0000 75%, #0000001c); background-position: 0 50px, 0 0; background-size: 100% calc(100% - 58px), 100% 100%; }
+.abierto-mesa .der { right: 0; border-radius: 2px 10px 3px 0 / 2px 7px 3px 0; background-color: #fbf6ea; background-image: linear-gradient(270deg, #0000 75%, #0000001c); background-position: 0 0; background-size: 100% 100%; align-items: flex-start; }
+.abierto-mesa .tt { font-size: 11.5px; font-weight: 700; line-height: 1.2; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.abierto-mesa .der b { font-size: 17px; line-height: 1.1; color: #1f7a4d; }
+.abierto-mesa .der span { font-size: 11px; color: #6b5643; }
+.abierto-mesa .avance { display: block; width: 100%; height: 4px; margin-top: 5px; background: #2a1d1222; border-radius: 2px; overflow: hidden; }
+.abierto-mesa .avance i { display: block; height: 100%; background: #1f7a4d; }
+.abierto-mesa .marcapag { position: absolute; left: calc(50% + 5px); bottom: -17px; width: 7px; height: 24px; background: var(--rojo); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%); }
 .mesita .tablero { align-self: stretch; height: 16px; background: linear-gradient(var(--madera-clara), var(--madera) 40%, var(--madera-osc)); border-radius: 4px; box-shadow: 0 6px 10px #0004; }
 .mesita .patas { align-self: stretch; display: flex; justify-content: space-between; padding: 0 16px; }
 /* Escritorio estrecho: la mesa y el carrito, en una fila encima de la estantería, para que quepa todo */
@@ -490,9 +518,9 @@ mark { background: #ffe08a; color: #2a1d12; border-radius: 2px; padding: 0 1px; 
   #btn-tema { margin-left: auto; }
   .sala { flex-direction: column; align-items: stretch; gap: 14px; padding: 40px 10px 16px; overflow: visible; background: var(--pared); }
   .mesita { order: 1; position: relative; margin: 0; } .mesita .patas i { height: 26px; } .mesita .cartel { margin: 0 0 12px; }
-  .montones { max-width: 100%; padding: 0 6px; } .tumbado { width: min(var(--lw), calc(50vw - 24px)); margin-left: 0; font-size: 11.5px; } .carrito { order: 1; } .mueble { order: 2; }
+  .montones { max-width: 100%; padding: 0 4px; gap: 0 6px; } .tumbado { width: min(var(--lw), calc(50vw - 26px)); margin-left: 0; font-size: 11px; padding: 0 6px 0 8px; gap: 5px; } .abierto-mesa { width: min(214px, calc(50vw - 30px)); margin: 0 2px 5px; } .carrito { order: 1; } .mueble { order: 2; }
   .b-leyenda { top: 8px; left: 10px; } .leyenda { top: 46px; left: 10px; right: 10px; grid-template-columns: 1fr 1fr; }
-  .leyenda strong { grid-column: 1 / -1; }
+  .ley-cab, .ley-nota { grid-column: 1 / -1; max-width: none; }
   .aviso { font-size: 13px; bottom: 16px; }
   .lampara { display: none; }
   .mueble { max-width: none; padding: 10px 10px 0; }
@@ -633,6 +661,7 @@ mark { background: #ffe08a; color: #2a1d12; border-radius: 2px; padding: 0 1px; 
     <span id="ley-luego" hidden><span class="ej"><i class="pt luego"></i></span>Punto rojo: para leer luego</span>
     <span id="ley-leido" hidden><span class="ej"><i class="ck"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></i></span>Ya lo has leído</span>
     <span><span class="ej"><i style="width:10px;height:26px;background:#9a541f;border-radius:4px 4px 0 0"></i></span>Separador: pulsa para ver el tema</span>
+    <p class="ley-nota">¿Prefieres verlos de frente, con la portada y el título en horizontal? <button type="button" class="enlace" id="ley-portadas">Ver las portadas</button> (también con el botón «Portadas» de arriba).</p>
   </aside>
   <aside class="mesita" id="mesita" hidden aria-label="Leyendo: lo que tienes empezado">
     <div class="cartel"><strong>Leyendo</strong><span>lo que tienes empezado</span></div>
@@ -655,7 +684,7 @@ mark { background: #ffe08a; color: #2a1d12; border-radius: 2px; padding: 0 1px; 
 </main>
 <main class="expositor" id="expositor" hidden aria-label="Portadas de la biblioteca"></main>
 
-<footer>Documentos compartidos en el <a href="https://t.me/ChatGPTedu/21753" target="_blank" rel="noopener">tema Biblioteca digital</a> del grupo <a href="../">ChatGPT-IA-edu</a>. Cada uno conserva su autoría y su licencia; aquí solo se guardan los que la licencia permite. · <a href="../privacidad.html">Privacidad</a> · <a href="https://github.com/ChatGPT-IA-edu/ChatGPT-IA-edu.github.io/blob/main/biblioteca/CHANGELOG.md" target="_blank" rel="noopener">Versión 1.6.0</a></footer>
+<footer>Documentos compartidos en el <a href="https://t.me/ChatGPTedu/21753" target="_blank" rel="noopener">tema Biblioteca digital</a> del grupo <a href="../">ChatGPT-IA-edu</a>. Cada uno conserva su autoría y su licencia; aquí solo se guardan los que la licencia permite. · <a href="../privacidad.html">Privacidad</a> · <a href="https://github.com/ChatGPT-IA-edu/ChatGPT-IA-edu.github.io/blob/main/biblioteca/CHANGELOG.md" target="_blank" rel="noopener">Versión 1.7.0</a></footer>
 
 <div class="nota" id="nota" aria-hidden="true"></div>
 
@@ -857,26 +886,54 @@ function pintar() {
   if (abiertoId != null) { const o = origen(abiertoId); if (o) o.classList.add('fuera'); }
   pintarBarra();
 }
-// La mesa: todos los empezados, tumbados en montones de cinco; a la izquierda el montón de los más recientes y,
+// La mesa: el último abierto, abierto; los demás empezados, tumbados en montones de ocho; a la izquierda el montón de los más recientes y,
 // en cada uno, el último abierto arriba. El título va en horizontal y al lado, la página por la que vas
-const POR_MONTON = 5;
+const POR_MONTON = 8;
 function pintarMesa(enMesa) {
   const caja = $('#montones'); caja.innerHTML = '';
   $('#mesita').hidden = !enMesa.length;
-  for (let i = 0; i < enMesa.length; i += POR_MONTON) {
+  // El último que has abierto, abierto sobre la mesa; los demás, en montones a su lado
+  if (enMesa.length) caja.appendChild(libroAbierto(enMesa[0]));
+  const resto = enMesa.slice(1);
+  for (let i = 0; i < resto.length; i += POR_MONTON) {
     const m = document.createElement('div'); m.className = 'monton';
     // column-reverse: el primero del DOM queda abajo, así que el más reciente se pone el último
-    enMesa.slice(i, i + POR_MONTON).forEach(l => m.prepend(tumbado(l)));
+    resto.slice(i, i + POR_MONTON).forEach(l => m.prepend(tumbado(l)));
     caja.appendChild(m);
   }
 }
+const botonQuitar = l => `<button type="button" class="quita-mesa" title="Ya no lo estás leyendo: devuélvelo a su balda" aria-label="Devuelve «${esc(l.corto || l.titulo)}» a su balda"><svg class="i"><use href="#i-x"/></svg></button>`;
+// Devolver a la estantería: se olvida la página y vuelve a su balda; el aviso deja deshacerlo
+function devolver(l, desdeFicha) {
+  const antes = { ...LECT[l.id] };
+  delete LECT[l.id].p; delete LECT[l.id].n;
+  guardarLecturas(); ocultarNota(); refrescarLecturas();
+  if (desdeFicha) abrir(l.id, true);
+  avisarDeshacer(`«${l.corto || l.titulo}» ha vuelto a su balda.`, () => {
+    LECT[l.id] = antes; guardarLecturas(); refrescarLecturas();
+    if (abiertoId === l.id) abrir(l.id, true);
+    avisar(`«${l.corto || l.titulo}» vuelve a estar en la mesa.`, 2500);
+  });
+}
+function libroAbierto(l) {
+  const r = LECT[l.id], b = document.createElement('div'), pc = Math.max(3, Math.min(100, Math.round(100 * r.p / r.n)));
+  b.className = 'abierto-mesa enmesa'; b.dataset.id = l.id;
+  b.style.setProperty('--c', TEMAS[l.tema].c);
+  b.innerHTML = `<span class="tapa" aria-hidden="true"></span><span class="hoja izq" aria-hidden="true"><span class="tt">${esc(l.corto || tituloLomo(l))}</span></span><span class="hoja der" aria-hidden="true"><b>p. ${r.p}</b><span>de ${r.n}</span><span class="avance"><i style="width:${pc}%"></i></span></span><span class="marcapag" aria-hidden="true"></span>` +
+    `<button type="button" class="am-abre" title="Sigue leyendo «${esc(l.corto || l.titulo)}» en la p. ${r.p}"><span class="vh">Sigue leyendo «${esc(l.titulo)}» en la página ${r.p} de ${r.n}</span></button>` + botonQuitar(l);
+  b.querySelector('.am-abre').addEventListener('click', () => { abrir(l.id); leer(l, r.p); });
+  b.querySelector('.quita-mesa').addEventListener('click', () => devolver(l));
+  b.addEventListener('mouseenter', e => { if (e.pointerType !== 'touch') verNota(l, b); });
+  b.addEventListener('mouseleave', () => ocultarNota());
+  return b;
+}
 function tumbado(l) {
-  const r = LECT[l.id], b = document.createElement('button');
-  b.type = 'button'; b.className = 'tumbado'; b.dataset.id = l.id;
+  const r = LECT[l.id], b = document.createElement('div');
+  b.className = 'tumbado enmesa'; b.dataset.id = l.id;
   b.style.cssText = `--c:${TEMAS[l.tema].c};--lw:${172 + (l.id % 5) * 7}px;--lg:${Math.round(20 + Math.min(10, (l.paginas || 60) / 40))}px;--dx:${((l.id % 5) - 2) * 4}px`;
-  b.innerHTML = `<span class="tt">${esc(l.corto || tituloLomo(l))}</span><span class="pg">p. ${r.p}</span>`;
-  b.title = `${l.titulo}. Vas por la página ${r.p} de ${r.n}. Abre su ficha`;
-  b.addEventListener('click', () => abrir(l.id));
+  b.innerHTML = `<button type="button" class="tb-abre" title="${esc(l.titulo)}. Vas por la página ${r.p} de ${r.n}. Abre su ficha"><span class="tt">${esc(l.corto || tituloLomo(l))}</span><span class="pg">p. ${r.p}</span></button>` + botonQuitar(l);
+  b.querySelector('.tb-abre').addEventListener('click', () => abrir(l.id));
+  b.querySelector('.quita-mesa').addEventListener('click', () => devolver(l));
   b.addEventListener('mouseenter', e => { if (e.pointerType !== 'touch') verNota(l, b); });
   b.addEventListener('mouseleave', () => ocultarNota());
   return b;
@@ -1087,7 +1144,7 @@ function cambiarVista(v) {
 $('#v-estante').addEventListener('click', () => cambiarVista('estante'));
 $('#v-portadas').addEventListener('click', () => cambiarVista('portadas'));
 function origen(id) {
-  return vista === 'portadas' ? document.querySelector(`#expositor .tarjeta[data-id="${id}"] .cubierta`) : document.querySelector(`.libro[data-id="${id}"], .tumbado[data-id="${id}"]`);
+  return vista === 'portadas' ? document.querySelector(`#expositor .tarjeta[data-id="${id}"] .cubierta`) : document.querySelector(`.libro[data-id="${id}"], .enmesa[data-id="${id}"]`);
 }
 
 /* Etiqueta horizontal en el borde de la balda, bajo el libro que se señala */
@@ -1272,7 +1329,7 @@ function aplicarBusqueda() {
   const buscando = hayBusqueda(), activo = buscando || hayFiltros();
   sala.classList.toggle('buscando', buscando);
   sala.classList.toggle('filtrando', !buscando && hayFiltros());
-  document.querySelectorAll('.libro, .tumbado').forEach(b => {
+  document.querySelectorAll('.libro, .enmesa').forEach(b => {
     const l = LIBROS.find(x => x.id == b.dataset.id), r = resultados.get(l.id);
     const vale = activo && (!buscando || !!r) && pasaFiltros(l);
     b.classList.toggle('coincide', vale);
@@ -1290,7 +1347,7 @@ function aplicarBusqueda() {
   });
   // El carro y la mesa, fuera si se quedan sin libros a la vista (vacíos o todos filtrados)
   $('#carrito').classList.toggle('oculto', !$('#carro .libro:not(.oculto)'));
-  $('#mesita').classList.toggle('oculto', !$('#montones .tumbado:not(.oculto)'));
+  $('#mesita').classList.toggle('oculto', !$('#montones .enmesa:not(.oculto)'));
   const res = $('#resultado');
   const esp = Object.keys(PROC).filter(p => !FUERA.includes(p) && LIBROS.some(l => (l.proc || []).includes(p))), todaEsp = esp.length > 1 && esp.every(p => procs.has(p));
   const ofi = n => (n === 1 ? 'oficial ' : 'oficiales ') + (todaEsp ? ['de <b>España</b>'] : []).concat([...procs].filter(p => !(todaEsp && esp.includes(p))).map(p => procDe(p).replace(/^(del?|de la) /, '$1 <b>') + '</b>')).join(' o ');
@@ -1445,11 +1502,12 @@ function pintarMiLectura(l) {
   let caja = $('#mi-lectura');
   if (!caja) { caja = document.createElement('div'); caja.id = 'mi-lectura'; caja.className = 'mi-lectura'; $('#ficha-meta').after(caja); }
   const e = estadoDe(l.id), r = LECT[l.id] || {};
-  caja.innerHTML = (e === 'leyendo' ? `<span class="va">Vas por la <b>p. ${r.p}</b> de ${r.n} · <button type="button" class="enlace" id="ml-inicio">leer desde el principio</button> · <button type="button" class="enlace" id="ml-hojear" title="Olvida la página guardada y lo devuelve a su balda">solo estaba hojeando</button></span>` : '') +
+  caja.innerHTML = (e === 'leyendo' ? `<span class="va">Vas por la <b>p. ${r.p}</b> de ${r.n} · <button type="button" class="enlace" id="ml-inicio">leer desde el principio</button></span>` : '') +
     `<button type="button" class="mlbtn luego" id="ml-luego" aria-pressed="${!!r.luego && e !== 'leido'}" title="${r.luego && e !== 'leido' ? 'Está apuntado para leer luego. Pulsa para quitarlo' : 'Lo apunta en «Mis lecturas» para leerlo más adelante'}"><svg class="i"><use href="#i-luego"/></svg>Leer luego</button>` +
-    `<button type="button" class="mlbtn" id="ml-leido" aria-pressed="${e === 'leido'}" title="${e === 'leido' ? 'Ya lo has leído. Pulsa para dejarlo como no leído' : 'Lo marca como leído en «Mis lecturas»'}"><svg class="i"><use href="#i-hecho"/></svg>Leído</button>`;
+    `<button type="button" class="mlbtn" id="ml-leido" aria-pressed="${e === 'leido'}" title="${e === 'leido' ? 'Ya lo has leído. Pulsa para dejarlo como no leído' : 'Lo marca como leído en «Mis lecturas»'}"><svg class="i"><use href="#i-hecho"/></svg>Leído</button>` +
+    (e === 'leyendo' ? `<button type="button" class="mlbtn" id="ml-devolver" title="Ya no lo estás leyendo: sale de la mesa y vuelve a su balda"><svg class="i"><use href="#i-estante"/></svg>Devolver a la estantería</button>` : '');
   const ini = $('#ml-inicio'); if (ini) ini.onclick = () => leer(l, 1);
-  const hoj = $('#ml-hojear'); if (hoj) hoj.onclick = () => { const x = LECT[l.id]; delete x.p; delete x.n; tocoLectura(l, 'Devuelto a su balda: ya no está en la mesa.'); };
+  const dev = $('#ml-devolver'); if (dev) dev.onclick = () => devolver(l, true);
   $('#ml-luego').onclick = () => { const x = LECT[l.id] || (LECT[l.id] = {}); x.luego = !(x.luego && e !== 'leido'); if (x.luego) delete x.leido; tocoLectura(l, x.luego ? 'Apuntado para leer luego.' : 'Quitado de «Leer luego».'); };
   $('#ml-leido').onclick = () => { const x = LECT[l.id] || (LECT[l.id] = {}); x.leido = e !== 'leido'; if (x.leido) delete x.luego; tocoLectura(l, x.leido ? 'Marcado como leído.' : 'Ya no está marcado como leído.'); };
 }
@@ -1986,9 +2044,15 @@ let reajuste;
 addEventListener('resize', () => { if ($('#lector').hidden || !LT.doc) return; clearTimeout(reajuste); const p = LT.p; reajuste = setTimeout(() => mostrar(p, 0), 150); });
 
 /* Avisos */
+function avisarDeshacer(txt, fn) {
+  const a = $('#aviso');
+  a.innerHTML = `<span>${esc(txt)}</span> <button type="button" class="deshacer">Deshacer</button>`;
+  a.querySelector('.deshacer').addEventListener('click', ev => { ev.stopPropagation(); a.classList.remove('ver'); fn(); });
+  a.classList.add('ver'); clearTimeout(avisoT); avisoT = setTimeout(() => a.classList.remove('ver'), 7000);
+}
 let avisoT;
 function avisar(txt, ms = 3500) {
-  const a = $('#aviso'); a.textContent = txt; a.classList.add('ver');
+  const a = $('#aviso'); a.textContent = txt; a.classList.add('ver'); a.onclick = null;
   clearTimeout(avisoT); avisoT = setTimeout(() => a.classList.remove('ver'), ms);
 }
 
@@ -2031,6 +2095,7 @@ function abrirLeyenda() { $('#leyenda').hidden = false; $('#b-leyenda').setAttri
 function cerrarLeyenda() { $('#leyenda').hidden = true; $('#b-leyenda').setAttribute('aria-expanded', 'false'); }
 $('#b-leyenda').addEventListener('click', () => $('#leyenda').hidden ? abrirLeyenda() : cerrarLeyenda());
 $('#ley-cerrar').addEventListener('click', () => { cerrarLeyenda(); $('#b-leyenda').focus(); });
+$('#ley-portadas').addEventListener('click', () => { cerrarLeyenda(); cambiarVista('portadas'); });
 document.addEventListener('pointerdown', e => { if (!$('#leyenda').hidden && !e.target.closest('#leyenda, #b-leyenda')) cerrarLeyenda(); });
 
 /* Tema */
