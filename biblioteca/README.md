@@ -43,6 +43,10 @@ directamente con `#libro=<id>`, el número de su mensaje en el grupo.
   devuelve a su balda. Para notas, subrayados o seguir en otro dispositivo, cada
   ficha lleva a PageKeeper con el documento ya cargado
   ([ADR 6](docs/adr/0006-mis-lecturas-en-el-navegador.md)).
+- **Menú de cada libro.** Con el botón derecho, o dejando el dedo medio segundo
+  en el móvil, sobre un lomo, un libro de la mesa o una portada: leer, la
+  ficha, leer luego, leído, devolver a la estantería, descargar, PageKeeper y
+  compartir ([ADR 9](docs/adr/0009-menu-contextual-de-los-libros.md)).
 
 La página no recoge datos de quien la visita ni carga nada de terceros. Guarda
 en el navegador, sin que salga de él, lo de «Mis lecturas» (se borra desde su
@@ -109,7 +113,10 @@ con `npm install` hecho en `herramientas/`.
 7. «Aspecto»: con la página oscura, el papel y el texto se invierten; «Imágenes
    en su color» devuelve el suyo a las fotos; al cambiar el tema de la Sala,
    la página lo sigue. En las dos páginas, la continua y las miniaturas.
-8. Chromium, Firefox y WebKit, en escritorio, móvil y tableta, tema claro y
+8. Menú de cada libro: botón derecho y pulsación larga, en las baldas, la mesa
+   y las portadas, sin abrir el libro; sus marcas cambian el lomo y Esc lo
+   cierra.
+9. Chromium, Firefox y WebKit, en escritorio, móvil y tableta, tema claro y
    oscuro, y axe-core sin fallos.
 
 ## Créditos

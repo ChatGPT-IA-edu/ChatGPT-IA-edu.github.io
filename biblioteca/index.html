@@ -256,6 +256,18 @@ button.enlace { border: 0; background: none; padding: 0; font: inherit; color: #
 .abierto-mesa .am-abre { position: absolute; inset: 0; z-index: 1; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 6px; }
 .abierto-mesa .quita-mesa { position: absolute; top: -8px; right: -9px; z-index: 2; width: 22px; height: 22px; background: #2a1d12; border: 2px solid #f8f1e1; box-shadow: 0 2px 4px #0004; }
 .abierto-mesa .quita-mesa .i { width: 12px; height: 12px; }
+/* Menú contextual de un libro: botón derecho, o el dedo quieto medio segundo en el móvil */
+.libro, .enmesa, .tarjeta { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+.menu-libro { position: fixed; z-index: 80; min-width: 230px; max-width: min(300px, calc(100vw - 16px)); max-height: calc(100vh - 16px); overflow: auto; background: #fffaf0; color: #2a1d12; border: 1px solid #d8cbb3; border-radius: 12px; box-shadow: 0 16px 44px #0006; padding: 6px; }
+.menu-libro[hidden] { display: none; }
+.menu-libro .ml-tit { padding: 6px 10px 8px; font-size: 12.5px; font-weight: 700; color: #6b5643; border-bottom: 1px solid #e8dcc6; margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.menu-libro button { display: flex; align-items: center; gap: 10px; width: 100%; border: 0; background: transparent; padding: 9px 10px; border-radius: 7px; cursor: pointer; text-align: left; font: inherit; font-size: 14px; color: #2a1d12; }
+.menu-libro button .i { width: 17px; height: 17px; flex: none; color: #6b5643; }
+.menu-libro button:focus-visible { background: #fff0c7; outline: none; }
+@media (hover: hover) { .menu-libro button:hover { background: #fff0c7; } }
+.menu-libro button[aria-checked="true"] .i { color: #1f7a4d; }
+.menu-libro hr { border: 0; border-top: 1px solid #e8dcc6; margin: 4px 6px; }
+@media (hover: none) { .menu-libro button { padding: 12px 10px; } }
 .aviso .deshacer { margin-left: 8px; border: 1px solid #ffffff66; background: #ffffff1a; color: #fff; border-radius: 999px; padding: 3px 12px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
 .aviso .deshacer:hover { background: #ffffff33; }
 .tumbado .tt { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 1px 1px #0007; }
@@ -265,15 +277,18 @@ button.enlace { border: 0; background: none; padding: 0; font: inherit; color: #
 /* El que estás leyendo, abierto sobre la mesa: el título en la página izquierda; en la derecha, por dónde vas */
 .abierto-mesa { --c: #555; position: relative; flex: none; width: 214px; height: 96px; margin: 0 4px 5px; padding: 0; border: 0; background: none; font: inherit; color: #2a1d12; cursor: pointer; transition: transform .2s, opacity .2s, filter .2s; }
 .abierto-mesa:hover, .abierto-mesa:focus-within { transform: translateY(-4px); }
-.abierto-mesa .tapa { position: absolute; left: -5px; right: -5px; top: 8px; bottom: -5px; background: linear-gradient(color-mix(in srgb, var(--c) 85%, #fff), var(--c) 40%, color-mix(in srgb, var(--c) 75%, #000)); border-radius: 4px; box-shadow: 0 4px 6px #0005; }
-.abierto-mesa .hoja { position: absolute; top: 0; bottom: 0; width: 50%; display: flex; flex-direction: column; gap: 3px; padding: 10px 11px 8px; text-align: left; overflow: hidden; box-shadow: 0 1px 1px #0002;
-  background-image: repeating-linear-gradient(#0000 0 9px, #2a1d1214 9px 10px); background-position: 0 44px; background-repeat: repeat-x; background-size: 100% calc(100% - 52px); }
-.abierto-mesa .izq { left: 0; border-radius: 10px 2px 0 3px / 7px 2px 0 3px; background-color: #fbf6ea; background-image: repeating-linear-gradient(#0000 0 9px, #2a1d1214 9px 10px), linear-gradient(90deg, #0000 75%, #0000001c); background-position: 0 50px, 0 0; background-size: 100% calc(100% - 58px), 100% 100%; }
-.abierto-mesa .der { right: 0; border-radius: 2px 10px 3px 0 / 2px 7px 3px 0; background-color: #fbf6ea; background-image: linear-gradient(270deg, #0000 75%, #0000001c); background-position: 0 0; background-size: 100% 100%; align-items: flex-start; }
+.abierto-mesa .dib { position: absolute; left: -8px; top: -6px; width: calc(100% + 16px); height: calc(100% + 14px); overflow: visible; filter: drop-shadow(0 4px 4px #0004); }
+.abierto-mesa .dib .tapa { fill: var(--c); }
+.abierto-mesa .dib .canto { fill: #ede3cc; stroke: #cbbd9f; stroke-width: .8; vector-effect: non-scaling-stroke; }
+.abierto-mesa .dib .pag { fill: #fcf8ee; stroke: #d9ccb0; stroke-width: .8; vector-effect: non-scaling-stroke; }
+.abierto-mesa .dib .renglones path { fill: none; stroke: #2a1d1224; stroke-width: 1.6; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.abierto-mesa .ptx { position: absolute; top: 9px; width: 44%; display: flex; flex-direction: column; gap: 2px; text-align: left; }
+.abierto-mesa .izq { left: 11px; }
+.abierto-mesa .der { left: calc(50% + 10px); align-items: flex-start; }
 .abierto-mesa .tt { font-size: 11.5px; font-weight: 700; line-height: 1.2; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .abierto-mesa .der b { font-size: 17px; line-height: 1.1; color: #1f7a4d; }
-.abierto-mesa .der span { font-size: 11px; color: #6b5643; }
-.abierto-mesa .avance { display: block; width: 100%; height: 4px; margin-top: 5px; background: #2a1d1222; border-radius: 2px; overflow: hidden; }
+.abierto-mesa .der span { font-size: 11px; line-height: 1.35; color: #6b5643; }
+.abierto-mesa .avance { position: static; display: block; flex: none; width: 85%; height: 4px; margin-top: 3px; background: #2a1d1222; border-radius: 2px; overflow: hidden; }
 .abierto-mesa .avance i { display: block; height: 100%; background: #1f7a4d; }
 .abierto-mesa .marcapag { position: absolute; left: calc(50% + 5px); bottom: -17px; width: 7px; height: 24px; background: var(--rojo); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%); }
 .mesita .tablero { align-self: stretch; height: 16px; background: linear-gradient(var(--madera-clara), var(--madera) 40%, var(--madera-osc)); border-radius: 4px; box-shadow: 0 6px 10px #0004; }
@@ -684,7 +699,7 @@ mark { background: #ffe08a; color: #2a1d12; border-radius: 2px; padding: 0 1px; 
 </main>
 <main class="expositor" id="expositor" hidden aria-label="Portadas de la biblioteca"></main>
 
-<footer>Documentos compartidos en el <a href="https://t.me/ChatGPTedu/21753" target="_blank" rel="noopener">tema Biblioteca digital</a> del grupo <a href="../">ChatGPT-IA-edu</a>. Cada uno conserva su autoría y su licencia; aquí solo se guardan los que la licencia permite. · <a href="../privacidad.html">Privacidad</a> · <a href="https://github.com/ChatGPT-IA-edu/ChatGPT-IA-edu.github.io/blob/main/biblioteca/CHANGELOG.md" target="_blank" rel="noopener">Versión 1.7.0</a></footer>
+<footer>Documentos compartidos en el <a href="https://t.me/ChatGPTedu/21753" target="_blank" rel="noopener">tema Biblioteca digital</a> del grupo <a href="../">ChatGPT-IA-edu</a>. Cada uno conserva su autoría y su licencia; aquí solo se guardan los que la licencia permite. · <a href="../privacidad.html">Privacidad</a> · <a href="https://github.com/ChatGPT-IA-edu/ChatGPT-IA-edu.github.io/blob/main/biblioteca/CHANGELOG.md" target="_blank" rel="noopener">Versión 1.8.0</a></footer>
 
 <div class="nota" id="nota" aria-hidden="true"></div>
 
@@ -762,6 +777,7 @@ mark { background: #ffe08a; color: #2a1d12; border-radius: 2px; padding: 0 1px; 
 </div>
 
 <div class="aviso" id="aviso" role="status"></div>
+<div class="menu-libro" id="menu-libro" role="menu" hidden></div>
 
 <script>
 const TEMAS = {
@@ -919,7 +935,7 @@ function libroAbierto(l) {
   const r = LECT[l.id], b = document.createElement('div'), pc = Math.max(3, Math.min(100, Math.round(100 * r.p / r.n)));
   b.className = 'abierto-mesa enmesa'; b.dataset.id = l.id;
   b.style.setProperty('--c', TEMAS[l.tema].c);
-  b.innerHTML = `<span class="tapa" aria-hidden="true"></span><span class="hoja izq" aria-hidden="true"><span class="tt">${esc(l.corto || tituloLomo(l))}</span></span><span class="hoja der" aria-hidden="true"><b>p. ${r.p}</b><span>de ${r.n}</span><span class="avance"><i style="width:${pc}%"></i></span></span><span class="marcapag" aria-hidden="true"></span>` +
+  b.innerHTML = `<svg class="dib" viewBox="0 0 230 112" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="lomo-sombra" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".42" stop-color="#000" stop-opacity=".05"/><stop offset=".5" stop-color="#000" stop-opacity=".2"/><stop offset=".58" stop-color="#000" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient></defs><path class="tapa" d="M4 16 Q60 9 115 18 Q170 9 226 16 L226 104 Q170 98 115 108 Q60 98 4 104 Z"/><path class="canto" d="M9 13 Q60 5 115 15 L115 104 Q60 94 9 100 Z"/><path class="canto" d="M12 11 Q60 3 115 13 L115 102 Q60 92 12 98 Z"/><path class="canto" d="M221 13 Q170 5 115 15 L115 104 Q170 94 221 100 Z"/><path class="canto" d="M218 11 Q170 3 115 13 L115 102 Q170 92 218 98 Z"/><path class="pag" d="M15 8 Q62 0 115 11 L115 100 Q62 89 15 95 Z"/><path class="pag" d="M215 8 Q168 0 115 11 L115 100 Q168 89 215 95 Z"/><rect x="85" y="4" width="60" height="100" fill="url(#lomo-sombra)"/><g class="renglones"><path d="M26 62 Q62 57 104 64"/><path d="M26 70 Q62 65 104 72"/><path d="M26 78 Q62 73 104 80"/><path d="M26 86 Q62 81 90 86"/><path d="M126 70 Q168 65 204 68"/><path d="M126 78 Q168 73 204 76"/><path d="M126 86 Q168 81 190 83"/></g></svg><span class="ptx izq" aria-hidden="true"><span class="tt">${esc(l.corto || tituloLomo(l))}</span></span><span class="ptx der" aria-hidden="true"><b>p. ${r.p}</b><span>de ${r.n}</span><span class="avance"><i style="width:${pc}%"></i></span></span><span class="marcapag" aria-hidden="true"></span>` +
     `<button type="button" class="am-abre" title="Sigue leyendo «${esc(l.corto || l.titulo)}» en la p. ${r.p}"><span class="vh">Sigue leyendo «${esc(l.titulo)}» en la página ${r.p} de ${r.n}</span></button>` + botonQuitar(l);
   b.querySelector('.am-abre').addEventListener('click', () => { abrir(l.id); leer(l, r.p); });
   b.querySelector('.quita-mesa').addEventListener('click', () => devolver(l));
@@ -1150,6 +1166,7 @@ function origen(id) {
 /* Etiqueta horizontal en el borde de la balda, bajo el libro que se señala */
 let notaT, notaId = null;
 function verNota(l, el) {
+  if (!$('#menu-libro').hidden) return;
   clearTimeout(notaT);
   const n = $('#nota'), r = resultados.get(l.id);
   if (notaId !== l.id) {
@@ -2042,6 +2059,96 @@ function cambiarZoom(z, px, py) {
 })();
 let reajuste;
 addEventListener('resize', () => { if ($('#lector').hidden || !LT.doc) return; clearTimeout(reajuste); const p = LT.p; reajuste = setTimeout(() => mostrar(p, 0), 150); });
+
+/* Menú contextual de los libros, en la estantería, el carro, la mesa y las portadas */
+function cambioLectura(l, fn, txt) {
+  const x = LECT[l.id] || (LECT[l.id] = {}); fn(x); x.t = x.t || Date.now();
+  guardarLecturas(); refrescarLecturas();
+  if (abiertoId === l.id) abrir(l.id, true);
+  avisar(txt + ' Solo en este navegador.', 2500);
+}
+let menuDe = null;
+function abrirMenuLibro(l, x, y, el) {
+  ocultarNota(0);
+  const e = estadoDe(l.id), r = LECT[l.id] || {}, m = $('#menu-libro');
+  const it = (id, icono, txt, extra = '') => `<button type="button" role="menuitem" data-a="${id}"${extra}><svg class="i"><use href="#i-${icono}"/></svg>${txt}</button>`;
+  m.innerHTML = `<div class="ml-tit" aria-hidden="true">${esc(l.corto || l.titulo)}</div>` +
+    (l.abierta ? it('leer', 'leer', e === 'leyendo' ? `Seguir en la p. ${r.p}` : 'Leer') : l.url ? it('web', 'externo', 'Leer en su web') : '') +
+    it('ficha', 'indice', 'Ver la ficha') + '<hr>' +
+    it('luego', 'luego', r.luego && e !== 'leido' ? 'Quitar de «Leer luego»' : 'Leer luego') +
+    it('leido', 'hecho', e === 'leido' ? 'Ya no está leído' : 'Marcar como leído') +
+    (e === 'leyendo' ? it('devolver', 'estante', 'Devolver a la estantería') : '') + '<hr>' +
+    (l.abierta ? it('bajar', 'bajar', 'Descargar') + it('pk', 'pagekeeper', 'Leer en PageKeeper') : '') +
+    it('copiar', 'enlace', 'Copiar el enlace') +
+    it('grupo', 'telegram', 'Ver en el grupo') +
+    (l.abierta && l.url ? it('web', 'externo', 'Web oficial') : '');
+  m.setAttribute('aria-label', `Acciones de «${l.corto || l.titulo}»`);
+  m.hidden = false; menuDe = { l, el };
+  const w = m.offsetWidth, h = m.offsetHeight;
+  m.style.left = Math.max(8, Math.min(innerWidth - w - 8, x)) + 'px';
+  m.style.top = Math.max(8, Math.min(innerHeight - h - 8, y)) + 'px';
+  m.querySelector('button').focus({ preventScroll: true });
+}
+function cerrarMenuLibro(volver) {
+  const m = $('#menu-libro'); if (m.hidden) return;
+  m.hidden = true;
+  if (volver && menuDe && menuDe.el && menuDe.el.isConnected) (menuDe.el.matches('button') ? menuDe.el : menuDe.el.querySelector('button') || menuDe.el).focus({ preventScroll: true });
+  menuDe = null;
+}
+$('#menu-libro').addEventListener('click', ev => {
+  const b = ev.target.closest('button[data-a]'); if (!b || !menuDe) return;
+  const { l } = menuDe, a = b.dataset.a, r = LECT[l.id] || {}, e = estadoDe(l.id);
+  cerrarMenuLibro(false);
+  if (a === 'leer') { abrir(l.id); leer(l, e === 'leyendo' ? r.p : 1); }
+  else if (a === 'ficha') abrir(l.id);
+  else if (a === 'web') window.open(l.url, '_blank', 'noopener');
+  else if (a === 'luego') { const quita = r.luego && e !== 'leido'; cambioLectura(l, x => { x.luego = !quita; if (!quita) delete x.leido; }, quita ? 'Quitado de «Leer luego».' : 'Apuntado para leer luego.'); }
+  else if (a === 'leido') { const era = e === 'leido'; cambioLectura(l, x => { x.leido = !era; if (!era) delete x.luego; }, era ? 'Ya no está marcado como leído.' : 'Marcado como leído.'); }
+  else if (a === 'devolver') devolver(l, abiertoId === l.id);
+  else if (a === 'bajar') descargar(l);
+  else if (a === 'pk') window.open(enlacePK(l), '_blank', 'noopener');
+  else if (a === 'copiar') navigator.clipboard.writeText(enlaceDe(l.id)).then(() => avisar('Enlace copiado: abre este libro directamente.'), () => avisar('No se ha podido copiar el enlace.'));
+  else if (a === 'grupo') window.open(l.telegram, '_blank', 'noopener');
+});
+$('#menu-libro').addEventListener('keydown', ev => {
+  const bs = [...$('#menu-libro').querySelectorAll('button')], i = bs.indexOf(document.activeElement);
+  if (ev.key === 'ArrowDown') { ev.preventDefault(); bs[(i + 1) % bs.length].focus(); }
+  else if (ev.key === 'ArrowUp') { ev.preventDefault(); bs[(i - 1 + bs.length) % bs.length].focus(); }
+  else if (ev.key === 'Home') { ev.preventDefault(); bs[0].focus(); }
+  else if (ev.key === 'End') { ev.preventDefault(); bs[bs.length - 1].focus(); }
+  else if (ev.key === 'Escape') { ev.preventDefault(); ev.stopPropagation(); cerrarMenuLibro(true); }
+  else if (ev.key === 'Tab') cerrarMenuLibro(false);
+});
+document.addEventListener('pointerdown', ev => { if (!$('#menu-libro').hidden && !ev.target.closest('#menu-libro')) cerrarMenuLibro(false); }, true);
+addEventListener('resize', () => cerrarMenuLibro(false));
+addEventListener('scroll', ev => { if (ev.target !== $('#menu-libro')) cerrarMenuLibro(false); }, true);
+(() => {
+  const libroDe = t => t && t.closest && t.closest('#sala .libro, #sala .enmesa, #expositor .tarjeta');
+  let toque = null, sinClic = 0;
+  const abrirDesde = (el, x, y) => { const l = LIBROS.find(b => b.id == el.dataset.id); if (l) abrirMenuLibro(l, x, y, el); };
+  // Botón derecho, la tecla de menú o Mayúsculas+F10 (estos dos, sin posición: junto al libro)
+  document.addEventListener('contextmenu', ev => {
+    const el = libroDe(ev.target); if (!el) return;
+    ev.preventDefault();
+    if (toque) { clearTimeout(toque.t); toque = null; sinClic = Date.now(); }
+    if (!$('#menu-libro').hidden && menuDe && menuDe.el === el) return;
+    let x = ev.clientX, y = ev.clientY;
+    if (!x && !y) { const rc = el.getBoundingClientRect(); x = rc.left + rc.width / 2; y = rc.top + Math.min(rc.height / 2, 60); }
+    abrirDesde(el, x, y);
+  });
+  // Pulsación larga en pantallas táctiles (iOS no lanza contextmenu): medio segundo sin moverse
+  document.addEventListener('pointerdown', ev => {
+    if (ev.pointerType !== 'touch') return;
+    const el = libroDe(ev.target); if (!el) return;
+    const x = ev.clientX, y = ev.clientY;
+    toque = { x, y, t: setTimeout(() => { toque = null; sinClic = Date.now(); abrirDesde(el, x, y); }, 500) };
+  });
+  document.addEventListener('pointermove', ev => { if (toque && Math.hypot(ev.clientX - toque.x, ev.clientY - toque.y) > 10) { clearTimeout(toque.t); toque = null; } });
+  const suelta = () => { if (toque) { clearTimeout(toque.t); toque = null; } };
+  document.addEventListener('pointerup', suelta); document.addEventListener('pointercancel', suelta);
+  // El toque que abrió el menú no abre además el libro
+  document.addEventListener('click', ev => { if (Date.now() - sinClic < 700 && !ev.target.closest('#menu-libro')) { ev.preventDefault(); ev.stopPropagation(); } }, true);
+})();
 
 /* Avisos */
 function avisarDeshacer(txt, fn) {

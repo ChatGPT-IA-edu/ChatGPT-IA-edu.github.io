@@ -1,5 +1,15 @@
 # Notas de versión
 
+## 1.8.0 · diciembre de 2026
+
+- **Menú de cada libro.** Con el botón derecho del ratón, o dejando el dedo
+  medio segundo en el móvil, sobre un lomo, un libro de la mesa o una portada:
+  leer o seguir, ver la ficha, leer luego, marcar como leído, devolver a la
+  estantería, descargar, PageKeeper, copiar el enlace y el grupo, sin abrir la
+  ficha. También con la tecla de menú.
+- **El libro abierto de la mesa, dibujado como un libro**: tapa, canto de las
+  hojas, páginas curvadas hacia el lomo y renglones.
+
 ## 1.7.0 · diciembre de 2026
 
 - **El libro que estás leyendo, abierto sobre la mesa.** Con el título en una

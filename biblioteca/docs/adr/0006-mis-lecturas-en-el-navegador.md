@@ -46,7 +46,10 @@ La Sala no tiene servidor ni cuentas, y no recoge datos de quien la visita
   (el último abierto, arriba; desde el segundo montón, en otra fila, detrás).
   El último que se abrió está abierto sobre la mesa (1.7.0, a petición de
   Juanjo: «el libro que se está leyendo debería aparecer abierto»): título en
-  la página izquierda; en la derecha, la página y una barra de avance; al
+  la página izquierda; en la derecha, la página y una barra de avance. Desde
+  la 1.8.0 está dibujado como un libro (tapa, canto de las hojas, páginas
+  curvadas hacia el lomo y renglones): con una tarjeta plana no se veía que
+  lo fuera («no se ve bien que es un libro»). Al
   tocarlo sigue la lectura en esa página. Filtrar o buscar los trata como al
   resto.
 - **Sacarlos de la mesa, a la vista** (1.7.0, Juanjo pidió «algo que sea
