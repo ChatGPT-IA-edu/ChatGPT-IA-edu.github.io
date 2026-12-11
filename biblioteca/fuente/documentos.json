@@ -1,5 +1,39 @@
 [
  {
+  "id": 55441,
+  "llegada": "2026-12-11",
+  "archivo": "393812spa.pdf",
+  "mb": 1.1,
+  "titulo": "Marco de competencias para estudiantes en materia de IA",
+  "corto": "Competencias en IA para estudiantes",
+  "autor": "Organización de las Naciones Unidas para la Educación, la Ciencia y la Cultura (UNESCO)",
+  "firma": "UNESCO",
+  "anyo": 2025,
+  "idioma": "es",
+  "resumen": "Marco de referencia internacional de la UNESCO para integrar la alfabetización en inteligencia artificial en los currículos escolares. Organiza doce competencias en cuatro dimensiones (pensamiento centrado en el ser humano, ética, técnicas y aplicaciones, diseño de sistemas) y tres niveles de progresión: comprender, aplicar y crear. Está dirigido a responsables de políticas educativas, docentes y diseñadores curriculares, y ofrece orientación sobre objetivos, metodologías y evaluación.",
+  "claves": [
+   "Educación infantil",
+   "Educación primaria",
+   "Educación secundaria",
+   "Marcos de competencias",
+   "Competencia digital del alumnado",
+   "Ética de la IA",
+   "Pensamiento crítico"
+  ],
+  "tema": "marcos",
+  "procedencia": [
+   "internacional"
+  ],
+  "url_oficial": "https://doi.org/10.54675/EKCU4552",
+  "licencia": "CC BY-SA 3.0 IGO",
+  "veredicto": "guardar",
+  "evidencia": "Attribution-ShareAlike 3.0 IGO (CC-BY-SA 3.0 IGO)",
+  "donde": "ficha del grupo",
+  "confianza": "media",
+  "nota": "Ficha hecha por el bot a partir de la del grupo.",
+  "almacen": "biblioteca-pdf"
+ },
+ {
   "id": 55430,
   "llegada": "2026-12-11",
   "archivo": "TREBALL_DE_RECERCA_IA.pdf",

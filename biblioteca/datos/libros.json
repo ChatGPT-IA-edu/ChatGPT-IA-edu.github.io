@@ -1,5 +1,40 @@
 [
  {
+  "id": 55441,
+  "titulo": "Marco de competencias para estudiantes en materia de IA",
+  "corto": "Competencias en IA para estudiantes",
+  "autor": "Organización de las Naciones Unidas para la Educación, la Ciencia y la Cultura (UNESCO)",
+  "firma": "UNESCO",
+  "anyo": 2025,
+  "llegada": "2026-12-11",
+  "paginas": 82,
+  "idioma": "es",
+  "tema": "marcos",
+  "proc": [
+   "internacional"
+  ],
+  "abierta": true,
+  "licencia": "CC BY-SA 3.0 IGO",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0/igo/",
+  "resumen": "Marco de referencia internacional de la UNESCO para integrar la alfabetización en inteligencia artificial en los currículos escolares. Organiza doce competencias en cuatro dimensiones (pensamiento centrado en el ser humano, ética, técnicas y aplicaciones, diseño de sistemas) y tres niveles de progresión: comprender, aplicar y crear. Está dirigido a responsables de políticas educativas, docentes y diseñadores curriculares, y ofrece orientación sobre objetivos, metodologías y evaluación.",
+  "claves": [
+   "Educación infantil",
+   "Educación primaria",
+   "Educación secundaria",
+   "Marcos de competencias",
+   "Competencia digital del alumnado",
+   "Ética de la IA",
+   "Pensamiento crítico"
+  ],
+  "cita": "Organización de las Naciones Unidas para la Educación, la Ciencia y la Cultura (UNESCO). (2025). Marco de competencias para estudiantes en materia de IA. https://doi.org/10.54675/EKCU4552",
+  "url": "https://doi.org/10.54675/EKCU4552",
+  "telegram": "https://t.me/ChatGPTedu/21753/55441",
+  "pdf": "../biblioteca-pdf/55441.pdf",
+  "proporcion": 1.409,
+  "mb": 1.0,
+  "audio": false
+ },
+ {
   "id": 55430,
   "titulo": "El Treball de Recerca en temps d’IA: Orientacions per elaborar-lo",
   "corto": "El Treball de Recerca en temps d’IA",
