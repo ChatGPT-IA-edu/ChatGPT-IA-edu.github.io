@@ -14,8 +14,11 @@ hace una portada genérica (color de su tema, título y autoría).
 
 **La mantiene el bot** (ADR 0068 del repositorio `bot-chatgpt-ia-edu`): lo que
 se publica en el tema a partir del mensaje 55431 lo prepara el Bot de IA
-Educativa en el NAS y, pasadas 48 horas, lo añade aquí, sube el PDF al almacén
-y hace el commit, firmado «Bot de IA Educativa». Antes de tocar la fuente a
+Educativa en el NAS y, en cuanto lo tiene, lo añade aquí, sube el PDF al
+almacén y hace el commit, firmado «Bot de IA Educativa». Si quien lo aportó lo
+quita del grupo con el botón del bot (puede hacerlo durante 48 horas), el bot
+lo retira de la fuente, del almacén y de Hugging Face, y `construir.py` borra su
+portada, su texto y su rastro en la búsqueda. Antes de tocar la fuente a
 mano, `git pull`: el bot puede haber publicado mientras tanto.
 
 `fuente/descartados.json` recoge los mensajes del tema anteriores al 55431 que
@@ -43,7 +46,8 @@ el motivo, para no volver a revisarlos.
 - **Licencias** (ADR 1): solo se guarda lo que la licencia permite. La CC del
   propio documento manda sobre lo que diga su web; si el documento no dice
   nada, vale la de su web. Ante la duda, `solo_enlace`.
-- **Almacenes** (ADR 2): los PDF solo se añaden, nunca se reescriben. Tope de
+- **Almacenes** (ADR 2): los PDF solo se añaden, nunca se reescriben; solo se
+  borra el que quien lo aportó retira del grupo. Tope de
   800 MB por almacén; las normas para abrir el siguiente están en el
   `AGENTS.md` del almacén. El texto de los documentos que no se guardan no se
   publica (`datos/textos/` solo tiene los de `guardar`).

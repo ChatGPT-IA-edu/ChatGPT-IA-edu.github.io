@@ -10,7 +10,7 @@ que nadie tuviera que añadirlo a mano.
 
 En el tema, el Bot de IA Educativa ya publica cada documento con una ficha
 (resumen, palabras clave y licencia) y solo adjunta el archivo si la licencia
-lo permite. Quien lo aporta tiene 48 horas para quitarlo.
+lo permite. Quien lo aporta tiene 48 horas para quitarlo con un botón del bot.
 
 ## Decisión
 
@@ -19,10 +19,17 @@ lo permite. Quien lo aporta tiene 48 horas para quitarlo.
   mensaje 55431 que aún no está en `fuente/documentos.json`, baja el PDF y hace
   la ficha de la web con Claude Haiku a partir de la del grupo, con las
   etiquetas, los temas y las procedencias de esta carpeta como única opción.
-  Pasadas 48 horas, el servicio `biblioteca-web` sube el PDF al almacén abierto
+  En cuanto está preparada, el servicio `biblioteca-web` sube el PDF al almacén abierto
   y su entrada a la fuente, ejecuta `construir.py` y hace commit y push, primero
   del almacén y después de la web, y pone al día la copia de Hugging Face.
   Detalle en el ADR 0068 del repositorio `bot-chatgpt-ia-edu`.
+- **Sale enseguida y se quita si su autor lo quita.** Al principio esperaba las
+  48 horas del plazo para quitarlo; Juanjo prefirió que saliera al momento y que
+  el bot lo retirara si quien lo aportó lo quita del grupo con el botón «Quitar»
+  (11-12-2026: «Q lo haga el bot»). El bot apunta lo quitado y el servicio lo
+  saca de la fuente, del almacén (el único caso en que se borra un PDF) y de
+  Hugging Face. Lo que borre a mano un administrador en Telegram se quita de la
+  web a mano.
 - **Se guarda copia solo si hay dos síes.** El del modelo, que lee la licencia
   de la ficha, y el de las mismas reglas con que el bot decide en el grupo si
   adjunta el archivo. Si no coinciden, `solo_enlace`: el error posible es

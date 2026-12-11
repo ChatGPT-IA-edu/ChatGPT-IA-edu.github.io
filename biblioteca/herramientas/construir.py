@@ -198,6 +198,13 @@ def main():
         if d.get('no_descargable'): l['no_descargable'] = True
         if abierta and not l['pdf']: print('Aviso:', i, 'se puede guardar pero no tiene almacén', file=sys.stderr)
         libros.append(l)
+    # Lo que ya no está en la fuente (un documento retirado) no deja rastro: portada, texto ni datos técnicos
+    vivos = {str(l['id']) for l in libros}
+    for carpeta, ext in (('portadas', '.webp'), ('textos', '.json')):
+        for f in os.listdir(f'{D}/{carpeta}'):
+            if f.endswith(ext) and f[:-len(ext)] not in vivos: os.remove(f'{D}/{carpeta}/{f}'); print('Quitado:', carpeta, f)
+    for k in [k for k in tec if k not in vivos]: del tec[k]
+    guardar(f'{D}/tecnico.json', dict(sorted(tec.items(), key=lambda kv: int(kv[0]))), indent=1)
     guardar(f'{D}/libros.json', libros, indent=1)
     guardar(f'{D}/indices.json', {k: v for k, v in ind.items() if any(l['id'] == int(k) and l['abierta'] for l in libros)})
 

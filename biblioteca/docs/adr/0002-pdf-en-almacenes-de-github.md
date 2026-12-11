@@ -20,7 +20,8 @@ terceros. Se subió una copia a Hugging Face
 - Cada documento guarda en su ficha (`almacen`) dónde está su PDF: cuando un
   almacén llega a 800 MB se abre el siguiente y la web no cambia.
 - En los almacenes los PDF solo se añaden: reescribirlos haría crecer el
-  historial de git sin límite.
+  historial de git sin límite. Se borra solo el que quien lo aportó retira del
+  grupo con el botón del bot (ADR 5); su copia queda en el historial de git.
 - Hugging Face se queda como copia pública, no como origen de la web.
 
 ## Validación

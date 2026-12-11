@@ -30,8 +30,8 @@ directamente con `#libro=<id>`, el número de su mensaje en el grupo.
   web, en `datos/`, lo genera `herramientas/construir.py`
   ([ADR 4](docs/adr/0004-una-fuente-y-una-orden.md)).
 - **Se mantiene sola.** Lo que se publica en el tema lo prepara el Bot de IA
-  Educativa y lo añade a la web 48 horas después, el plazo que tiene quien lo
-  aporta para quitarlo ([ADR 5](docs/adr/0005-la-mantiene-el-bot.md)).
+  Educativa y lo añade a la web en unos minutos; si quien lo aportó lo quita
+  del grupo con el botón del bot, sale también de la web ([ADR 5](docs/adr/0005-la-mantiene-el-bot.md)).
 
 La página no recoge datos de quien la visita ni carga nada de terceros. Solo
 guarda, mientras dura la pestaña, la vista elegida y que ya se ha visto el
