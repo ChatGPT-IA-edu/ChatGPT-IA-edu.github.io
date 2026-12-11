@@ -23,7 +23,11 @@ directamente con `#libro=<id>`, el número de su mensaje en el grupo.
 - **Búsqueda.** La web no baja el texto de todos los documentos: un índice
   partido por las dos primeras letras de cada palabra dice en qué documentos
   sale y cuántas veces, y solo se baja el texto de los que más la tratan para
-  enseñar las páginas ([ADR 3](docs/adr/0003-busqueda-por-trozos.md)).
+  enseñar las páginas ([ADR 3](docs/adr/0003-busqueda-por-trozos.md)). Se
+  buscan palabras enteras o su comienzo; entre comillas, la frase exacta, que
+  un índice de parejas de palabras seguidas encuentra sin bajar los textos; con
+  un guion delante, se excluye una palabra. El botón «Cómo buscar» lo ofrece
+  en un panel ([ADR 7](docs/adr/0007-frase-exacta-y-busqueda-avanzada.md)).
 - **Una sola fuente.** Todo sale de `fuente/documentos.json`; lo que lee la
   web, en `datos/`, lo genera `herramientas/construir.py`
   ([ADR 4](docs/adr/0004-una-fuente-y-una-orden.md)).
@@ -55,7 +59,7 @@ aviso de bienvenida.
 | `herramientas/construir.py` | Genera `datos/` a partir de la fuente. |
 | `herramientas/indices.mjs` | Saca el índice de un PDF (pdf.js en node); lo llama `construir.py`. |
 | `herramientas/licnorm.py` | Nombre corto y enlace de cada licencia. |
-| `datos/` | Generado: `libros.json`, `indices.json`, `tecnico.json`, `portadas/`, `textos/` y `buscar/`. No se edita a mano. |
+| `datos/` | Generado: `libros.json`, `indices.json`, `tecnico.json`, `portadas/`, `textos/`, `buscar/` y `pares/`. No se edita a mano. |
 | `docs/adr/` | Registro de decisiones. |
 | `CHANGELOG.md` | Notas de cada versión. |
 | `LICENSE.txt`, `LICENSE-CONTENIDOS` | Licencias del código (AGPL v3 o posterior) y de los contenidos (CC BY-SA 4.0). Cada documento conserva la suya. |
@@ -78,6 +82,9 @@ con `npm install` hecho en `herramientas/`.
 
 1. La estantería y las portadas muestran todos los documentos.
 2. Una búsqueda da los documentos y las páginas, y la ficha lleva a la página.
+   «ia» no encuentra «materia»; `"pensamiento crítico"` da menos que sin
+   comillas; «Cómo buscar» (frase, alguna, sin estas palabras) cambia el
+   resultado, y el buscador del lector sigue las mismas reglas.
 3. El lector abre un PDF del almacén, con índice, miniaturas y descarga.
 4. Un documento sin copia lleva a su web; el audio, al mensaje del grupo; lo
    que no tiene PDF, con su portada genérica.

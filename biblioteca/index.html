@@ -47,6 +47,20 @@ svg.i { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-widt
 .btn-icono:hover { background: #8a5a3322; }
 .buscador .btn-icono { width: 32px; height: 32px; color: #6b5643; }
 #limpiar[hidden] { display: none; }
+#b-como { position: relative; }
+#b-como.activo { color: var(--acento); background: #1f7a4d1a; }
+#b-como.activo::after { content: ''; position: absolute; top: 5px; right: 5px; width: 7px; height: 7px; border-radius: 50%; background: var(--acento); }
+.panel-como { width: min(400px, 94vw); max-height: none; }
+.panel-como .pe-lista { flex: none; overflow: visible; }
+.panel-como .pe-lista label { align-items: flex-start; }
+.panel-como .pe-lista input { margin-top: 2px; }
+.panel-como small { display: block; font-size: 12px; color: #6b5643; margin-top: 1px; }
+.pc-sin { display: flex; flex-direction: column; gap: 5px; padding: 4px 14px 10px; font-size: 14px; }
+.pc-sin input { font: inherit; font-size: 14px; padding: 7px 10px; border: 1px solid var(--borde); border-radius: 8px; background: #fff; color: #2a1d12; }
+.pc-sin input:focus { outline: 2px solid var(--acento); outline-offset: 1px; }
+.resultado .pista { font-size: 12.5px; opacity: .8; }
+.pc-ayuda { line-height: 1.45; padding-bottom: 10px; }
+.pc-ayuda code { font-size: 12px; background: #8a5a331a; padding: 0 4px; border-radius: 4px; color: #2a1d12; }
 
 /* Selector de vista */
 .vistas { display: flex; gap: 2px; background: var(--pared-b); border: 1px solid var(--borde); border-radius: 999px; padding: 2px; flex: none; }
@@ -108,6 +122,7 @@ svg.i { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-widt
 .temas-barra .sep-barra { width: 1px; align-self: stretch; background: var(--borde); margin: 2px 2px; }
 .panel-etiq { position: fixed; z-index: 35; width: min(380px, 94vw); max-height: min(560px, 70vh); display: flex; flex-direction: column; background: var(--papel); color: #2a1d12; border: 1px solid var(--borde); border-radius: 12px; box-shadow: 0 18px 50px #0006; }
 .panel-etiq[hidden] { display: none; }
+.panel-etiq { color-scheme: light; }
 .panel-proc { width: min(320px, 94vw); }
 .pe-lista label.sub { padding-left: 30px; }
 .chip.marcada.proc { background: #e3ecf7; border-color: #7f9cc4; }
@@ -487,6 +502,7 @@ mark { background: #ffe08a; color: #2a1d12; border-radius: 2px; padding: 0 1px; 
   <symbol id="i-hecho" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
   <symbol id="i-mias" viewBox="0 0 24 24"><path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/></symbol>
   <symbol id="i-pagekeeper" viewBox="0 0 24 24"><path d="M10 2v8l3-3 3 3V2"/><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/></symbol>
+  <symbol id="i-ajustes" viewBox="0 0 24 24"><path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/></symbol>
   <symbol id="i-enlace" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
 </svg>
 
@@ -499,6 +515,7 @@ mark { background: #ffe08a; color: #2a1d12; border-radius: 2px; padding: 0 1px; 
     <svg class="i" aria-hidden="true"><use href="#i-buscar"/></svg>
     <input id="q" type="search" placeholder="Buscar dentro de los documentos…" aria-label="Buscar dentro de los documentos" autocomplete="off">
     <button type="button" id="limpiar" class="btn-icono" title="Borra la búsqueda" aria-label="Borra la búsqueda" hidden><svg class="i"><use href="#i-x"/></svg></button>
+    <button type="button" id="b-como" class="btn-icono" title="Cómo buscar: frase exacta, alguna de las palabras, sin estas palabras" aria-label="Cómo buscar" aria-haspopup="dialog" aria-expanded="false"><svg class="i"><use href="#i-ajustes"/></svg></button>
   </form>
   <div class="vistas" role="group" aria-label="Cómo ver la biblioteca">
     <button type="button" id="v-estante" aria-pressed="true" title="Los libros de pie en la estantería, por temas"><svg class="i"><use href="#i-estante"/></svg><span>Estantería</span></button>
@@ -528,6 +545,19 @@ mark { background: #ffe08a; color: #2a1d12; border-radius: 2px; padding: 0 1px; 
   <div class="pe-pie"><button type="button" class="quitar" id="pp-quitar">Quitar todos</button><button type="button" class="btn principal" id="pp-hecho">Ver los documentos</button></div>
 </div>
 
+<div class="panel-etiq panel-como" id="panel-como" hidden role="dialog" aria-label="Cómo buscar">
+  <div class="pe-cab"><b style="flex:1;padding:0 4px">Cómo buscar</b>
+    <button type="button" class="btn-icono" id="pc-cerrar" title="Cierra" aria-label="Cierra"><svg class="i"><use href="#i-x"/></svg></button>
+  </div>
+  <div class="pe-lista" id="pc-modos" role="radiogroup" aria-label="Qué tiene que tener el documento">
+    <label><input type="radio" name="modo" value="todas" checked><span class="t">Todas las palabras<small>En cualquier orden, en la misma página.</small></span></label>
+    <label><input type="radio" name="modo" value="frase"><span class="t">La frase exacta<small>Las palabras seguidas, como las escribes.</small></span></label>
+    <label><input type="radio" name="modo" value="alguna"><span class="t">Alguna de las palabras<small>Basta con una; salen antes los que tienen más.</small></span></label>
+  </div>
+  <label class="pc-sin">Sin estas palabras<input id="pc-sin" type="text" autocomplete="off" placeholder="Los documentos que las tengan no salen"></label>
+  <p class="pe-nota pc-ayuda">También desde el buscador: <code>"pensamiento crítico"</code> busca la frase y <code>-universidad</code> quita los que tienen esa palabra. Se encuentran también las que empiezan así: <code>evalua</code> encuentra <i>evaluación</i> y <i>evaluar</i>. No cuentan palabras tan corrientes como <i>de</i>, <i>la</i> o <i>y</i>, salvo dentro de una frase.</p>
+  <div class="pe-pie"><button type="button" class="quitar" id="pc-quitar">Como al principio</button><button type="button" class="btn principal" id="pc-hecho">Buscar</button></div>
+</div>
 <div class="panel-etiq panel-proc" id="panel-lect" hidden role="dialog" aria-label="Mis lecturas">
   <div class="pe-cab"><b style="flex:1;padding:0 4px">Mis lecturas</b>
     <button type="button" class="btn-icono" id="pl-cerrar" title="Cierra la lista" aria-label="Cierra la lista"><svg class="i"><use href="#i-x"/></svg></button>
@@ -566,7 +596,7 @@ mark { background: #ffe08a; color: #2a1d12; border-radius: 2px; padding: 0 1px; 
 </main>
 <main class="expositor" id="expositor" hidden aria-label="Portadas de la biblioteca"></main>
 
-<footer>Documentos compartidos en el <a href="https://t.me/ChatGPTedu/21753" target="_blank" rel="noopener">tema Biblioteca digital</a> del grupo <a href="../">ChatGPT-IA-edu</a>. Cada uno conserva su autoría y su licencia; aquí solo se guardan los que la licencia permite. · <a href="../privacidad.html">Privacidad</a> · <a href="https://github.com/ChatGPT-IA-edu/ChatGPT-IA-edu.github.io/blob/main/biblioteca/CHANGELOG.md" target="_blank" rel="noopener">Versión 1.3.0</a></footer>
+<footer>Documentos compartidos en el <a href="https://t.me/ChatGPTedu/21753" target="_blank" rel="noopener">tema Biblioteca digital</a> del grupo <a href="../">ChatGPT-IA-edu</a>. Cada uno conserva su autoría y su licencia; aquí solo se guardan los que la licencia permite. · <a href="../privacidad.html">Privacidad</a> · <a href="https://github.com/ChatGPT-IA-edu/ChatGPT-IA-edu.github.io/blob/main/biblioteca/CHANGELOG.md" target="_blank" rel="noopener">Versión 1.4.0</a></footer>
 
 <div class="nota" id="nota" aria-hidden="true"></div>
 
@@ -793,7 +823,7 @@ function tarjeta(l, r) {
 function pintarExpositor() {
   const ex = $('#expositor');
   if (vista !== 'portadas') { ex.innerHTML = ''; return; }
-  const buscando = consulta.length >= 3, porAnyo = (a, b) => b.anyo - a.anyo || b.llegada.localeCompare(a.llegada);
+  const buscando = hayBusqueda(), porAnyo = (a, b) => b.anyo - a.anyo || b.llegada.localeCompare(a.llegada);
   let html = '';
   // Sin buscar ni filtrar, cada tema enseña solo sus primeras portadas: así la vista no crece sin fin
   const tope = matchMedia('(max-width: 820px)').matches ? 6 : 12;
@@ -830,7 +860,7 @@ $('#temas-barra').addEventListener('click', e => {
 /* Panel de etiquetas: las más usadas arriba; el número dice cuántos documentos quedarían */
 function pintarEtiquetas() {
   const q = norm($('#pe-q').value.trim());
-  const base = LIBROS.filter(l => pasaFiltros(l) && (consulta.length < 3 || resultados.has(l.id)));
+  const base = LIBROS.filter(l => pasaFiltros(l) && (!hayBusqueda() || resultados.has(l.id)));
   const cuenta = new Map();
   base.forEach(l => l.claves.forEach(k => cuenta.set(k, (cuenta.get(k) || 0) + 1)));
   const fila = (k, n) => `<label><input type="checkbox" value="${esc(k)}"${etiquetas.has(k) ? ' checked' : ''}><span class="t">${esc(rotulo(k))}</span><span class="n">${n}</span></label>`;
@@ -852,7 +882,7 @@ function colocarPanel(bs, ps) {
   p.style.top = (r.bottom + 8) + 'px';
 }
 function abrirEtiquetas() {
-  cerrarProc(); cerrarLect();
+  cerrarProc(); cerrarLect(); cerrarComo();
   $('#panel-etiq').hidden = false; $('#b-etiq').setAttribute('aria-expanded', 'true');
   pintarEtiquetas(); colocarEtiquetas();
   if (!matchMedia('(hover: none)').matches) $('#pe-q').focus();
@@ -871,13 +901,13 @@ function cambiaronEtiquetas() {
 /* Panel de mis lecturas */
 function pintarLect() {
   const guarda = new Set(lecturas); lecturas.clear();
-  const base = LIBROS.filter(l => pasaFiltros(l) && (consulta.length < 3 || resultados.has(l.id)));
+  const base = LIBROS.filter(l => pasaFiltros(l) && (!hayBusqueda() || resultados.has(l.id)));
   guarda.forEach(k => lecturas.add(k));
   $('#pl-lista').innerHTML = Object.entries(LECTURAS).map(([k, t]) => `<label><input type="checkbox" value="${k}"${lecturas.has(k) ? ' checked' : ''}><span class="t">${t}</span><span class="n">${base.filter(l => estadoDe(l.id) === k).length}</span></label>`).join('');
   const b = $('#pl-borrar'); b.classList.remove('seguro'); b.textContent = 'Borrar mis lecturas';
 }
 function abrirLect() {
-  cerrarEtiquetas(); cerrarProc();
+  cerrarEtiquetas(); cerrarProc(); cerrarComo();
   $('#panel-lect').hidden = false; $('#b-lect').setAttribute('aria-expanded', 'true');
   pintarLect(); colocarPanel('#b-lect', '#panel-lect');
 }
@@ -902,7 +932,7 @@ function refrescarLecturas() { pintar(); aplicarBusqueda(); }
 /* Panel de documentos oficiales: España (el Estado y las comunidades que tengan alguno) y, aparte, la UE y lo internacional */
 function pintarProc() {
   const guarda = new Set(procs); procs.clear();
-  const base = LIBROS.filter(l => pasaFiltros(l) && (consulta.length < 3 || resultados.has(l.id)));
+  const base = LIBROS.filter(l => pasaFiltros(l) && (!hayBusqueda() || resultados.has(l.id)));
   guarda.forEach(p => procs.add(p));
   const n = k => base.filter(l => (l.proc || []).includes(k)).length;
   const hay = Object.keys(PROC).filter(k => LIBROS.some(l => (l.proc || []).includes(k)));
@@ -920,7 +950,7 @@ function pintarProc() {
   $('#pp-quitar').hidden = !procs.size;
 }
 function abrirProc() {
-  cerrarEtiquetas(); cerrarLect();
+  cerrarEtiquetas(); cerrarLect(); cerrarComo();
   $('#panel-proc').hidden = false; $('#b-proc').setAttribute('aria-expanded', 'true');
   pintarProc(); colocarPanel('#b-proc', '#panel-proc');
 }
@@ -1004,62 +1034,121 @@ function ocultarNota(espera = 120) { clearTimeout(notaT); notaT = setTimeout(() 
    La ficha (título, autoría, resumen y etiquetas) se busca aquí mismo. El texto de los documentos no se baja entero:
    buscar/<2 letras>.json dice en qué documentos sale cada palabra y cuántas veces, y solo se baja el texto
    (textos/<id>.json) de los que más la tratan, para encontrar las páginas. */
-function indexar() {
-  for (const l of LIBROS) INDICE[l.id] = { ficha: norm([l.titulo, l.corto, l.autor, l.firma, l.resumen, l.claves.join(' ')].join(' ')) };
+/* Cómo se busca (ADR 7). Las palabras se comparan enteras o por su comienzo («ia» encuentra «IA» e «IAG», no
+   «materia»); «"frase exacta"» entre comillas, las palabras seguidas; «-palabra» descarta los documentos que la
+   tienen. Las palabras vacías («de», «la», «y»…) no cuentan, salvo dentro de una frase. Las mismas reglas que
+   tokens() de herramientas/construir.py, que hace los índices. */
+const VACIAS = new Set(('de la el los las del al lo un una unos unas y e o u a en con por para que se su sus es como mas pero sin sobre ni ' +
+  'i els les dels amb per uns unes com mes pero na no nos das dos ' +
+  'the of and an to in on for with by is are or as at from that this ' +
+  'der die das und zu den von mit fur ist ein eine').split(' '));
+let MODO = 'todas', SIN = '', CONSULTA = null;
+const hayBusqueda = () => !!CONSULTA && !CONSULTA.vacia;
+// Las palabras de un texto, con dónde empieza y acaba cada una en el original; una palabra partida con guion
+// a final de línea («pensa- miento») vuelve a ser una
+function tokens(orig) {
+  const n = norm(orig), out = [];
+  for (const m of n.matchAll(/[\p{L}\p{N}]+/gu)) {
+    const a = m.index, b = a + m[0].length, ult = out[out.length - 1];
+    if (ult && /^-\s+$/.test(orig.slice(ult.b, a)) && orig[a] !== orig[a].toUpperCase()) { ult.t += m[0]; ult.b = b; }
+    else out.push({ t: m[0], a, b });
+  }
+  return out;
 }
-const TROZOS = {}, CARGA = {};
+function analizar(q) {
+  const frases = [], fuera = [];
+  let resto = String(q || '').replace(/["“”«»]([^"“”«»]+)["“”«»]?/g, (_, f) => { const t = tokens(f).map(x => x.t); if (t.length) frases.push(t); return ' '; });
+  resto = resto.replace(/(^|\s)-(\S+)/g, (_, e, w) => { tokens(w).forEach(x => fuera.push(x.t)); return ' '; });
+  tokens(SIN).forEach(x => fuera.push(x.t));
+  let sueltas = tokens(resto).map(x => x.t);
+  if (MODO === 'frase' && sueltas.length) { frases.push(sueltas); sueltas = []; }
+  const llenas = sueltas.filter(w => w.length >= 2 && !VACIAS.has(w));
+  const palabras = llenas.length || frases.length ? llenas : sueltas.filter(w => w.length >= 2);
+  return { frases, palabras, fuera: fuera.filter(w => w.length >= 2), alguna: MODO === 'alguna', vacia: !frases.length && !palabras.length };
+}
+function hallarFrase(ts, f) {
+  fuera: for (let i = 0; i + f.length <= ts.length; i++) { for (let j = 0; j < f.length; j++) if (ts[i + j].t !== f[j]) continue fuera; return i; }
+  return -1;
+}
+const tienePalabra = (ts, w) => ts.find(x => x.t.startsWith(w));
+const excluye = (ts, C) => C.fuera.some(w => tienePalabra(ts, w));
+// ¿Cumple un texto la consulta? Devuelve cuántos términos tiene y el trozo que enseñar (la frase, si la hay)
+function cumple(ts, C) {
+  let n = 0, pos = null;
+  const total = C.frases.length + C.palabras.length;
+  for (const f of C.frases) { const i = hallarFrase(ts, f); if (i >= 0) { n++; if (!pos || !pos.f) pos = { a: ts[i].a, b: ts[i + f.length - 1].b, f: true }; } }
+  for (const w of C.palabras) { const x = tienePalabra(ts, w); if (x) { n++; if (!pos) pos = { a: x.a, b: x.b, f: false }; } }
+  return (C.alguna ? n > 0 : n === total) ? { n, pos } : null;
+}
+function indexar() {
+  for (const l of LIBROS) INDICE[l.id] = tokens([l.titulo, l.corto, l.autor, l.firma, l.resumen, l.claves.join(' ')].join(' · '));
+}
+const TROZOS = {}, CARGA = {}, PARES = {};
 const trozoIndice = k => TROZOS[k] || (TROZOS[k] = fetch(`datos/buscar/${encodeURIComponent(k)}.json`).then(r => r.ok ? r.json() : {}).catch(() => ({})));
+// En qué archivo de datos/pares/ está cada pareja de palabras seguidas: FNV-1a, igual que cubeta() de construir.py
+function cubeta(par) { let h = 0x811c9dc5; for (const ch of par) h = Math.imul(h ^ ch.codePointAt(0), 0x01000193) >>> 0; return h % 2048; }
+const trozoPares = k => PARES[k] || (PARES[k] = fetch(`datos/pares/${k}.json`).then(r => r.ok ? r.json() : {}).catch(() => ({})));
+const docsPar = async par => (await trozoPares(cubeta(par)))[par] || [];
 function cargarTexto(id) {
-  return CARGA[id] || (CARGA[id] = fetch(`datos/textos/${id}.json`).then(r => r.json()).catch(() => []).then(p => (TEXTO[id] = { paginas: p, npaginas: p.map(norm) })));
+  return CARGA[id] || (CARGA[id] = fetch(`datos/textos/${id}.json`).then(r => r.json()).catch(() => []).then(p => (TEXTO[id] = { paginas: p, ts: p.map(tokens) })));
 }
 const MAX_TEXTOS = 24;
-function trozo(orig, nor, pos, largo) {
+function trozo(orig, pos, largo) {
   const ini = Math.max(0, pos - 80), fin = Math.min(orig.length, pos + largo + 90);
   return (ini > 0 ? '…' : '') + esc(orig.slice(ini, pos)) + '<mark>' + esc(orig.slice(pos, pos + largo)) + '</mark>' + esc(orig.slice(pos + largo, fin)) + (fin < orig.length ? '…' : '');
 }
 let turno = 0;
-function enPaginas(id, nq, palabras) {
+function enPaginas(id, C) {
   const ix = TEXTO[id], trozos = []; let puntos = 0;
-  ix.npaginas.forEach((np, i) => {
-    if (!palabras.every(w => np.includes(w))) return;
-    const frase = np.indexOf(nq);
-    const pos = frase >= 0 ? frase : np.indexOf(palabras[0]);
-    const largo = frase >= 0 ? nq.length : palabras[0].length;
-    puntos += frase >= 0 ? 2 : 1;
-    if (trozos.length < 40) trozos.push({ p: i + 1, html: trozo(ix.paginas[i], np, pos, largo), frase: frase >= 0 });
+  if (C.fuera.length && ix.ts.some(ts => excluye(ts, C))) return { puntos: 0, trozos, fuera: true };
+  ix.ts.forEach((ts, i) => {
+    const r = cumple(ts, C); if (!r) return;
+    puntos += r.n + (r.pos.f ? 1 : 0);
+    if (trozos.length < 40) trozos.push({ p: i + 1, html: trozo(ix.paginas[i], r.pos.a, r.pos.b - r.pos.a), frase: r.pos.f });
   });
   trozos.sort((a, b) => b.frase - a.frase);
   return { puntos, trozos };
+}
+// Documentos que tienen una palabra (o palabras que empiezan por ella), con las veces
+async function docsPalabra(w) {
+  const tb = await trozoIndice(w.slice(0, 2)), m = new Map();
+  for (const k in tb) if (k.startsWith(w)) for (const [id, n] of tb[k]) m.set(id, (m.get(id) || 0) + n);
+  return m;
+}
+// Documentos que pueden tener la frase: los que tienen todas sus parejas de palabras seguidas
+async function docsFrase(f) {
+  if (f.length === 1) { const tb = await trozoIndice(f[0].slice(0, 2)); return new Map(tb[f[0]] || []); }
+  const listas = await Promise.all(f.slice(1).map((w, i) => docsPar(f[i] + ' ' + w)));
+  let ids = listas[0];
+  for (const l of listas.slice(1)) { const s = new Set(l); ids = ids.filter(id => s.has(id)); }
+  return new Map(ids.map(id => [id, 1]));
 }
 async function buscar(q) {
   const mio = ++turno;
   consulta = q.trim();
   resultados = new Map();
-  const nq = norm(consulta);
-  const palabras = nq.split(/\s+/).filter(w => w.length >= 2);
-  if (nq.length < 3 || !palabras.length) return;
-  for (const l of LIBROS) if (palabras.every(w => INDICE[l.id].ficha.includes(w))) resultados.set(l.id, { puntos: 6, trozos: [] });
-  // Documentos que tienen todas las palabras (o palabras que empiezan por ellas), con las veces que salen
-  const claves = [...new Set(nq.match(/[\p{L}\p{N}_]{3,}/gu) || [])];
-  if (!claves.length) return;
-  const tablas = await Promise.all(claves.map(k => trozoIndice(k.slice(0, 2))));
+  const C = CONSULTA = analizar(consulta);
+  if (C.vacia) return;
+  for (const l of LIBROS) if (cumple(INDICE[l.id], C) && !excluye(INDICE[l.id], C)) resultados.set(l.id, { puntos: 6, trozos: [], ficha: true });
+  const mapas = await Promise.all([...C.frases.map(docsFrase), ...C.palabras.map(docsPalabra)]);
+  const fuera = await Promise.all(C.fuera.map(docsPalabra));
   if (mio !== turno) return;
   let cand = null;
-  claves.forEach((k, i) => {
-    const m = new Map();
-    for (const w in tablas[i]) if (w.startsWith(k)) for (const [id, n] of tablas[i][w]) m.set(id, (m.get(id) || 0) + n);
-    cand = cand ? new Map([...cand].filter(([p]) => m.has(p)).map(([p, n]) => [p, Math.min(n, m.get(p))])) : m;
-  });
+  for (const m of mapas) {
+    if (!cand) cand = new Map(m);
+    else if (C.alguna) m.forEach((n, id) => cand.set(id, (cand.get(id) || 0) + n));
+    else cand = new Map([...cand].filter(([id]) => m.has(id)).map(([id, n]) => [id, Math.min(n, m.get(id))]));
+  }
+  for (const m of fuera) for (const id of m.keys()) { cand.delete(id); resultados.delete(id); }
   const orden = [...cand].sort((a, b) => b[1] - a[1]).filter(([id]) => INDICE[id]);
   const poner = (id, n) => {
     const ficha = resultados.get(id)?.ficha ? 6 : 0;
     if (TEXTO[id]) {
-      const r = enPaginas(id, nq, palabras);
-      if (r.puntos || ficha) resultados.set(id, { puntos: ficha + r.puntos, trozos: r.trozos, ficha: !!ficha });
+      const r = enPaginas(id, C);
+      if (!r.fuera && (r.puntos || ficha)) resultados.set(id, { puntos: ficha + r.puntos, trozos: r.trozos, ficha: !!ficha });
       else resultados.delete(id);
     } else resultados.set(id, { puntos: ficha + Math.log2(1 + n), trozos: [], pendiente: true, ficha: !!ficha });
   };
-  for (const l of LIBROS) if (resultados.has(l.id)) resultados.get(l.id).ficha = true;
   orden.forEach(([id, n]) => poner(id, n));
   aplicarBusqueda();
   // Se bajan los textos de los que más lo tratan, de seis en seis, y se va actualizando
@@ -1076,14 +1165,14 @@ async function buscar(q) {
 async function completar(id) {
   const r = resultados.get(id); if (!r || !r.pendiente) return;
   await cargarTexto(id);
-  const nq = norm(consulta), palabras = nq.split(/\s+/).filter(w => w.length >= 2);
-  const e = enPaginas(id, nq, palabras);
-  resultados.set(id, { puntos: (r.ficha ? 6 : 0) + e.puntos, trozos: e.trozos, ficha: r.ficha });
+  const e = enPaginas(id, CONSULTA);
+  if (e.fuera || (!e.puntos && !r.ficha)) resultados.delete(id);
+  else resultados.set(id, { puntos: (r.ficha ? 6 : 0) + e.puntos, trozos: e.trozos, ficha: r.ficha });
   if (abiertoId === id) abrir(id, true);
 }
 function aplicarBusqueda() {
   const sala = $('#sala'), max = Math.max(1, ...[...resultados.values()].map(r => r.puntos));
-  const buscando = consulta.length >= 3, activo = buscando || hayFiltros();
+  const buscando = hayBusqueda(), activo = buscando || hayFiltros();
   sala.classList.toggle('buscando', buscando);
   sala.classList.toggle('filtrando', !buscando && hayFiltros());
   document.querySelectorAll('.libro').forEach(b => {
@@ -1110,8 +1199,9 @@ function aplicarBusqueda() {
   if (buscando) {
     const lista = [...resultados].filter(([id]) => pasaFiltros(LIBROS.find(l => l.id === id)));
     const n = lista.length, pags = lista.reduce((s, [, r]) => s + r.trozos.length, 0);
-    res.innerHTML = n ? `<span><b>«${esc(consulta)}»</b> aparece en <b>${n} ${n === 1 ? 'documento' : 'documentos'}</b>${filtros(n).trim() ? ' ' + filtros(n) : ''} (${pags ? (lista.some(([, r]) => r.pendiente) ? 'al menos ' : '') + pags + (pags === 1 ? ' página' : ' páginas') : lista.some(([, r]) => r.pendiente) ? 'buscando las páginas…' : 'en su resumen o sus etiquetas'}): ${vista === 'portadas' ? 'primero, los que más lo tratan.' : 'sobresalen más los que más lo tratan.'}</span>`
-                      : `<span>«${esc(consulta)}» no aparece en ningún documento${filtros(1).trim() ? ' ' + filtros(1) : ''}. Prueba con otra palabra.</span>`;
+    const que = queBusca();
+    res.innerHTML = n ? `<span><b>${que}</b> aparece en <b>${n} ${n === 1 ? 'documento' : 'documentos'}</b>${filtros(n).trim() ? ' ' + filtros(n) : ''} (${pags ? (lista.some(([, r]) => r.pendiente) ? 'al menos ' : '') + pags + (pags === 1 ? ' página' : ' páginas') : lista.some(([, r]) => r.pendiente) ? 'buscando las páginas…' : 'en su resumen o sus etiquetas'}): ${vista === 'portadas' ? 'primero, los que más lo tratan.' : 'sobresalen más los que más lo tratan.'}</span>${pistaComillas()}`
+                      : `<span>${que} no aparece en ningún documento${filtros(1).trim() ? ' ' + filtros(1) : ''}. Prueba con otra palabra.</span>${pistaComillas()}`;
   } else if (hayFiltros()) {
     const n = LIBROS.filter(pasaFiltros).length;
     res.innerHTML = `<span><b>${n} ${n === 1 ? 'documento' : 'documentos'}</b> ${filtros(n)}</span>`;
@@ -1134,6 +1224,39 @@ function filtrarTema(t) {
   aplicarBusqueda();
   if (!$('#panel-etiq').hidden) pintarEtiquetas();
 }
+// Lo que se busca, dicho como se ha pedido: «la frase …», «alguna palabra de …», «… sin …»
+function queBusca() {
+  const q = `«${esc(consulta)}»`, sin = tokens(SIN).length ? ` sin «${esc(SIN.trim())}»` : '';
+  return (MODO === 'frase' ? 'La frase ' + q : MODO === 'alguna' ? 'Alguna palabra de ' + q : q) + sin;
+}
+// Si escribe varias palabras sueltas, se le recuerda cómo buscar la frase
+function pistaComillas() {
+  return MODO === 'todas' && CONSULTA && !CONSULTA.frases.length && CONSULTA.palabras.length > 1
+    ? '<span class="pista">Para la frase exacta, ponla entre comillas.</span>' : '';
+}
+/* Cómo buscar */
+function abrirComo() {
+  cerrarEtiquetas(); cerrarProc(); cerrarLect();
+  $('#panel-como').hidden = false; $('#b-como').setAttribute('aria-expanded', 'true');
+  colocarPanel('#b-como', '#panel-como');
+  $(`#pc-modos input[value="${MODO}"]`).focus();
+}
+function cerrarComo() { $('#panel-como').hidden = true; $('#b-como').setAttribute('aria-expanded', 'false'); }
+function cambioComo() {
+  $('#b-como').classList.toggle('activo', MODO !== 'todas' || !!tokens(SIN).length);
+  $('#pc-quitar').hidden = MODO === 'todas' && !SIN;
+  alEscribir();
+}
+$('#b-como').addEventListener('click', () => $('#panel-como').hidden ? abrirComo() : cerrarComo());
+$('#pc-modos').addEventListener('change', e => { MODO = e.target.value; cambioComo(); });
+$('#pc-sin').addEventListener('input', e => { SIN = e.target.value; cambioComo(); });
+$('#pc-sin').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); cerrarComo(); } });
+$('#pc-quitar').addEventListener('click', () => { MODO = 'todas'; SIN = ''; $('#pc-sin').value = ''; $('#pc-modos input[value="todas"]').checked = true; cambioComo(); });
+$('#pc-cerrar').addEventListener('click', cerrarComo);
+$('#pc-hecho').addEventListener('click', () => { cerrarComo(); $('#q').focus(); });
+document.addEventListener('pointerdown', e => { if (!$('#panel-como').hidden && !e.target.closest('#panel-como, #b-como')) cerrarComo(); });
+addEventListener('resize', () => colocarPanel('#b-como', '#panel-como'));
+$('#pc-quitar').hidden = true;
 let espera;
 function alEscribir() {
   clearTimeout(espera);
@@ -1329,18 +1452,22 @@ async function lienzo(n, w, h) {
   return prom;
 }
 function copia(c) { const d = document.createElement('canvas'); d.width = c.width; d.height = c.height; d.getContext('2d').drawImage(c, 0, 0); return d; }
+// Resalta en la página los renglones con lo buscado: la frase entera si cabe en uno; si no, su palabra más larga
 async function marcar(cara, n, w) {
   cara.querySelectorAll('.marca').forEach(m => m.remove());
-  const nq = norm(LT.q.trim());
-  if (nq.length < 3 || !LT.aciertos.includes(n)) return;
+  const C = LT.C;
+  if (!C || C.vacia || !LT.aciertos.includes(n)) return;
   const pag = await LT.doc.getPage(n);
   const vp = pag.getViewport({ scale: w / pag.getViewport({ scale: 1 }).width });
-  const tc = await pag.getTextContent();
-  const larga = nq.split(/\s+/).sort((a, b) => b.length - a.length)[0];
-  const conFrase = tc.items.some(it => norm(it.str || '').includes(nq));
-  for (const it of tc.items) {
-    const t = norm(it.str || ''); if (!t) continue;
-    if (!(conFrase ? t.includes(nq) : t.includes(larga))) continue;
+  const items = (await pag.getTextContent()).items.map(it => ({ it, ts: tokens(it.str || '') })).filter(x => x.ts.length);
+  const pintar = new Set();
+  for (const f of C.frases) {
+    const con = items.filter(x => hallarFrase(x.ts, f) >= 0);
+    const larga = [...f].sort((a, b) => b.length - a.length)[0];
+    (con.length ? con : items.filter(x => x.ts.some(t => t.t === larga))).forEach(x => pintar.add(x.it));
+  }
+  for (const p of C.palabras) items.filter(x => tienePalabra(x.ts, p)).forEach(x => pintar.add(x.it));
+  for (const it of pintar) {
     const tx = pdfjs.Util.transform(vp.transform, it.transform);
     const alto = Math.hypot(tx[2], tx[3]), ancho = it.width * vp.scale;
     const m = document.createElement('div'); m.className = 'marca';
@@ -1576,10 +1703,10 @@ function actualizarPie() {
 }
 function buscarEnLibro(saltar) {
   LT.q = $('#lb-q').value;
-  const nq = norm(LT.q.trim()), palabras = nq.split(/\s+/).filter(w => w.length >= 2);
+  const C = LT.C = analizar(LT.q);
   LT.aciertos = [];
-  if (nq.length >= 3 && palabras.length) (TEXTO[LT.l.id] || { npaginas: [] }).npaginas.forEach((np, i) => { if (palabras.every(w => np.includes(w))) LT.aciertos.push(i + 1); });
-  $('#lb-n').textContent = nq.length >= 3 ? (LT.aciertos.length ? `${LT.aciertos.length} págs.` : 'no aparece') : '';
+  if (!C.vacia) (TEXTO[LT.l.id] || { ts: [] }).ts.forEach((ts, i) => { if (cumple(ts, C)) LT.aciertos.push(i + 1); });
+  $('#lb-n').textContent = !C.vacia ? (LT.aciertos.length ? `${LT.aciertos.length} págs.` : 'no aparece') : '';
   $('#lb-ant').disabled = $('#lb-sig').disabled = !LT.aciertos.length;
   document.querySelectorAll('#hoja .cara[data-n]').forEach(c => marcar(c, +c.dataset.n, parseFloat(c.style.width)));
   if (saltar && LT.aciertos.length) irAcierto(1);
@@ -1780,6 +1907,7 @@ document.addEventListener('keydown', e => {
     if (e.key === '0') { e.preventDefault(); cambiarZoom(1); return; }
   }
   if (e.key !== 'Escape') return;
+  if (!$('#panel-como').hidden) { cerrarComo(); $('#b-como').focus(); return; }
   if (!$('#panel-etiq').hidden) { cerrarEtiquetas(); return; }
   if (!$('#panel-proc').hidden) { cerrarProc(); return; }
   if (!$('#ind').hidden) { cerrarIndice(); return; }

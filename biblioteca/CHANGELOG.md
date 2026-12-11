@@ -1,5 +1,19 @@
 # Notas de versión
 
+## 1.4.0 · diciembre de 2026
+
+- **Frase exacta.** Entre comillas, `"pensamiento crítico"` busca las palabras
+  seguidas, aunque el PDF parta la frase en dos renglones.
+- **Cómo buscar.** Un botón dentro del buscador abre un panel para elegir
+  entre todas las palabras, la frase exacta o alguna de ellas, y para quitar
+  los documentos con ciertas palabras (también con un guion: `-universidad`).
+- Las palabras se buscan enteras o por su comienzo: «ia» ya no encuentra
+  «materia», y «de», «la», «y» y otras igual de corrientes no cuentan. Se
+  pueden buscar siglas de dos letras, como «IA».
+- El buscador del lector sigue las mismas reglas.
+- En el tema oscuro, las casillas y los círculos de los paneles sin marcar ya
+  no parecen marcados.
+
 ## 1.3.0 · diciembre de 2026
 
 - **La Sala recuerda por dónde vas.** Al volver a un documento, el botón dice

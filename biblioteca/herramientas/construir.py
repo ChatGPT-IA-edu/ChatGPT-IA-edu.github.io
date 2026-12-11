@@ -15,7 +15,9 @@ Salida, en datos/:
   tecnico.json         páginas, proporción, peso y letras de cada PDF
   portadas/<id>.webp   portada, 520 px de alto
   textos/<id>.json     texto de cada página, solo de los que tienen copia
-  buscar/<2 letras>.json  {palabra: [[posición en libros.json, veces], ...]}
+  buscar/<2 letras>.json  {palabra: [[número del documento, veces], ...]}
+  pares/<cubeta>.json     {"palabra palabra": [números de los documentos]}: cada pareja de palabras
+                          seguidas, para encontrar una frase exacta sin bajar los textos (ADR 7)
 """
 import argparse, collections, glob, json, os, re, shutil, subprocess, sys, tempfile, unicodedata, urllib.request
 from PIL import Image
@@ -158,6 +160,28 @@ def norm(s):
     return ''.join((unicodedata.normalize('NFD', ch)[0].lower() if len(unicodedata.normalize('NFD', ch)[0]) == 1 else ch.lower()) for ch in s)
 
 
+# Las palabras de un texto, con las mismas reglas que tokens() de la web: letras y números seguidos, y
+# una palabra partida con guion a final de línea («pensa- miento») vuelve a ser una
+def tokens(p):
+    n, out = norm(p), []
+    for m in re.finditer(r'[^\W_]+', n):
+        if out and re.fullmatch(r'-\s+', p[out[-1][2]:m.start()]) and p[m.start()].islower():
+            out[-1] = (out[-1][0] + m.group(), out[-1][1], m.end())
+        else:
+            out.append((m.group(), m.start(), m.end()))
+    return [t[0] for t in out]
+
+# En qué archivo de pares/ va cada pareja: FNV-1a de 32 bits sobre sus caracteres, igual que cubeta() de la web
+CUBETAS = 2048
+def cubeta(par):
+    h = 0x811c9dc5
+    for ch in par: h = ((h ^ ord(ch)) * 0x01000193) & 0xffffffff
+    return h % CUBETAS
+
+def vale_palabra(w):
+    return 2 <= len(w) <= 30 and (not w.isdigit() or 4 <= len(w) <= 8)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--pdfs', nargs='*', default=[], help='carpetas donde buscar <id>.pdf antes que en los almacenes')
@@ -209,16 +233,24 @@ def main():
     guardar(f'{D}/indices.json', {k: v for k, v in ind.items() if any(l['id'] == int(k) and l['abierta'] for l in libros)})
 
     idx = collections.defaultdict(lambda: collections.defaultdict(int))
+    pares = collections.defaultdict(set)
     for l in libros:   # por el número del documento, no por su sitio en la lista: añadir uno no cambia los demás
         if not l['abierta'] or not os.path.exists(f"{D}/textos/{l['id']}.json"): continue
         for p in json.load(open(f"{D}/textos/{l['id']}.json")):
-            for w in re.findall(r'\w{3,}', norm(p)):
-                if len(w) <= 30 and not w.isdigit(): idx[w][l['id']] += 1
+            ws = tokens(p)
+            for w in ws:
+                if vale_palabra(w): idx[w][l['id']] += 1
+            for a, b in zip(ws, ws[1:]):
+                if len(a) <= 30 and len(b) <= 30: pares[a + ' ' + b].add(l['id'])
     trozos = collections.defaultdict(dict)
     for w, ds in idx.items(): trozos[w[:2]][w] = sorted(([k, n] for k, n in ds.items()), key=lambda x: (-x[1], -x[0]))
     shutil.rmtree(f'{D}/buscar', ignore_errors=True); os.makedirs(f'{D}/buscar')
     for k, v in trozos.items(): guardar(f'{D}/buscar/{k}.json', v, separators=(',', ':'))
-    print(len(libros), 'documentos;', sum(l['abierta'] for l in libros), 'con copia;', len(idx), 'palabras en', len(trozos), 'trozos')
+    cubetas = collections.defaultdict(dict)
+    for par, ds in pares.items(): cubetas[cubeta(par)][par] = sorted(ds)
+    shutil.rmtree(f'{D}/pares', ignore_errors=True); os.makedirs(f'{D}/pares')
+    for k, v in cubetas.items(): guardar(f'{D}/pares/{k}.json', dict(sorted(v.items())), separators=(',', ':'))
+    print(len(libros), 'documentos;', sum(l['abierta'] for l in libros), 'con copia;', len(idx), 'palabras en', len(trozos), 'trozos;', len(pares), 'parejas en', len(cubetas), 'cubetas')
 
 
 if __name__ == '__main__':
