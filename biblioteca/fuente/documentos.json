@@ -1,5 +1,39 @@
 [
  {
+  "id": 55500,
+  "llegada": "2026-12-12",
+  "archivo": "Orientaciones_para_la_integracion_de_la_inteligenc-1.pdf",
+  "mb": 14.6,
+  "titulo": "Orientaciones para la integración de la inteligencia artificial en los centros educativos",
+  "corto": "Orientaciones IA en centros educativos",
+  "autor": "Instituto Nacional de Tecnologías Educativas y de Formación del Profesorado (INTEF)",
+  "firma": "INTEF",
+  "anyo": 2026,
+  "idioma": "es",
+  "resumen": "Hoja de ruta para que los centros educativos elaboren su propio plan de integración de la inteligencia artificial. Recoge el marco normativo, los principios éticos y pedagógicos, la organización del proceso, un diagnóstico inicial, objetivos y líneas de actuación como formación del profesorado, supervisión de herramientas, propuestas de aula, gestión administrativa y relación con las familias. Está dirigido a equipos directivos y docentes que quieran planificar un uso responsable y coordinado de la IA.",
+  "claves": [
+   "Protocolo de centro",
+   "Equipos directivos",
+   "Profesorado",
+   "Administraciones educativas",
+   "Formación del profesorado",
+   "Protección de datos",
+   "Ética de la IA"
+  ],
+  "tema": "centros",
+  "procedencia": [
+   "estado"
+  ],
+  "url_oficial": "https://intef.es/Noticias/orientaciones-integracion-ia/",
+  "licencia": "CC BY-SA 4.0",
+  "veredicto": "guardar",
+  "evidencia": "Creative Commons Atribución-CompartirIgual 4.0 Internacional (CC BY-SA 4.0)",
+  "donde": "ficha del grupo",
+  "confianza": "media",
+  "nota": "Ficha hecha por el bot a partir de la del grupo.",
+  "almacen": "biblioteca-pdf"
+ },
+ {
   "id": 55441,
   "llegada": "2026-12-11",
   "archivo": "393812spa.pdf",

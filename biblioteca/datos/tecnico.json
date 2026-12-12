@@ -943,5 +943,12 @@
   "mb": 1.0,
   "letras": 258154,
   "vacias": 0
+ },
+ "55500": {
+  "paginas": 61,
+  "proporcion": 1.413,
+  "mb": 14.0,
+  "letras": 105027,
+  "vacias": 0
  }
 }

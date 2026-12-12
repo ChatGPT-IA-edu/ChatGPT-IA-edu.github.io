@@ -1,5 +1,40 @@
 [
  {
+  "id": 55500,
+  "titulo": "Orientaciones para la integración de la inteligencia artificial en los centros educativos",
+  "corto": "Orientaciones IA en centros educativos",
+  "autor": "Instituto Nacional de Tecnologías Educativas y de Formación del Profesorado (INTEF)",
+  "firma": "INTEF",
+  "anyo": 2026,
+  "llegada": "2026-12-12",
+  "paginas": 61,
+  "idioma": "es",
+  "tema": "centros",
+  "proc": [
+   "estado"
+  ],
+  "abierta": true,
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "resumen": "Hoja de ruta para que los centros educativos elaboren su propio plan de integración de la inteligencia artificial. Recoge el marco normativo, los principios éticos y pedagógicos, la organización del proceso, un diagnóstico inicial, objetivos y líneas de actuación como formación del profesorado, supervisión de herramientas, propuestas de aula, gestión administrativa y relación con las familias. Está dirigido a equipos directivos y docentes que quieran planificar un uso responsable y coordinado de la IA.",
+  "claves": [
+   "Protocolo de centro",
+   "Equipos directivos",
+   "Profesorado",
+   "Administraciones educativas",
+   "Formación del profesorado",
+   "Protección de datos",
+   "Ética de la IA"
+  ],
+  "cita": "Instituto Nacional de Tecnologías Educativas y de Formación del Profesorado (INTEF). (2026). Orientaciones para la integración de la inteligencia artificial en los centros educativos. https://intef.es/Noticias/orientaciones-integracion-ia/",
+  "url": "https://intef.es/Noticias/orientaciones-integracion-ia/",
+  "telegram": "https://t.me/ChatGPTedu/21753/55500",
+  "pdf": "../biblioteca-pdf/55500.pdf",
+  "proporcion": 1.413,
+  "mb": 14.0,
+  "audio": false
+ },
+ {
   "id": 55441,
   "titulo": "Marco de competencias para estudiantes en materia de IA",
   "corto": "Competencias en IA para estudiantes",
