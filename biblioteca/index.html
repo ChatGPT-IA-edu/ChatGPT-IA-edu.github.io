@@ -8,7 +8,7 @@
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='7'%20fill='%234a2f1b'/%3E%3Crect%20x='5'%20y='7'%20width='6'%20height='18'%20rx='1'%20fill='%232f8f74'/%3E%3Crect%20x='5'%20y='10'%20width='6'%20height='1.6'%20fill='%23e9c46a'/%3E%3Crect%20x='12'%20y='5'%20width='7'%20height='20'%20rx='1'%20fill='%234a74c9'/%3E%3Crect%20x='12'%20y='8'%20width='7'%20height='1.6'%20fill='%23e9c46a'/%3E%3Cg%20transform='rotate%2814%2023%2025%29'%3E%3Crect%20x='20'%20y='8'%20width='6'%20height='17'%20rx='1'%20fill='%23c0473f'/%3E%3Crect%20x='20'%20y='11'%20width='6'%20height='1.6'%20fill='%23e9c46a'/%3E%3C/g%3E%3Crect%20x='3'%20y='25'%20width='26'%20height='3.5'%20rx='1'%20fill='%23c8955a'/%3E%3C/svg%3E">
 <script src="../assets/tema.js"></script>
-<script src="textos.js?v=1.13.0"></script>
+<script src="textos.js?v=1.13.1"></script>
 <style>
 @font-face { font-family: Lexend; src: url(../assets/fuentes/lexend-latin.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
 :root {
@@ -799,7 +799,7 @@ mark { background: #ffe08a; color: #2a1d12; border-radius: 2px; padding: 0 1px; 
 </main>
 <main class="expositor" id="expositor" hidden data-ta="aria-label:expositor_label" aria-label="Portadas de la biblioteca"></main>
 
-<footer><span data-th="pie">Documentos compartidos en el <a href="https://t.me/ChatGPTedu/21753" target="_blank" rel="noopener">tema Biblioteca digital</a> del grupo <a href="../">ChatGPT-IA-edu</a>. Cada uno conserva su autoría y su licencia; aquí solo se guardan los que la licencia permite.</span> · <a href="../privacidad.html" data-t="privacidad">Privacidad</a> · <a href="https://github.com/ChatGPT-IA-edu/ChatGPT-IA-edu.github.io/blob/main/biblioteca/CHANGELOG.md" target="_blank" rel="noopener"><span data-t="version">Versión</span> 1.13.0</a></footer>
+<footer><span data-th="pie">Documentos compartidos en el <a href="https://t.me/ChatGPTedu/21753" target="_blank" rel="noopener">tema Biblioteca digital</a> del grupo <a href="../">ChatGPT-IA-edu</a>. Cada uno conserva su autoría y su licencia; aquí solo se guardan los que la licencia permite.</span> · <a href="../privacidad.html" data-t="privacidad">Privacidad</a> · <a href="https://github.com/ChatGPT-IA-edu/ChatGPT-IA-edu.github.io/blob/main/biblioteca/CHANGELOG.md" target="_blank" rel="noopener"><span data-t="version">Versión</span> 1.13.1</a></footer>
 
 <div class="nota" id="nota" aria-hidden="true"></div>
 
@@ -1723,7 +1723,7 @@ function abrir(id, sinHistoria) {
   cuerpo += `<h3>${T('resumen')}</h3><p${LANG === 'es' ? '' : ' lang="es"'}>${esc(l.resumen)}</p>`;
   if (l.claves.length) cuerpo += `<h3>${T('etiquetas')}</h3><p class="claves-nota">${T('claves_nota')}</p><div class="claves">${l.claves.map(k => `<button type="button" class="clave" data-k="${esc(k)}" title="${T('con_etiq', esc(rotulo(k)))}">${esc(rotulo(k))}</button>`).join('')}</div>`;
   const lic = esc(nombre('licencias', l.licencia));
-  cuerpo += `<h3>${T('licencia')}</h3><p class="lic">${l.licencia_url ? `<a href="${esc(l.licencia_url)}" target="_blank" rel="noopener">${lic}</a>` : lic}</p><h3>${T('citar')}</h3><p class="lic">${esc(l.cita)}</p>`;
+  cuerpo += `<h3>${T('licencia')}</h3><p class="lic">${l.licencia_url ? `<a href="${esc(l.licencia_url)}" target="_blank" rel="noopener">${lic}</a>` : lic}</p><h3>${T('citar')}</h3><p class="lic">${citaApa(l)}</p>`;
   if (!l.abierta) cuerpo = `<div class="sin-copia"><svg class="i"><use href="#i-aviso"/></svg><div><b>${T('sin_copia', l.audio)}</b> ${l.no_descargable ? T('no_desc') : l.url ? T('sin_lic_web') : T('sin_lic_grupo')}</div></div>` + cuerpo;
   if (l.sustituido_por) { const n = LIBROS.find(x => x.id === l.sustituido_por); if (n) cuerpo = `<div class="sin-copia"><svg class="i"><use href="#i-aviso"/></svg><div><b>${T('version_nueva')}</b> <button type="button" class="enlace" data-abre="${n.id}">${T('abre', cita(esc(n.corto)))}</button></div></div>` + cuerpo; }
   $('#ficha-cuerpo').innerHTML = cuerpo; $('#ficha-cuerpo').scrollTop = 0;
@@ -1771,6 +1771,16 @@ function abrir(id, sinHistoria) {
   }
   if (!sinHistoria) history.pushState({ libro: id }, '', '#libro=' + id);
   $('#cerrar').focus({ preventScroll: true });
+}
+/* La cita en APA 7, con su cursiva: el título de la obra; en un artículo de revista («Título. Revista, 12(3), …»),
+   la revista y el volumen. La cita de la fuente es texto llano y siempre lleva el título tal cual */
+function citaApa(l) {
+  const c = l.cita, i = c.indexOf(l.titulo);
+  if (i < 0) return esc(c);
+  const antes = c.slice(0, i), resto = c.slice(i + l.titulo.length);
+  const rev = resto.match(/^(\.\s+)([^.,]+?),\s*(\d+)(\(\d+\))?(,.*)$/s);
+  if (rev) return esc(antes + l.titulo + rev[1]) + `<i>${esc(rev[2])}, ${rev[3]}</i>` + esc((rev[4] || '') + rev[5]);
+  return esc(antes) + `<i>${esc(l.titulo)}</i>` + esc(resto);
 }
 /* Mi lectura, en la cabecera de la ficha */
 function pintarMiLectura(l) {

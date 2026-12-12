@@ -1,5 +1,10 @@
 # Notas de versión
 
+## 1.13.1 · diciembre de 2026
+
+- La cita de la ficha, con la cursiva de APA 7: el título de la obra o, en un artículo de revista, el nombre de la
+  revista y el volumen.
+
 ## 1.13.0 · diciembre de 2026
 
 - Favoritos: cada documento se puede marcar con una estrella, desde su ficha o desde el menú del botón derecho
