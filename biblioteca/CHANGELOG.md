@@ -1,5 +1,25 @@
 # Notas de versión
 
+## 1.13.0 · diciembre de 2026
+
+- Favoritos: cada documento se puede marcar con una estrella, desde su ficha o desde el menú del botón derecho
+  (o de la pulsación larga). Los favoritos pasan a su propio estante, el primero de la estantería, y la estrella
+  se ve en el lomo, en la portada y en la mesa.
+- El botón «Favoritos», el primero de la barra, enseña solo los marcados, en el orden en que se marcaron, y se
+  combina con los demás filtros. En las portadas hay además una sección «Tus favoritos».
+- La selección se comparte: un enlace que abre la Sala con esos documentos, o la lista con el título, la autoría
+  y el enlace de cada uno para pegarla en un correo o un aula. Quien abre el enlace puede guardarla en sus
+  propios favoritos.
+- «Leer luego» desaparece: los favoritos hacen lo mismo y más. Lo que tuvieras en «Leer luego» pasa solo a tus
+  favoritos, sin perder nada.
+- «Borrar mis lecturas» ya no quita los favoritos; se quitan con su estrella o con «Vaciar».
+- La barra de filtros, ordenada en dos filas con su rótulo: «Filtrar» (favoritos y mis lecturas; después
+  etiquetas, oficiales, año e idioma) y «Temas». El idioma pasa a un desplegable como el del año, y lo marcado en
+  cada filtro sale a su lado con su ×.
+- En el lector, el botón «Amplía la zona de lectura», también en el móvil: quita las barras y, si el navegador lo
+  permite, ocupa toda la pantalla. Se vuelve con el botón de la esquina o con Esc.
+- En el iPhone, la ficha de los documentos que solo se leen en su web ya no se sale de la pantalla.
+
 ## 1.12.2 · diciembre de 2026
 
 - La cabecera explica de dónde proceden los documentos y enlaza directamente al grupo de Telegram ChatGPT-IA-edu.

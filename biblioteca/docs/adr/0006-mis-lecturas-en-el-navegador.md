@@ -83,6 +83,14 @@ La vista elegida, estantería o portadas, pasa de `sessionStorage` (duraba lo qu
 La próxima visita abre en la vista en que se dejó; quien no ha elegido nunca, en la estantería. El aviso de
 bienvenida ya visto sigue durando lo que la pestaña. La política de privacidad lo cuenta (portada 2.5).
 
+### Los favoritos sustituyen a «Leer luego» (1.13.0)
+
+Los favoritos van en el mismo registro (`fav`), pero tienen su propio ADR (12): «Borrar mis lecturas» ya no los
+quita. «Leer luego» (el punto rojo en el lomo y la cinta en la portada) se retiró: Juanjo lo vio como lo mismo
+que los favoritos y prefirió dejar solo estos. Al abrir la Sala, lo que alguien tenía en «Leer luego» pasa a sus
+favoritos (`luego` se convierte en `fav`), así que nadie pierde lo apuntado. «Mis lecturas» queda en «Leyendo» y
+«Leídos».
+
 ## Consecuencias
 
 - La Sala sigue sin servidor ni cuentas. Lo de «Mis lecturas» es de cada

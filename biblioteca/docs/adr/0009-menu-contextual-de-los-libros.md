@@ -14,11 +14,11 @@ vistas.
 
 - **Un menú con las acciones de la ficha**, sobre cualquier libro: los lomos de
   las baldas y del carro, los libros de la mesa y las portadas. Primero leer
-  (o «Seguir en la p. …») y ver la ficha; después «Leer luego», «Marcar como
+  (o «Seguir en la p. …») y ver la ficha; después «Añadir a favoritos» (desde la 1.13.0, ADR 12, que sustituye a «Leer luego»), «Marcar como
   leído» y, si está empezado, «Devolver a la estantería»; al final descargar,
   PageKeeper, copiar el enlace, el grupo y la web oficial. Solo salen las que
   ese documento admite (sin copia, no hay descarga ni PageKeeper) y cada
-  marca dice lo que hará con ese libro («Quitar de "Leer luego"», «Ya no está
+  marca dice lo que hará con ese libro («Quitar de favoritos», «Ya no está
   leído»). Lo que se marca desde el menú avisa abajo, sin abrir la ficha.
 - **Cómo se abre**: botón derecho; en pantallas táctiles, el dedo quieto medio
   segundo (iOS no da el evento del menú del navegador, así que se mide el

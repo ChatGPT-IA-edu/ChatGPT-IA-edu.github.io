@@ -36,16 +36,20 @@ directamente con `#libro=<id>`, el número de su mensaje en el grupo.
   del grupo con el botón del bot, sale también de la web ([ADR 5](docs/adr/0005-la-mantiene-el-bot.md)).
 
 - **Mis lecturas.** La Sala recuerda la página por la que va cada documento
-  y lo que se marca «para leer luego» o como leído, para seguir donde se dejó
+  y lo que se marca como leído, para seguir donde se dejó
   y filtrar por ello. Lo empezado deja su balda y va a una mesa de lectura,
   el último que se abrió, abierto, y los demás tumbados, con la página por la
   que se va; la × de cada uno, o «Devolver a la estantería» en su ficha, lo
   devuelve a su balda. Para notas, subrayados o seguir en otro dispositivo, cada
   ficha lleva a PageKeeper con el documento ya cargado
   ([ADR 6](docs/adr/0006-mis-lecturas-en-el-navegador.md)).
+- **Favoritos.** Una estrella, desde la ficha o el menú de cada libro, para hacerse una selección propia, que
+  va a su propio estante, el primero de la estantería; el botón «Favoritos» la enseña sola y deja compartirla con un enlace (`?sel=12,34,56`) o como lista para pegar
+  en un correo o un aula. Quien abre el enlace ve esa selección y puede guardarla en sus favoritos
+  ([ADR 12](docs/adr/0012-favoritos-y-selecciones-compartidas.md)).
 - **Menú de cada libro.** Con el botón derecho, o dejando el dedo medio segundo
   en el móvil, sobre un lomo, un libro de la mesa o una portada: leer, la
-  ficha, leer luego, leído, devolver a la estantería, descargar, PageKeeper y
+  ficha, favorito, leído, devolver a la estantería, descargar, PageKeeper y
   compartir ([ADR 9](docs/adr/0009-menu-contextual-de-los-libros.md)).
 - **Dentro del campus virtual.** Con `?aula=<tema>`, la Sala de un solo tema,
   sin botones de tema y con «Volver al aula»: así la incrusta cada aula de la
@@ -54,7 +58,7 @@ directamente con `#libro=<id>`, el número de su mensaje en el grupo.
 
 La página no recoge datos de quien la visita ni carga nada de terceros. Guarda
 en el navegador, sin que salga de él, lo de «Mis lecturas» (se borra desde su
-panel), la vista elegida (estantería o portadas) para la próxima visita y,
+panel), los favoritos (se quitan con su estrella o con «Vaciar»), la vista elegida (estantería o portadas) para la próxima visita y,
 mientras dura la pestaña, que ya se ha visto el aviso de bienvenida.
 
 ## Archivos
@@ -108,7 +112,7 @@ con `npm install` hecho en `herramientas/`.
 5. Filtros de tema, etiquetas, idioma, oficiales, año y mis lecturas, solos y
    combinados.
 6. Mis lecturas: pasar páginas, cerrar y volver a abrir sigue en la misma
-   página; «Leer luego» y «Leído» cambian el lomo y la
+   página; «Favorito» y «Leído» cambian el lomo y la
    portada; lo empezado pasa a la mesa (el último abierto, abierto, y al tocarlo
    sigue en su página; los demás, tumbados de ocho en ocho) y su × o «Devolver a
    la estantería» lo devuelve a su balda, con «Deshacer» en el aviso; la mesa

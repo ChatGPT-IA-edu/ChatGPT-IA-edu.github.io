@@ -29,6 +29,7 @@ recoge datos de quien la visita ni carga nada de otras empresas
 
 | Versión | Fecha | Cambios |
 | --- | --- | --- |
+| 2.6 | 12-12-2026 | La política de privacidad cuenta que la Sala de lectura guarda en el navegador los favoritos de cada persona y cómo se quitan. |
 | 2.5 | 12-12-2026 | La política de privacidad dice que la Sala de lectura recuerda en el navegador si se ve como estantería o como portadas. |
 | 2.4 | 12-12-2026 | La Sala de lectura, en cinco idiomas: la política de privacidad la nombra en cada idioma, con «Mis lecturas» traducido. |
 | 2.3 | 11-12-2026 | La política de privacidad cuenta lo que recuerda la Sala de lectura en el navegador: la página por la que se va y lo marcado para leer luego o como leído. |
