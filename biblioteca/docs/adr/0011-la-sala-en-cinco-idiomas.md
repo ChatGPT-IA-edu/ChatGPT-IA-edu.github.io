@@ -50,8 +50,9 @@ paneles, el lector), no el HTML.
   ninguna, para lo que hace una función de una línea.
 - **Una página por idioma**: cinco copias de 2.400 líneas que mantener a la vez.
 - **Traducir también los resúmenes**: haría falta que el bot los escribiera en
-  cinco idiomas al publicar cada documento y rehacer los 140 que hay. Queda para
-  cuando Juanjo lo decida.
+  cinco idiomas al publicar cada documento y rehacer los 140 que hay. Juanjo
+  decidió el 12-12-2026 dejarlos en castellano: casi todos los documentos están
+  en castellano, y quien lee en catalán, gallego o euskera también lo lee.
 
 ## Consecuencias
 
