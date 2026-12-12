@@ -75,6 +75,9 @@ el motivo, para no volver a revisarlos.
   (claves `privP2` de `../assets/main.js`, en los cinco idiomas).
 - **Versiones**: número en el pie, fila en `CHANGELOG.md` y etiqueta
   `biblioteca-vX.Y.Z`.
+- **Instalable** (ADR 15): `sw.js` va siempre antes a la red, así que una versión nueva
+  llega sin tocarlo; solo se cambia `CACHE` si cambia lo que guarda. Nada de los almacenes
+  de PDF entra en la caché.
 
 ## Probar
 

@@ -1,5 +1,13 @@
 # Notas de versión
 
+## 1.14.0 · diciembre de 2026
+
+- La Sala se puede instalar como aplicación, en el ordenador y en el móvil («Instalar aplicación» o «Añadir a
+  pantalla de inicio» en el menú del navegador): se abre en su propia ventana, sin la barra del navegador, con
+  su icono.
+- Lo que ya se ha visto se puede volver a abrir sin conexión. Los PDF no se guardan: para leerlos sin conexión
+  está «Descargar».
+
 ## 1.13.1 · diciembre de 2026
 
 - La cita de la ficha, con la cursiva de APA 7: el título de la obra o, en un artículo de revista, el nombre de la

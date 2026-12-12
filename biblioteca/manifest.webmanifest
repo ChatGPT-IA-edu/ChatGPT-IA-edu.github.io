@@ -1,0 +1,20 @@
+{
+  "name": "Sala de lectura · Biblioteca digital de ChatGPT-IA-edu",
+  "short_name": "Sala de lectura",
+  "description": "Guías, marcos, normativa y estudios sobre inteligencia artificial en educación compartidos en la comunidad docente ChatGPT-IA-edu: búscalos, léelos y descárgalos.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "lang": "es",
+  "dir": "ltr",
+  "background_color": "#f4ecdf",
+  "theme_color": "#4a2f1b",
+  "categories": ["education", "books"],
+  "icons": [
+    { "src": "icono-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icono-adaptable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icono.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

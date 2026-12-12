@@ -6,9 +6,13 @@
 <title>Sala de lectura · Biblioteca digital de ChatGPT-IA-edu</title>
 <meta name="description" content="Guías, marcos, normativa y estudios sobre inteligencia artificial en educación compartidos en la comunidad docente ChatGPT-IA-edu: búscalos, léelos y descárgalos.">
 <meta name="color-scheme" content="light dark">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#4a2f1b">
+<link rel="apple-touch-icon" href="icono-180.png">
+<meta name="apple-mobile-web-app-title" content="Sala de lectura">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='7'%20fill='%234a2f1b'/%3E%3Crect%20x='5'%20y='7'%20width='6'%20height='18'%20rx='1'%20fill='%232f8f74'/%3E%3Crect%20x='5'%20y='10'%20width='6'%20height='1.6'%20fill='%23e9c46a'/%3E%3Crect%20x='12'%20y='5'%20width='7'%20height='20'%20rx='1'%20fill='%234a74c9'/%3E%3Crect%20x='12'%20y='8'%20width='7'%20height='1.6'%20fill='%23e9c46a'/%3E%3Cg%20transform='rotate%2814%2023%2025%29'%3E%3Crect%20x='20'%20y='8'%20width='6'%20height='17'%20rx='1'%20fill='%23c0473f'/%3E%3Crect%20x='20'%20y='11'%20width='6'%20height='1.6'%20fill='%23e9c46a'/%3E%3C/g%3E%3Crect%20x='3'%20y='25'%20width='26'%20height='3.5'%20rx='1'%20fill='%23c8955a'/%3E%3C/svg%3E">
 <script src="../assets/tema.js"></script>
-<script src="textos.js?v=1.13.1"></script>
+<script src="textos.js?v=1.14.0"></script>
 <style>
 @font-face { font-family: Lexend; src: url(../assets/fuentes/lexend-latin.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
 :root {
@@ -799,7 +803,7 @@ mark { background: #ffe08a; color: #2a1d12; border-radius: 2px; padding: 0 1px; 
 </main>
 <main class="expositor" id="expositor" hidden data-ta="aria-label:expositor_label" aria-label="Portadas de la biblioteca"></main>
 
-<footer><span data-th="pie">Documentos compartidos en el <a href="https://t.me/ChatGPTedu/21753" target="_blank" rel="noopener">tema Biblioteca digital</a> del grupo <a href="../">ChatGPT-IA-edu</a>. Cada uno conserva su autoría y su licencia; aquí solo se guardan los que la licencia permite.</span> · <a href="../privacidad.html" data-t="privacidad">Privacidad</a> · <a href="https://github.com/ChatGPT-IA-edu/ChatGPT-IA-edu.github.io/blob/main/biblioteca/CHANGELOG.md" target="_blank" rel="noopener"><span data-t="version">Versión</span> 1.13.1</a></footer>
+<footer><span data-th="pie">Documentos compartidos en el <a href="https://t.me/ChatGPTedu/21753" target="_blank" rel="noopener">tema Biblioteca digital</a> del grupo <a href="../">ChatGPT-IA-edu</a>. Cada uno conserva su autoría y su licencia; aquí solo se guardan los que la licencia permite.</span> · <a href="../privacidad.html" data-t="privacidad">Privacidad</a> · <a href="https://github.com/ChatGPT-IA-edu/ChatGPT-IA-edu.github.io/blob/main/biblioteca/CHANGELOG.md" target="_blank" rel="noopener"><span data-t="version">Versión</span> 1.14.0</a></footer>
 
 <div class="nota" id="nota" aria-hidden="true"></div>
 
@@ -2621,6 +2625,8 @@ Promise.all([fetch('datos/libros.json').then(r => r.json()), fetch('datos/indice
   }
 });
 $('#q').addEventListener('input', alEscribir);
+// Instalable (ADR 15): el service worker, fuera de un aula del campus, donde la Sala va incrustada
+if ('serviceWorker' in navigator && !AULA) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 $('#salir-aula').addEventListener('click', () => { try { parent.postMessage({ sala: 'salir' }, '*'); } catch (e) {} });
 $('#limpiar').addEventListener('click', () => { $('#q').value = ''; alEscribir(); $('#q').focus(); });
 $('#cerrar').addEventListener('click', () => cerrar());

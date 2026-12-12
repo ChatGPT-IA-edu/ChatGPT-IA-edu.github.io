@@ -56,7 +56,7 @@ directamente con `#libro=<id>`, el número de su mensaje en el grupo.
   Biblioteca digital del campus de Vibe Coding Educativo y ChatGPT-IA-edu
   ([ADR 10](docs/adr/0010-la-sala-dentro-del-campus.md)).
 
-La página no recoge datos de quien la visita ni carga nada de terceros. Guarda
+La página no recoge datos de quien la visita ni carga nada de terceros. Se puede instalar como aplicación ([ADR 15](docs/adr/0015-instalable.md)). Guarda
 en el navegador, sin que salga de él, lo de «Mis lecturas» (se borra desde su
 panel), los favoritos (se quitan con su estrella o con «Vaciar»), la vista elegida (estantería o portadas) para la próxima visita y,
 mientras dura la pestaña, que ya se ha visto el aviso de bienvenida.
@@ -67,6 +67,7 @@ mientras dura la pestaña, que ya se ha visto el aviso de bienvenida.
 |---|---|
 | `index.html` | La página entera: estilos, iconos, temas, procedencias y código. |
 | `textos.js` | Los textos de la Sala en los cinco idiomas del sitio, con los nombres de los temas, las etiquetas, las comunidades y las licencias ([ADR 11](docs/adr/0011-la-sala-en-cinco-idiomas.md)). |
+| `manifest.webmanifest`, `sw.js`, `icono*` | Lo que la hace instalable: el manifiesto, el service worker (va antes a la red y guarda copia de lo visto para abrir sin conexión, sin los PDF) y los iconos, sacados del de la pestaña ([ADR 15](docs/adr/0015-instalable.md)). |
 | `pdfjs/` | pdf.js 6.5.438 (Apache 2.0), para el lector. |
 | `fuente/documentos.json` | **La fuente**: una entrada por mensaje del tema, con su ficha, su licencia y la decisión de guardarlo o no. |
 | `fuente/temas.json` | Los 11 temas y sus colores (los de la web están también en `TEMAS` de `index.html`). |
