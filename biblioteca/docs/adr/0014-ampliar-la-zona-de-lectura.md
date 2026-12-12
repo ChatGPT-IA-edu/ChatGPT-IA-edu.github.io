@@ -25,5 +25,6 @@ Safari no deja poner a pantalla completa más que los vídeos.
 
 Con probar-web, en Chromium, Firefox y WebKit, en escritorio, tableta y móvil en horizontal (915 × 412): el
 botón se ve, al pulsarlo desaparecen las barras y crece la zona de la página, y el botón de la esquina y Esc
-vuelven a enseñarlas sin cerrar el lector. La pantalla completa en un móvil de verdad, pendiente de que Juanjo
+vuelven a enseñarlas sin cerrar el lector. En Firefox sin ventana, la tableta simulada encoge al pasar a pantalla
+completa porque su «pantalla» virtual (768 px) es más pequeña que la tableta: es cosa del entorno de prueba. La pantalla completa en un móvil de verdad, pendiente de que Juanjo
 la pruebe en el suyo (Playwright no la reproduce).
