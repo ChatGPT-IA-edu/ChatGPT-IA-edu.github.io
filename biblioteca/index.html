@@ -8,6 +8,7 @@
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='7'%20fill='%234a2f1b'/%3E%3Crect%20x='5'%20y='7'%20width='6'%20height='18'%20rx='1'%20fill='%232f8f74'/%3E%3Crect%20x='5'%20y='10'%20width='6'%20height='1.6'%20fill='%23e9c46a'/%3E%3Crect%20x='12'%20y='5'%20width='7'%20height='20'%20rx='1'%20fill='%234a74c9'/%3E%3Crect%20x='12'%20y='8'%20width='7'%20height='1.6'%20fill='%23e9c46a'/%3E%3Cg%20transform='rotate%2814%2023%2025%29'%3E%3Crect%20x='20'%20y='8'%20width='6'%20height='17'%20rx='1'%20fill='%23c0473f'/%3E%3Crect%20x='20'%20y='11'%20width='6'%20height='1.6'%20fill='%23e9c46a'/%3E%3C/g%3E%3Crect%20x='3'%20y='25'%20width='26'%20height='3.5'%20rx='1'%20fill='%23c8955a'/%3E%3C/svg%3E">
 <script src="../assets/tema.js"></script>
+<script src="textos.js?v=1.12.0"></script>
 <style>
 @font-face { font-family: Lexend; src: url(../assets/fuentes/lexend-latin.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
 :root {
@@ -73,6 +74,12 @@ svg.i { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-widt
 .vistas button:hover { background: #8a5a3322; }
 .vistas button[aria-pressed="true"] { background: var(--madera-boton); color: #fff8ec; }
 .vistas svg.i { width: 18px; height: 18px; }
+/* El idioma de la Sala: el código del elegido; el desplegable es el del sistema (como en la web de la comunidad) */
+.idioma-sala { position: relative; flex: none; display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 10px; border: 1px solid var(--borde); border-radius: 10px; color: var(--tinta); font-size: 13.5px; font-weight: 700; text-transform: uppercase; cursor: pointer; transition: background .2s; }
+.idioma-sala:hover { background: #8a5a3322; }
+.idioma-sala:focus-within { outline: 3px solid var(--foco); outline-offset: 2px; }
+.idioma-sala select { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; font: inherit; text-transform: none; }
+.idioma-sala svg.i { width: 18px; height: 18px; }
 .sala[hidden], .expositor[hidden] { display: none; }
 
 /* Portadas: un expositor con repisas */
@@ -534,7 +541,8 @@ mark { background: #ffe08a; color: #2a1d12; border-radius: 2px; padding: 0 1px; 
   .vistas { order: 4; }
   .vistas span { display: none; }
   .vistas button { padding: 0 9px; height: 36px; }
-  .cabecera > .rotulo { flex: 1 0 calc(100% - 60px); }
+  .cabecera > .rotulo { flex: 1 0 calc(100% - 130px); }
+  .idioma-sala { height: 36px; padding: 0 8px; }
   .expositor { padding: 4px 8px 30px; }
   .temas-barra { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; padding: 6px 10px; scrollbar-width: none; }
   .chip { flex: none; }
@@ -614,107 +622,119 @@ mark { background: #ffe08a; color: #2a1d12; border-radius: 2px; padding: 0 1px; 
   <symbol id="i-contraste" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 18a6 6 0 0 0 0-12v12z"/></symbol>
   <symbol id="i-imagen" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></symbol>
   <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+  <symbol id="i-globo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></symbol>
   <symbol id="i-enlace" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
 </svg>
 
 <header class="cabecera">
-  <button type="button" class="salir-aula" id="salir-aula" title="Vuelve al aula del campus"><svg class="i" aria-hidden="true"><use href="#i-atras"/></svg>Volver al aula</button>
+  <button type="button" class="salir-aula" id="salir-aula" data-ta="title:salir_aula_t" title="Vuelve al aula del campus"><svg class="i" aria-hidden="true"><use href="#i-atras"/></svg><span data-t="salir_aula">Volver al aula</span></button>
   <div class="rotulo">
-    <h1>Sala de lectura</h1>
-    <p>Biblioteca digital de <a class="casa" href="../" title="Vuelve a la página de la comunidad">ChatGPT-IA-edu</a> · <span id="cuantos">118</span> documentos sobre IA en educación</p>
+    <h1 id="rotulo-h1">Sala de lectura</h1>
+    <p id="rotulo-p">Biblioteca digital de <a class="casa" href="../" title="Vuelve a la página de la comunidad">ChatGPT-IA-edu</a> · <span id="cuantos">118</span> documentos sobre IA en educación</p>
   </div>
   <form class="buscador" role="search" onsubmit="return false">
     <svg class="i" aria-hidden="true"><use href="#i-buscar"/></svg>
-    <input id="q" type="search" placeholder="Buscar dentro de los documentos…" aria-label="Buscar dentro de los documentos" autocomplete="off">
-    <button type="button" id="limpiar" class="btn-icono" title="Borra la búsqueda" aria-label="Borra la búsqueda" hidden><svg class="i"><use href="#i-x"/></svg></button>
-    <button type="button" id="b-como" class="btn-icono" title="Cómo buscar: frase exacta, alguna de las palabras, sin estas palabras" aria-label="Cómo buscar" aria-haspopup="dialog" aria-expanded="false"><svg class="i"><use href="#i-ajustes"/></svg></button>
+    <input id="q" type="search" data-ta="placeholder:q_ph;aria-label:q_label" placeholder="Buscar dentro de los documentos…" aria-label="Buscar dentro de los documentos" autocomplete="off">
+    <button type="button" id="limpiar" class="btn-icono" data-ta="title:limpiar;aria-label:limpiar" title="Borra la búsqueda" aria-label="Borra la búsqueda" hidden><svg class="i"><use href="#i-x"/></svg></button>
+    <button type="button" id="b-como" class="btn-icono" data-ta="title:como_t;aria-label:como" title="Cómo buscar: frase exacta, alguna de las palabras, sin estas palabras" aria-label="Cómo buscar" aria-haspopup="dialog" aria-expanded="false"><svg class="i"><use href="#i-ajustes"/></svg></button>
   </form>
-  <div class="vistas" role="group" aria-label="Cómo ver la biblioteca">
-    <button type="button" id="v-estante" aria-pressed="true" title="Los libros de pie en la estantería, por temas"><svg class="i"><use href="#i-estante"/></svg><span>Estantería</span></button>
-    <button type="button" id="v-portadas" aria-pressed="false" title="Las portadas de frente, con el título en horizontal"><svg class="i"><use href="#i-portadas"/></svg><span>Portadas</span></button>
+  <div class="vistas" role="group" data-ta="aria-label:vistas" aria-label="Cómo ver la biblioteca">
+    <button type="button" id="v-estante" aria-pressed="true" data-ta="title:estante_t" title="Los libros de pie en la estantería, por temas"><svg class="i"><use href="#i-estante"/></svg><span data-t="estante">Estantería</span></button>
+    <button type="button" id="v-portadas" aria-pressed="false" data-ta="title:portadas_t" title="Las portadas de frente, con el título en horizontal"><svg class="i"><use href="#i-portadas"/></svg><span data-t="portadas">Portadas</span></button>
   </div>
+  <label class="idioma-sala" data-ta="title:idioma_ui" title="Idioma">
+    <svg class="i" aria-hidden="true"><use href="#i-globo"/></svg>
+    <span class="idioma-codigo" id="idioma-codigo" aria-hidden="true">es</span>
+    <select id="idioma-ui" data-ta="aria-label:idioma_ui" aria-label="Idioma">
+      <option value="es">Español</option>
+      <option value="ca">Català</option>
+      <option value="gl">Galego</option>
+      <option value="eu">Euskara</option>
+      <option value="en">English</option>
+    </select>
+  </label>
   <button type="button" id="btn-tema" class="btn-icono"><svg class="i" aria-hidden="true"><use id="tema-uso" href="#i-luna"/></svg></button>
 </header>
 
 <div class="resultado" id="resultado" aria-live="polite"></div>
-<nav class="temas-barra" id="temas-barra" aria-label="Temas y etiquetas"></nav>
-<div class="panel-etiq" id="panel-etiq" hidden role="dialog" aria-label="Etiquetas">
+<nav class="temas-barra" id="temas-barra" data-ta="aria-label:barra_label" aria-label="Temas y etiquetas"></nav>
+<div class="panel-etiq" id="panel-etiq" hidden role="dialog" data-ta="aria-label:etiquetas" aria-label="Etiquetas">
   <div class="pe-cab">
-    <div class="pe-buscar"><svg class="i" aria-hidden="true"><use href="#i-buscar"/></svg><input id="pe-q" type="search" placeholder="Busca una etiqueta" aria-label="Busca una etiqueta" autocomplete="off"></div>
-    <button type="button" class="btn-icono" id="pe-cerrar" title="Cierra la lista" aria-label="Cierra la lista"><svg class="i"><use href="#i-x"/></svg></button>
+    <div class="pe-buscar"><svg class="i" aria-hidden="true"><use href="#i-buscar"/></svg><input id="pe-q" type="search" data-ta="placeholder:pe_buscar;aria-label:pe_buscar" placeholder="Busca una etiqueta" aria-label="Busca una etiqueta" autocomplete="off"></div>
+    <button type="button" class="btn-icono" id="pe-cerrar" data-ta="title:cierra_lista;aria-label:cierra_lista" title="Cierra la lista" aria-label="Cierra la lista"><svg class="i"><use href="#i-x"/></svg></button>
   </div>
   <p class="pe-nota" id="pe-nota"></p>
   <div class="pe-lista" id="pe-lista"></div>
-  <div class="pe-pie"><button type="button" class="quitar" id="pe-quitar">Quitar todas</button><button type="button" class="btn principal" id="pe-hecho">Ver los documentos</button></div>
+  <div class="pe-pie"><button type="button" class="quitar" id="pe-quitar" data-t="quitar_todas">Quitar todas</button><button type="button" class="btn principal" id="pe-hecho" data-t="ver_docs">Ver los documentos</button></div>
 </div>
 
-<div class="panel-etiq panel-proc" id="panel-proc" hidden role="dialog" aria-label="Documentos oficiales">
-  <div class="pe-cab"><b style="flex:1;padding:0 4px">Documentos oficiales</b>
-    <button type="button" class="btn-icono" id="pp-cerrar" title="Cierra la lista" aria-label="Cierra la lista"><svg class="i"><use href="#i-x"/></svg></button>
+<div class="panel-etiq panel-proc" id="panel-proc" hidden role="dialog" data-ta="aria-label:oficiales_tit" aria-label="Documentos oficiales">
+  <div class="pe-cab"><b style="flex:1;padding:0 4px" data-t="oficiales_tit">Documentos oficiales</b>
+    <button type="button" class="btn-icono" id="pp-cerrar" data-ta="title:cierra_lista;aria-label:cierra_lista" title="Cierra la lista" aria-label="Cierra la lista"><svg class="i"><use href="#i-x"/></svg></button>
   </div>
-  <p class="pe-nota">Los publicados por una administración. Si marcas varios, salen los de cualquiera de ellos.</p>
+  <p class="pe-nota" data-t="oficiales_nota">Los publicados por una administración. Si marcas varios, salen los de cualquiera de ellos.</p>
   <div class="pe-lista" id="pp-lista"></div>
-  <div class="pe-pie"><button type="button" class="quitar" id="pp-quitar">Quitar todos</button><button type="button" class="btn principal" id="pp-hecho">Ver los documentos</button></div>
+  <div class="pe-pie"><button type="button" class="quitar" id="pp-quitar" data-t="quitar_todos">Quitar todos</button><button type="button" class="btn principal" id="pp-hecho" data-t="ver_docs">Ver los documentos</button></div>
 </div>
 
-<div class="panel-etiq panel-proc panel-anyo" id="panel-anyo" hidden role="dialog" aria-label="Año">
-  <div class="pe-cab"><b style="flex:1;padding:0 4px">Año</b>
-    <button type="button" class="btn-icono" id="pa-cerrar" title="Cierra la lista" aria-label="Cierra la lista"><svg class="i"><use href="#i-x"/></svg></button>
+<div class="panel-etiq panel-proc panel-anyo" id="panel-anyo" hidden role="dialog" data-ta="aria-label:anyo" aria-label="Año">
+  <div class="pe-cab"><b style="flex:1;padding:0 4px" data-t="anyo">Año</b>
+    <button type="button" class="btn-icono" id="pa-cerrar" data-ta="title:cierra_lista;aria-label:cierra_lista" title="Cierra la lista" aria-label="Cierra la lista"><svg class="i"><use href="#i-x"/></svg></button>
   </div>
-  <p class="pe-nota">El año en que se publicó cada documento. Si marcas varios, salen los de cualquiera de ellos.</p>
+  <p class="pe-nota" data-t="anyo_nota">El año en que se publicó cada documento. Si marcas varios, salen los de cualquiera de ellos.</p>
   <div class="pe-lista" id="pa-lista"></div>
-  <div class="pe-pie"><button type="button" class="quitar" id="pa-quitar">Quitar todos</button><button type="button" class="btn principal" id="pa-hecho">Ver los documentos</button></div>
+  <div class="pe-pie"><button type="button" class="quitar" id="pa-quitar" data-t="quitar_todos">Quitar todos</button><button type="button" class="btn principal" id="pa-hecho" data-t="ver_docs">Ver los documentos</button></div>
 </div>
 
-<div class="panel-etiq panel-como" id="panel-como" hidden role="dialog" aria-label="Cómo buscar">
-  <div class="pe-cab"><b style="flex:1;padding:0 4px">Cómo buscar</b>
-    <button type="button" class="btn-icono" id="pc-cerrar" title="Cierra" aria-label="Cierra"><svg class="i"><use href="#i-x"/></svg></button>
+<div class="panel-etiq panel-como" id="panel-como" hidden role="dialog" data-ta="aria-label:como" aria-label="Cómo buscar">
+  <div class="pe-cab"><b style="flex:1;padding:0 4px" data-t="como">Cómo buscar</b>
+    <button type="button" class="btn-icono" id="pc-cerrar" data-ta="title:cierra;aria-label:cierra" title="Cierra" aria-label="Cierra"><svg class="i"><use href="#i-x"/></svg></button>
   </div>
-  <div class="pe-lista" id="pc-modos" role="radiogroup" aria-label="Qué tiene que tener el documento">
-    <label><input type="radio" name="modo" value="todas" checked><span class="t">Todas las palabras<small>En cualquier orden, en la misma página.</small></span></label>
-    <label><input type="radio" name="modo" value="frase"><span class="t">La frase exacta<small>Las palabras seguidas, como las escribes.</small></span></label>
-    <label><input type="radio" name="modo" value="alguna"><span class="t">Alguna de las palabras<small>Basta con una; salen antes los que tienen más.</small></span></label>
+  <div class="pe-lista" id="pc-modos" role="radiogroup" data-ta="aria-label:modos_label" aria-label="Qué tiene que tener el documento">
+    <label><input type="radio" name="modo" value="todas" checked><span class="t"><span data-t="modo_todas">Todas las palabras</span><small data-t="modo_todas_d">En cualquier orden, en la misma página.</small></span></label>
+    <label><input type="radio" name="modo" value="frase"><span class="t"><span data-t="modo_frase">La frase exacta</span><small data-t="modo_frase_d">Las palabras seguidas, como las escribes.</small></span></label>
+    <label><input type="radio" name="modo" value="alguna"><span class="t"><span data-t="modo_alguna">Alguna de las palabras</span><small data-t="modo_alguna_d">Basta con una; salen antes los que tienen más.</small></span></label>
   </div>
-  <label class="pc-sin">Sin estas palabras<input id="pc-sin" type="text" autocomplete="off" placeholder="Los documentos que las tengan no salen"></label>
-  <p class="pe-nota pc-ayuda">También desde el buscador: <code>"pensamiento crítico"</code> busca la frase y <code>-universidad</code> quita los que tienen esa palabra. Se encuentran también las que empiezan así: <code>evalua</code> encuentra <i>evaluación</i> y <i>evaluar</i>. No cuentan palabras tan corrientes como <i>de</i>, <i>la</i> o <i>y</i>, salvo dentro de una frase.</p>
-  <div class="pe-pie"><button type="button" class="quitar" id="pc-quitar">Como al principio</button><button type="button" class="btn principal" id="pc-hecho">Buscar</button></div>
+  <label class="pc-sin"><span data-t="sin_palabras">Sin estas palabras</span><input id="pc-sin" type="text" autocomplete="off" data-ta="placeholder:sin_ph" placeholder="Los documentos que las tengan no salen"></label>
+  <p class="pe-nota pc-ayuda" data-th="como_ayuda">También desde el buscador: <code>"pensamiento crítico"</code> busca la frase y <code>-universidad</code> quita los que tienen esa palabra. Se encuentran también las que empiezan así: <code>evalua</code> encuentra <i>evaluación</i> y <i>evaluar</i>. No cuentan palabras tan corrientes como <i>de</i>, <i>la</i> o <i>y</i>, salvo dentro de una frase.</p>
+  <div class="pe-pie"><button type="button" class="quitar" id="pc-quitar" data-t="como_inicio">Como al principio</button><button type="button" class="btn principal" id="pc-hecho" data-t="buscar">Buscar</button></div>
 </div>
-<div class="panel-etiq panel-proc" id="panel-lect" hidden role="dialog" aria-label="Mis lecturas">
-  <div class="pe-cab"><b style="flex:1;padding:0 4px">Mis lecturas</b>
-    <button type="button" class="btn-icono" id="pl-cerrar" title="Cierra la lista" aria-label="Cierra la lista"><svg class="i"><use href="#i-x"/></svg></button>
+<div class="panel-etiq panel-proc" id="panel-lect" hidden role="dialog" data-ta="aria-label:mis_lecturas" aria-label="Mis lecturas">
+  <div class="pe-cab"><b style="flex:1;padding:0 4px" data-t="mis_lecturas">Mis lecturas</b>
+    <button type="button" class="btn-icono" id="pl-cerrar" data-ta="title:cierra_lista;aria-label:cierra_lista" title="Cierra la lista" aria-label="Cierra la lista"><svg class="i"><use href="#i-x"/></svg></button>
   </div>
-  <p class="pe-nota">Se guardan solo en este navegador y no salen de tu dispositivo. Si marcas varias, salen los documentos de cualquiera de ellas.</p>
+  <p class="pe-nota" data-t="lect_nota">Se guardan solo en este navegador y no salen de tu dispositivo. Si marcas varias, salen los documentos de cualquiera de ellas.</p>
   <div class="pe-lista" id="pl-lista"></div>
-  <div class="pe-pie"><button type="button" class="quitar" id="pl-borrar" title="Borra de este navegador las páginas guardadas y lo marcado">Borrar mis lecturas</button><button type="button" class="btn principal" id="pl-hecho">Ver los documentos</button></div>
+  <div class="pe-pie"><button type="button" class="quitar" id="pl-borrar" data-ta="title:borrar_lect_t" title="Borra de este navegador las páginas guardadas y lo marcado">Borrar mis lecturas</button><button type="button" class="btn principal" id="pl-hecho" data-t="ver_docs">Ver los documentos</button></div>
 </div>
 
 <main class="sala" id="sala">
   <div class="lampara a"></div><div class="lampara b"></div>
-  <button type="button" class="b-leyenda" id="b-leyenda" aria-expanded="false" aria-controls="leyenda" title="Qué quieren decir los colores, el grosor y las marcas de los libros"><svg class="i"><use href="#i-info"/></svg>Cómo se lee</button>
-  <aside class="leyenda" id="leyenda" hidden aria-label="Cómo se lee la estantería">
-    <div class="ley-cab"><strong>Cómo se lee</strong><button type="button" class="btn-icono" id="ley-cerrar" title="Cierra" aria-label="Cierra"><svg class="i"><use href="#i-x"/></svg></button></div>
-    <span><span class="ej"><i style="width:8px;height:22px;background:#2f6f5e"></i><i style="width:8px;height:22px;background:#3b5a9a"></i><i style="width:8px;height:22px;background:#8a3b5a"></i></span>Color: el tema</span>
-    <span><span class="ej"><i style="width:5px;height:22px;background:#6b5643"></i><i style="width:14px;height:22px;background:#6b5643"></i></span>Grosor: las páginas</span>
-    <span><i class="m">ES</i>Arriba: el idioma</span>
-    <span><i class="m">2026</i>Abajo: el año</span>
-    <span><i class="s"></i>Se lee en su web</span>
-    <span id="ley-leyendo" hidden><span class="ej"><i class="pt"></i></span>Punto de libro: lo estás leyendo (está en la mesa)</span>
-    <span id="ley-luego" hidden><span class="ej"><i class="pt luego"></i></span>Punto rojo: para leer luego</span>
-    <span id="ley-leido" hidden><span class="ej"><i class="ck"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></i></span>Ya lo has leído</span>
-    <span><span class="ej"><i style="width:10px;height:26px;background:#9a541f;border-radius:4px 4px 0 0"></i></span>Separador: pulsa para ver el tema</span>
-    <p class="ley-nota">¿Prefieres verlos de frente, con la portada y el título en horizontal? <button type="button" class="enlace" id="ley-portadas">Ver las portadas</button> (también con el botón «Portadas» de arriba).</p>
+  <button type="button" class="b-leyenda" id="b-leyenda" aria-expanded="false" aria-controls="leyenda" data-ta="title:ley_t" title="Qué quieren decir los colores, el grosor y las marcas de los libros"><svg class="i"><use href="#i-info"/></svg><span data-t="ley">Cómo se lee</span></button>
+  <aside class="leyenda" id="leyenda" hidden data-ta="aria-label:ley_label" aria-label="Cómo se lee la estantería">
+    <div class="ley-cab"><strong data-t="ley">Cómo se lee</strong><button type="button" class="btn-icono" id="ley-cerrar" data-ta="title:cierra;aria-label:cierra" title="Cierra" aria-label="Cierra"><svg class="i"><use href="#i-x"/></svg></button></div>
+    <span><span class="ej"><i style="width:8px;height:22px;background:#2f6f5e"></i><i style="width:8px;height:22px;background:#3b5a9a"></i><i style="width:8px;height:22px;background:#8a3b5a"></i></span><span data-t="ley_color">Color: el tema</span></span>
+    <span><span class="ej"><i style="width:5px;height:22px;background:#6b5643"></i><i style="width:14px;height:22px;background:#6b5643"></i></span><span data-t="ley_grosor">Grosor: las páginas</span></span>
+    <span><i class="m">ES</i><span data-t="ley_idioma">Arriba: el idioma</span></span>
+    <span><i class="m">2026</i><span data-t="ley_anyo">Abajo: el año</span></span>
+    <span><i class="s"></i><span data-t="ley_web">Se lee en su web</span></span>
+    <span id="ley-leyendo" hidden><span class="ej"><i class="pt"></i></span><span data-t="ley_leyendo">Punto de libro: lo estás leyendo (está en la mesa)</span></span>
+    <span id="ley-luego" hidden><span class="ej"><i class="pt luego"></i></span><span data-t="ley_luego">Punto rojo: para leer luego</span></span>
+    <span id="ley-leido" hidden><span class="ej"><i class="ck"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></i></span><span data-t="ley_leido">Ya lo has leído</span></span>
+    <span><span class="ej"><i style="width:10px;height:26px;background:#9a541f;border-radius:4px 4px 0 0"></i></span><span data-t="ley_sep">Separador: pulsa para ver el tema</span></span>
+    <p class="ley-nota"><span data-t="ley_nota1">¿Prefieres verlos de frente, con la portada y el título en horizontal?</span> <button type="button" class="enlace" id="ley-portadas" data-t="ley_ver_portadas">Ver las portadas</button> <span data-t="ley_nota2">(también con el botón «Portadas» de arriba).</span></p>
   </aside>
-  <aside class="mesita" id="mesita" hidden aria-label="Leyendo: lo que tienes empezado">
-    <div class="cartel"><strong>Leyendo</strong><span>lo que tienes empezado</span></div>
+  <aside class="mesita" id="mesita" hidden data-ta="aria-label:mesita_label" aria-label="Leyendo: lo que tienes empezado">
+    <div class="cartel"><strong data-t="lect_leyendo">Leyendo</strong><span data-t="empezado">lo que tienes empezado</span></div>
     <div class="montones" id="montones"></div>
     <div class="tablero"></div>
     <div class="patas"><i></i><i></i></div>
   </aside>
-  <section class="mueble" aria-label="Estantería por temas">
+  <section class="mueble" data-ta="aria-label:mueble_label" aria-label="Estantería por temas">
     <div class="baldas" id="baldas"></div>
   </section>
-  <aside class="carrito" id="carrito" aria-label="Recién llegados">
-    <div class="cartel"><strong>Recién llegados</strong><span>lo que ha entrado este mes</span></div>
+  <aside class="carrito" id="carrito" data-ta="aria-label:recien" aria-label="Recién llegados">
+    <div class="cartel"><strong data-t="recien">Recién llegados</strong><span data-t="este_mes_cartel">lo que ha entrado este mes</span></div>
     <div class="carro">
       <div class="libros" id="carro"></div>
       <div class="caja"></div>
@@ -723,16 +743,16 @@ mark { background: #ffe08a; color: #2a1d12; border-radius: 2px; padding: 0 1px; 
     </div>
   </aside>
 </main>
-<main class="expositor" id="expositor" hidden aria-label="Portadas de la biblioteca"></main>
+<main class="expositor" id="expositor" hidden data-ta="aria-label:expositor_label" aria-label="Portadas de la biblioteca"></main>
 
-<footer>Documentos compartidos en el <a href="https://t.me/ChatGPTedu/21753" target="_blank" rel="noopener">tema Biblioteca digital</a> del grupo <a href="../">ChatGPT-IA-edu</a>. Cada uno conserva su autoría y su licencia; aquí solo se guardan los que la licencia permite. · <a href="../privacidad.html">Privacidad</a> · <a href="https://github.com/ChatGPT-IA-edu/ChatGPT-IA-edu.github.io/blob/main/biblioteca/CHANGELOG.md" target="_blank" rel="noopener">Versión 1.11.0</a></footer>
+<footer><span data-th="pie">Documentos compartidos en el <a href="https://t.me/ChatGPTedu/21753" target="_blank" rel="noopener">tema Biblioteca digital</a> del grupo <a href="../">ChatGPT-IA-edu</a>. Cada uno conserva su autoría y su licencia; aquí solo se guardan los que la licencia permite.</span> · <a href="../privacidad.html" data-t="privacidad">Privacidad</a> · <a href="https://github.com/ChatGPT-IA-edu/ChatGPT-IA-edu.github.io/blob/main/biblioteca/CHANGELOG.md" target="_blank" rel="noopener"><span data-t="version">Versión</span> 1.12.0</a></footer>
 
 <div class="nota" id="nota" aria-hidden="true"></div>
 
 <div class="capa" id="capa" hidden>
   <div class="abierto" id="abierto" role="dialog" aria-modal="true" aria-labelledby="ficha-titulo">
-    <button type="button" class="btn-icono cerrar" id="cerrar" title="Cierra el libro y lo devuelve a la estantería" aria-label="Cierra el libro"><svg class="i"><use href="#i-x"/></svg></button>
-    <div class="pag izq"><button type="button" class="portada-btn" id="portada-btn"><img class="portada" id="portada" alt=""><span class="cartela" id="portada-cartela"></span></button><div class="sello-sala" id="sello-sala" hidden>SOLO CONSULTA<br>EN SU WEB</div></div>
+    <button type="button" class="btn-icono cerrar" id="cerrar" data-ta="title:cerrar_libro_t;aria-label:cerrar_libro" title="Cierra el libro y lo devuelve a la estantería" aria-label="Cierra el libro"><svg class="i"><use href="#i-x"/></svg></button>
+    <div class="pag izq"><button type="button" class="portada-btn" id="portada-btn"><img class="portada" id="portada" alt=""><span class="cartela" id="portada-cartela"></span></button><div class="sello-sala" id="sello-sala" hidden data-th="sello">SOLO CONSULTA<br>EN SU WEB</div></div>
     <div class="pag der">
       <article class="ficha">
         <div class="ficha-cab">
@@ -747,38 +767,38 @@ mark { background: #ffe08a; color: #2a1d12; border-radius: 2px; padding: 0 1px; 
   </div>
 </div>
 
-<div class="lector" id="lector" hidden role="dialog" aria-modal="true" aria-label="Lector">
+<div class="lector" id="lector" hidden role="dialog" aria-modal="true" data-ta="aria-label:lector" aria-label="Lector">
   <div class="lector-barra">
-    <button type="button" class="btn-icono volver" id="lector-volver" title="Vuelve a la ficha del libro"><svg class="i"><use href="#i-atras"/></svg><span>Ficha</span></button>
-    <button type="button" class="btn-icono volver" id="b-indice" aria-expanded="false" title="Índice y páginas en miniatura: para ir rápido a cualquier parte"><svg class="i"><use href="#i-indice"/></svg><span>Índice</span></button>
+    <button type="button" class="btn-icono volver" id="lector-volver" data-ta="title:volver_ficha_t" title="Vuelve a la ficha del libro"><svg class="i"><use href="#i-atras"/></svg><span data-t="ficha">Ficha</span></button>
+    <button type="button" class="btn-icono volver" id="b-indice" aria-expanded="false" data-ta="title:indice_t" title="Índice y páginas en miniatura: para ir rápido a cualquier parte"><svg class="i"><use href="#i-indice"/></svg><span data-t="indice">Índice</span></button>
     <div class="t" id="lector-titulo"></div>
     <div class="lb-buscar" id="lb-buscar">
       <svg class="i" aria-hidden="true"><use href="#i-buscar"/></svg>
-      <input id="lb-q" type="search" placeholder="Buscar en este libro" aria-label="Buscar en este libro" autocomplete="off">
+      <input id="lb-q" type="search" data-ta="placeholder:buscar_libro;aria-label:buscar_libro" placeholder="Buscar en este libro" aria-label="Buscar en este libro" autocomplete="off">
       <span class="n" id="lb-n"></span>
-      <button type="button" class="btn-icono" id="lb-ant" title="Va a la página anterior donde aparece" aria-label="Va a la página anterior donde aparece"><svg class="i"><use href="#i-izq"/></svg></button>
-      <button type="button" class="btn-icono" id="lb-sig" title="Va a la página siguiente donde aparece" aria-label="Va a la página siguiente donde aparece"><svg class="i"><use href="#i-der"/></svg></button>
+      <button type="button" class="btn-icono" id="lb-ant" data-ta="title:lb_ant;aria-label:lb_ant" title="Va a la página anterior donde aparece" aria-label="Va a la página anterior donde aparece"><svg class="i"><use href="#i-izq"/></svg></button>
+      <button type="button" class="btn-icono" id="lb-sig" data-ta="title:lb_sig;aria-label:lb_sig" title="Va a la página siguiente donde aparece" aria-label="Va a la página siguiente donde aparece"><svg class="i"><use href="#i-der"/></svg></button>
     </div>
-    <button type="button" class="btn-icono" id="lb-abrir" title="Busca dentro de este libro" aria-label="Busca dentro de este libro"><svg class="i"><use href="#i-buscar"/></svg></button>
-    <button type="button" class="btn-icono volver" id="b-aspecto" aria-haspopup="dialog" aria-expanded="false" aria-controls="aspecto" title="Página clara u oscura, e imágenes en su color"><svg class="i"><use href="#i-contraste"/></svg><span>Aspecto</span></button>
-    <button type="button" class="btn-icono" id="lector-bajar" title="Descarga el documento en PDF" aria-label="Descarga el documento en PDF"><svg class="i"><use href="#i-bajar"/></svg></button>
-    <button type="button" class="btn-icono" id="lector-pantalla" title="Lee a pantalla completa (Esc para salir)" aria-label="Lee a pantalla completa"><svg class="i"><use href="#i-pantalla"/></svg></button>
-    <button type="button" class="btn-icono" id="lector-cerrar" title="Cierra el libro y vuelve a la estantería" aria-label="Cierra el libro y vuelve a la estantería"><svg class="i"><use href="#i-x"/></svg></button>
+    <button type="button" class="btn-icono" id="lb-abrir" data-ta="title:lb_abrir;aria-label:lb_abrir" title="Busca dentro de este libro" aria-label="Busca dentro de este libro"><svg class="i"><use href="#i-buscar"/></svg></button>
+    <button type="button" class="btn-icono volver" id="b-aspecto" aria-haspopup="dialog" aria-expanded="false" aria-controls="aspecto" data-ta="title:aspecto_t" title="Página clara u oscura, e imágenes en su color"><svg class="i"><use href="#i-contraste"/></svg><span data-t="aspecto">Aspecto</span></button>
+    <button type="button" class="btn-icono" id="lector-bajar" data-ta="title:bajar_pdf;aria-label:bajar_pdf" title="Descarga el documento en PDF" aria-label="Descarga el documento en PDF"><svg class="i"><use href="#i-bajar"/></svg></button>
+    <button type="button" class="btn-icono" id="lector-pantalla" data-ta="title:pantalla_t;aria-label:pantalla" title="Lee a pantalla completa (Esc para salir)" aria-label="Lee a pantalla completa"><svg class="i"><use href="#i-pantalla"/></svg></button>
+    <button type="button" class="btn-icono" id="lector-cerrar" data-ta="title:cerrar_lector;aria-label:cerrar_lector" title="Cierra el libro y vuelve a la estantería" aria-label="Cierra el libro y vuelve a la estantería"><svg class="i"><use href="#i-x"/></svg></button>
   </div>
-  <div class="aspecto" id="aspecto" hidden role="dialog" aria-label="Aspecto de la página">
-    <div class="as-tit">Página</div>
-    <div class="as-seg" role="group" aria-label="Color de la página">
-      <button type="button" data-papel="claro" aria-pressed="true"><svg class="i"><use href="#i-sol"/></svg>Clara</button>
-      <button type="button" data-papel="oscuro" aria-pressed="false"><svg class="i"><use href="#i-luna"/></svg>Oscura</button>
+  <div class="aspecto" id="aspecto" hidden role="dialog" data-ta="aria-label:aspecto_label" aria-label="Aspecto de la página">
+    <div class="as-tit" data-t="pagina">Página</div>
+    <div class="as-seg" role="group" data-ta="aria-label:color_pagina" aria-label="Color de la página">
+      <button type="button" data-papel="claro" aria-pressed="true"><svg class="i"><use href="#i-sol"/></svg><span data-t="clara">Clara</span></button>
+      <button type="button" data-papel="oscuro" aria-pressed="false"><svg class="i"><use href="#i-luna"/></svg><span data-t="oscura">Oscura</span></button>
     </div>
-    <label class="as-img" id="as-img-fila"><input type="checkbox" id="as-img"><span>Imágenes en su color<small>Si no, las fotos y los gráficos se invierten con la página y salen en negativo.</small></span></label>
-    <p class="as-nota" id="as-nota">Sigue el tema de la Sala mientras no lo cambies aquí.</p>
+    <label class="as-img" id="as-img-fila"><input type="checkbox" id="as-img"><span><span data-t="img_color">Imágenes en su color</span><small data-t="img_color_d">Si no, las fotos y los gráficos se invierten con la página y salen en negativo.</small></span></label>
+    <p class="as-nota" id="as-nota"></p>
   </div>
-  <aside class="ind-panel" id="ind" hidden aria-label="Índice del libro">
+  <aside class="ind-panel" id="ind" hidden data-ta="aria-label:ind_label" aria-label="Índice del libro">
     <div class="ind-pestanas" role="tablist">
-      <button type="button" role="tab" id="tab-ind" aria-selected="true">Índice</button>
-      <button type="button" role="tab" id="tab-pag" aria-selected="false">Páginas</button>
-      <button type="button" class="btn-icono" id="ind-cerrar" title="Cierra el índice" aria-label="Cierra el índice"><svg class="i"><use href="#i-x"/></svg></button>
+      <button type="button" role="tab" id="tab-ind" aria-selected="true" data-t="indice">Índice</button>
+      <button type="button" role="tab" id="tab-pag" aria-selected="false" data-t="paginas">Páginas</button>
+      <button type="button" class="btn-icono" id="ind-cerrar" data-ta="title:cierra_indice;aria-label:cierra_indice" title="Cierra el índice" aria-label="Cierra el índice"><svg class="i"><use href="#i-x"/></svg></button>
     </div>
     <div class="ind-cuerpo" id="ind-lista"></div>
     <div class="ind-cuerpo miniaturas" id="ind-pags" hidden></div>
@@ -786,18 +806,18 @@ mark { background: #ffe08a; color: #2a1d12; border-radius: 2px; padding: 0 1px; 
   <div class="mesa" id="mesa">
     <div class="marco-libro" id="marco-libro"><div class="hoja" id="hoja"></div></div>
   </div>
-  <button type="button" class="flecha ant" id="pag-ant" title="Página anterior (flecha izquierda)" aria-label="Página anterior"><svg class="i"><use href="#i-izq"/></svg></button>
-  <button type="button" class="flecha sig" id="pag-sig" title="Página siguiente (flecha derecha)" aria-label="Página siguiente"><svg class="i"><use href="#i-der"/></svg></button>
+  <button type="button" class="flecha ant" id="pag-ant" data-ta="title:pag_ant_t;aria-label:pag_ant" title="Página anterior (flecha izquierda)" aria-label="Página anterior"><svg class="i"><use href="#i-izq"/></svg></button>
+  <button type="button" class="flecha sig" id="pag-sig" data-ta="title:pag_sig_t;aria-label:pag_sig" title="Página siguiente (flecha derecha)" aria-label="Página siguiente"><svg class="i"><use href="#i-der"/></svg></button>
   <div class="lector-pie">
-    <span>p.</span><input id="lp-n" type="number" min="1" inputmode="numeric" aria-label="Ir a la página"><span id="lp-total"></span>
+    <span data-t="p_abrev">p.</span><input id="lp-n" type="number" min="1" inputmode="numeric" data-ta="aria-label:ir_pagina" aria-label="Ir a la página"><span id="lp-total"></span>
     <span class="sep"></span>
-    <button type="button" class="btn-icono" id="z-menos" title="Reduce el tamaño" aria-label="Reduce el tamaño"><svg class="i"><use href="#i-menos"/></svg></button>
-    <button type="button" class="btn-icono z100" id="z-0" title="Vuelve al tamaño que cabe en la pantalla (tecla 0). Para ampliar: rueda del ratón (en la lectura continua, Ctrl + rueda), pellizco o doble clic; para moverte, arrastra">100 %</button>
-    <button type="button" class="btn-icono" id="z-mas" title="Aumenta el tamaño" aria-label="Aumenta el tamaño"><svg class="i"><use href="#i-mas"/></svg></button>
+    <button type="button" class="btn-icono" id="z-menos" data-ta="title:z_menos;aria-label:z_menos" title="Reduce el tamaño" aria-label="Reduce el tamaño"><svg class="i"><use href="#i-menos"/></svg></button>
+    <button type="button" class="btn-icono z100" id="z-0" data-ta="title:z0_t" title="Vuelve al tamaño que cabe en la pantalla (tecla 0). Para ampliar: rueda del ratón (en la lectura continua, Ctrl + rueda), pellizco o doble clic; para moverte, arrastra">100 %</button>
+    <button type="button" class="btn-icono" id="z-mas" data-ta="title:z_mas;aria-label:z_mas" title="Aumenta el tamaño" aria-label="Aumenta el tamaño"><svg class="i"><use href="#i-mas"/></svg></button>
     <span class="sep"></span>
-    <div class="modos" role="group" aria-label="Forma de leer">
-      <button type="button" id="modo-libro" aria-pressed="true" title="Como un libro: se pasan las páginas (dos a la vez si cabe)"><svg class="i"><use href="#i-doble"/></svg><span>Libro</span></button>
-      <button type="button" id="modo-cont" aria-pressed="false" title="Continua: una página debajo de otra, bajando con la rueda o el dedo"><svg class="i"><use href="#i-continua"/></svg><span>Continua</span></button>
+    <div class="modos" role="group" data-ta="aria-label:forma_leer" aria-label="Forma de leer">
+      <button type="button" id="modo-libro" aria-pressed="true" data-ta="title:modo_libro_t" title="Como un libro: se pasan las páginas (dos a la vez si cabe)"><svg class="i"><use href="#i-doble"/></svg><span data-t="libro">Libro</span></button>
+      <button type="button" id="modo-cont" aria-pressed="false" data-ta="title:modo_cont_t" title="Continua: una página debajo de otra, bajando con la rueda o el dedo"><svg class="i"><use href="#i-continua"/></svg><span data-t="continua">Continua</span></button>
     </div>
   </div>
 </div>
@@ -806,19 +826,34 @@ mark { background: #ffe08a; color: #2a1d12; border-radius: 2px; padding: 0 1px; 
 <div class="menu-libro" id="menu-libro" role="menu" hidden></div>
 
 <script>
+/* Idioma (ADR 11): el de «?lang=» (lo pasa el campus); si no, el elegido aquí o en la web de la comunidad, que lo
+   guardan con la misma clave («language»); si no, el del navegador. Fuera de los cinco del sitio, castellano.
+   Los textos están en textos.js: T(clave, datos) da uno; nombre(grupo, clave), el de un tema, una etiqueta… */
+const IDIOMAS_UI = ['es', 'ca', 'gl', 'eu', 'en'];
+let LANG = (() => {
+  let l = new URLSearchParams(location.search).get('lang');
+  if (!l) try { l = localStorage.getItem('language'); } catch (e) {}
+  l = String(l || navigator.language || 'es').split('-')[0].toLowerCase();
+  return IDIOMAS_UI.includes(l) && TEXTOS[l] ? l : 'es';
+})();
+function T(k, ...a) { const v = (TEXTOS[LANG] || {})[k] ?? TEXTOS.es[k]; return typeof v === 'function' ? v(...a) : v; }
+const nombre = (grupo, k) => (TEXTOS[LANG][grupo] || {})[k] ?? (TEXTOS.es[grupo] || {})[k] ?? k;
+const cita = x => T('cita', x);
+const unir = (l, c = 'o') => l.join(T(c));
 const TEMAS = {
-  centros:     { nombre: 'Orientaciones para centros', c: '#2f6f5e' },
-  marcos:      { nombre: 'Marcos y competencias', c: '#3b5a9a' },
-  normativa:   { nombre: 'Normativa y protección de datos', c: '#7a2e2e' },
-  aula:        { nombre: 'Ideas y proyectos para el aula', c: '#9a7a1f' },
-  prompts:     { nombre: 'Prompts y herramientas', c: '#2f7f8f' },
-  etica:       { nombre: 'Ética y pensamiento crítico', c: '#8a3b5a' },
-  evaluacion:  { nombre: 'Evaluación e integridad', c: '#9a541f' },
-  universidad: { nombre: 'Universidad y trabajo académico', c: '#4a5d2a' },
-  estudios:    { nombre: 'Estudios e informes', c: '#5b4a8a' },
-  futuro:      { nombre: 'Futuro de la educación', c: '#2a4f6e' },
-  tecnica:     { nombre: 'Cómo funciona la IA por dentro', c: '#5a5a5a' },
+  centros:     { c: '#2f6f5e' },
+  marcos:      { c: '#3b5a9a' },
+  normativa:   { c: '#7a2e2e' },
+  aula:        { c: '#9a7a1f' },
+  prompts:     { c: '#2f7f8f' },
+  etica:       { c: '#8a3b5a' },
+  evaluacion:  { c: '#9a541f' },
+  universidad: { c: '#4a5d2a' },
+  estudios:    { c: '#5b4a8a' },
+  futuro:      { c: '#2a4f6e' },
+  tecnica:     { c: '#5a5a5a' },
 };
+for (const k in TEMAS) Object.defineProperty(TEMAS[k], 'nombre', { get: () => nombre('temas', k) });
 /* Modo aula (ADR 10): dentro del campus de Vibe Coding Educativo y ChatGPT-IA-edu, cada aula de la Biblioteca digital es
    la Sala con su tema fijo: «?aula=<tema>». «&tema=dark|light» pone el día o la noche del campus. El botón «Volver al
    aula» avisa al campus, que es quien la cierra. */
@@ -830,9 +865,12 @@ if (AULA) {
   if ((t === 'dark' || t === 'light') && window.cieTema && cieTema.actual() !== t) cieTema.alternar();
 }
 // Procedencia de los documentos oficiales: el Estado, cada comunidad, la UE y los organismos internacionales
-const PROC = { estado: 'Estado', andalucia: 'Andalucía', aragon: 'Aragón', asturias: 'Asturias', baleares: 'Illes Balears', canarias: 'Canarias', cantabria: 'Cantabria', castillalamancha: 'Castilla-La Mancha', castillayleon: 'Castilla y León', cataluna: 'Cataluña', valencia: 'Comunitat Valenciana', extremadura: 'Extremadura', galicia: 'Galicia', madrid: 'Madrid', murcia: 'Murcia', navarra: 'Navarra', euskadi: 'Euskadi', rioja: 'La Rioja', ceuta: 'Ceuta', melilla: 'Melilla', ue: 'Unión Europea', internacional: 'Internacional' };
+// (las claves, las de textos.js; el nombre, el del idioma de la Sala)
+const PROC = {};
+for (const k of Object.keys(TEXTOS.es.proc)) Object.defineProperty(PROC, k, { enumerable: true, get: () => nombre('proc', k) });
 const FUERA = ['ue', 'internacional'];
-const IDIOMAS = { es: 'Castellano', ca: 'Català', en: 'English' };
+// El idioma de cada documento, con su nombre en ese idioma
+const IDIOMAS = { es: 'Castellano', ca: 'Català', gl: 'Galego', eu: 'Euskara', en: 'English', de: 'Deutsch', fr: 'Français', it: 'Italiano', pt: 'Português' };
 const HOY = new Date();
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -853,13 +891,12 @@ function guardarLecturas() {
 }
 // leido, leyendo o luego (en ese orden manda): lo que se ha terminado, lo empezado y lo dejado para después
 function estadoDe(id) { const r = LECT[id]; return !r ? null : r.leido ? 'leido' : r.p > 1 ? 'leyendo' : r.luego ? 'luego' : null; }
-const LECTURAS = { leyendo: 'Leyendo', luego: 'Leer luego', leido: 'Leídos' };
-const LECTURAS_FRASE = { leyendo: 'que estás leyendo', luego: 'para leer luego', leido: 'que ya has leído' };
+const LECTURAS = { get leyendo() { return T('lect_leyendo'); }, get luego() { return T('lect_luego'); }, get leido() { return T('lect_leido'); } };
 const hayLecturas = () => LIBROS.some(l => estadoDe(l.id));
 const ultimaLectura = () => LIBROS.filter(l => estadoDe(l.id) === 'leyendo').sort((a, b) => LECT[b.id].t - LECT[a.id].t)[0];
 const nombreParaPK = l => { const t = l.titulo.replace(/[\\/:*?"<>|]+/g, ' ').replace(/\s+/g, ' ').trim(); return t.length <= 100 ? t : t.slice(0, 100).replace(/\s+\S*$/, ''); };
 const enlacePK = l => 'https://pagekeeper.github.io/#libro=' + encodeURIComponent(new URL(urlPdf(l), location.href).href) + '&nombre=' + encodeURIComponent(nombreParaPK(l));
-const rotulo = k => k;
+const rotulo = k => nombre('etiq', k);
 // ¿Pasa el libro los filtros de tema y etiquetas?
 function pasaFiltros(l) {
   if (!l) return false; // un resultado de la búsqueda que no está en la Sala (en un aula, los de otros temas)
@@ -874,11 +911,10 @@ function pasaFiltros(l) {
 const hayFiltros = () => !!filtroTema || etiquetas.size > 0 || idiomas.size > 0 || procs.size > 0 || lecturas.size > 0 || anyos.size > 0;
 // El año de cada documento como clave del filtro; los que no lo tienen, «sf» (sin fecha)
 const claveAnyo = l => l.anyo ? String(l.anyo) : 'sf';
-const nombreAnyo = k => k === 'sf' ? 'Sin fecha' : k;
+const nombreAnyo = k => k === 'sf' ? T('sin_fecha') : k;
 const ordenAnyos = () => [...anyos].sort((a, b) => (b === 'sf' ? -1 : a === 'sf' ? 1 : b - a));
-const textoAnyos = () => { const y = ordenAnyos().filter(k => k !== 'sf'), b = t => '<b>' + t + '</b>'; return [y.length ? 'de ' + y.map(b).join(' o ') : '', anyos.has('sf') ? b('sin fecha') : ''].filter(Boolean).join(' o '); };
-const textoProc = () => [...procs].map(p => PROC[p]).join(' o ');
-const procDe = p => ({ estado: 'del Estado', ue: 'de la Unión Europea', internacional: 'de organismos internacionales' }[p] || 'de ' + PROC[p]);
+const textoAnyos = () => T('f_anyos', ordenAnyos().filter(k => k !== 'sf'), anyos.has('sf'));
+const textoProc = () => unir([...procs].map(p => PROC[p]));
 const EN_CARRO = 8;
 
 function tituloLomo(l) {
@@ -888,8 +924,8 @@ function tituloLomo(l) {
   if (l.corto.length <= cabe) return l.corto;
   return l.corto.slice(0, cabe - 1).replace(/\s+\S*$/, '') + '…';
 }
-const anyo = l => l.anyo || 's. f.';
-const pags = (l, largo) => l.audio ? 'audio' : !l.paginas ? 'en línea' : l.paginas + (largo ? ' páginas' : ' págs.');
+const anyo = l => l.anyo || T('sf_abrev');
+const pags = (l, largo) => l.audio ? T('audio') : !l.paginas ? T('en_linea') : T('pags', l.paginas, largo);
 function grosor(p) { p = p || 60; const m = matchMedia('(max-width: 820px)').matches ? .85 : 1; return Math.round(m * Math.max(30, Math.min(74, 30 + p * 0.3))); }
 function alto(id) { return (matchMedia('(max-width: 820px)').matches ? 196 : 228) + (id % 7) * 5; }
 function esNuevo(l) { return (HOY - new Date(l.llegada)) / 864e5 <= 21; }
@@ -899,12 +935,12 @@ function marcasLomo(l) {
   return (e === 'leyendo' ? '<span class="punto" aria-hidden="true"></span>' : e === 'luego' ? '<span class="punto luego" aria-hidden="true"></span>' : '') +
     (e === 'leido' ? '<span class="leido" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>' : '');
 }
-const textoEstado = l => { const e = estadoDe(l.id), r = LECT[l.id]; return e === 'leido' ? '. Ya lo has leído' : e === 'leyendo' ? `. Vas por la página ${r.p}` : e === 'luego' ? '. Para leer luego' : ''; };
+const textoEstado = l => { const e = estadoDe(l.id), r = LECT[l.id]; return e === 'leido' ? '. ' + T('est_leido') : e === 'leyendo' ? '. ' + T('est_leyendo', r.p) : e === 'luego' ? '. ' + T('est_luego') : ''; };
 function lomo(l) {
   const b = document.createElement('button');
   b.type = 'button'; b.className = 'libro' + (l.abierta ? '' : ' cerrado'); b.dataset.id = l.id;
   b.style.cssText = `--c:${TEMAS[l.tema].c};--w:${grosor(l.paginas)}px;--h:${alto(l.id)}px`;
-  b.innerHTML = `<span class="vh">${esc(l.titulo)}. ${esc(l.firma)}, ${anyo(l)}${textoEstado(l)}. Abre su ficha</span><span class="idioma" aria-hidden="true">${l.idioma.toUpperCase()}</span><span class="tit${grosor(l.paginas) >= 40 ? ' dos' : ''}" aria-hidden="true">${esc(tituloLomo(l))}</span>${l.abierta ? '' : `<span class="sello" aria-hidden="true">${l.audio ? '♪' : 'WEB'}</span>`}<span class="anyo" aria-hidden="true">${anyo(l)}</span>` + marcasLomo(l);
+  b.innerHTML = `<span class="vh">${esc(l.titulo)}. ${esc(l.firma)}, ${anyo(l)}${textoEstado(l)}. ${T('abre_ficha')}</span><span class="idioma" aria-hidden="true">${l.idioma.toUpperCase()}</span><span class="tit${grosor(l.paginas) >= 40 ? ' dos' : ''}" aria-hidden="true">${esc(tituloLomo(l))}</span>${l.abierta ? '' : `<span class="sello" aria-hidden="true">${l.audio ? '♪' : 'WEB'}</span>`}<span class="anyo" aria-hidden="true">${anyo(l)}</span>` + marcasLomo(l);
   b.addEventListener('click', () => abrir(l.id));
   b.addEventListener('mouseenter', e => { if (e.pointerType !== 'touch') verNota(l, b); });
   b.addEventListener('mouseleave', () => ocultarNota());
@@ -932,19 +968,30 @@ function pintar() {
     const sep = document.createElement('button');
     sep.type = 'button'; sep.className = 'separador placa'; sep.style.setProperty('--c', t.c);
     sep.innerHTML = `<span>${t.nombre}</span>`; sep.dataset.tema = clave; sep.setAttribute('aria-pressed', 'false');
-    sep.title = `Destaca todos los documentos de «${t.nombre}», también los recién llegados`;
+    sep.title = T('sep_t', t.nombre);
     sep.addEventListener('click', () => filtrarTema(filtroTema === clave ? null : clave));
     baldas.appendChild(sitio(sep));
     suyos.sort((a, b) => a.anyo - b.anyo).forEach(l => baldas.appendChild(sitio(lomo(l))));
   }
   LIBROS.filter(l => enCarro.has(l.id)).sort((a, b) => b.llegada.localeCompare(a.llegada)).forEach(l => carro.appendChild(lomo(l)));
-  pintarMesa(enMesa);
+  pintarMesa(enMesa); ajustarSeparadores();
   $('#cuantos').textContent = LIBROS.length;
   const est = LIBROS.map(l => estadoDe(l.id));
   $('#ley-leyendo').hidden = !est.includes('leyendo'); $('#ley-luego').hidden = !est.includes('luego'); $('#ley-leido').hidden = !est.includes('leido');
   if (abiertoId != null) { const o = origen(abiertoId); if (o) o.classList.add('fuera'); }
   pintarBarra();
 }
+// El nombre del tema en el separador, más pequeño si no cabe a lo alto (en otros idiomas los hay más largos)
+function ajustarSeparadores() {
+  document.querySelectorAll('.separador span').forEach(s => {
+    const alto = s.parentElement.clientHeight - 24; if (alto <= 0) return; // con la estantería oculta no se puede medir
+    // se mide el texto, no el span, que se estira a lo alto del separador
+    const rg = document.createRange(); rg.selectNodeContents(s);
+    let f = 12.5; s.style.fontSize = '';
+    while (rg.getBoundingClientRect().height > alto && f > 8.5) { f -= .5; s.style.fontSize = f + 'px'; }
+  });
+}
+let ajSep; addEventListener('resize', () => { clearTimeout(ajSep); ajSep = setTimeout(ajustarSeparadores, 150); });
 // La mesa: el último abierto, abierto; los demás empezados, tumbados en montones de ocho; a la izquierda el montón de los más recientes y,
 // en cada uno, el último abierto arriba. El título va en horizontal y al lado, la página por la que vas
 const POR_MONTON = 8;
@@ -961,25 +1008,25 @@ function pintarMesa(enMesa) {
     caja.appendChild(m);
   }
 }
-const botonQuitar = l => `<button type="button" class="quita-mesa" title="Ya no lo estás leyendo: devuélvelo a su balda" aria-label="Devuelve «${esc(l.corto || l.titulo)}» a su balda"><svg class="i"><use href="#i-x"/></svg></button>`;
+const botonQuitar = l => `<button type="button" class="quita-mesa" title="${T('quita_mesa_t')}" aria-label="${T('quita_mesa', cita(esc(l.corto || l.titulo)))}"><svg class="i"><use href="#i-x"/></svg></button>`;
 // Devolver a la estantería: se olvida la página y vuelve a su balda; el aviso deja deshacerlo
 function devolver(l, desdeFicha) {
   const antes = { ...LECT[l.id] };
   delete LECT[l.id].p; delete LECT[l.id].n; if (LECT[l.id].v) delete LECT[l.id].v.p;
   guardarLecturas(); ocultarNota(); refrescarLecturas();
   if (desdeFicha) abrir(l.id, true);
-  avisarDeshacer(`«${l.corto || l.titulo}» ha vuelto a su balda.`, () => {
+  avisarDeshacer(T('vuelto', cita(l.corto || l.titulo)), () => {
     LECT[l.id] = antes; guardarLecturas(); refrescarLecturas();
     if (abiertoId === l.id) abrir(l.id, true);
-    avisar(`«${l.corto || l.titulo}» vuelve a estar en la mesa.`, 2500);
+    avisar(T('en_mesa', cita(l.corto || l.titulo)), 2500);
   });
 }
 function libroAbierto(l) {
   const r = LECT[l.id], b = document.createElement('div'), pc = Math.max(3, Math.min(100, Math.round(100 * r.p / r.n)));
   b.className = 'abierto-mesa enmesa'; b.dataset.id = l.id;
   b.style.setProperty('--c', TEMAS[l.tema].c);
-  b.innerHTML = `<svg class="dib" viewBox="0 0 230 112" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="lomo-sombra" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".42" stop-color="#000" stop-opacity=".05"/><stop offset=".5" stop-color="#000" stop-opacity=".2"/><stop offset=".58" stop-color="#000" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient></defs><path class="tapa" d="M4 16 Q60 9 115 18 Q170 9 226 16 L226 104 Q170 98 115 108 Q60 98 4 104 Z"/><path class="canto" d="M9 13 Q60 5 115 15 L115 104 Q60 94 9 100 Z"/><path class="canto" d="M12 11 Q60 3 115 13 L115 102 Q60 92 12 98 Z"/><path class="canto" d="M221 13 Q170 5 115 15 L115 104 Q170 94 221 100 Z"/><path class="canto" d="M218 11 Q170 3 115 13 L115 102 Q170 92 218 98 Z"/><path class="pag" d="M15 8 Q62 0 115 11 L115 100 Q62 89 15 95 Z"/><path class="pag" d="M215 8 Q168 0 115 11 L115 100 Q168 89 215 95 Z"/><rect x="85" y="4" width="60" height="100" fill="url(#lomo-sombra)"/><g class="renglones"><path d="M26 62 Q62 57 104 64"/><path d="M26 70 Q62 65 104 72"/><path d="M26 78 Q62 73 104 80"/><path d="M26 86 Q62 81 90 86"/><path d="M126 70 Q168 65 204 68"/><path d="M126 78 Q168 73 204 76"/><path d="M126 86 Q168 81 190 83"/></g></svg><span class="ptx izq" aria-hidden="true"><span class="tt">${esc(l.corto || tituloLomo(l))}</span></span><span class="ptx der" aria-hidden="true"><b>p. ${r.p}</b><span>de ${r.n}</span><span class="avance"><i style="width:${pc}%"></i></span></span><span class="marcapag" aria-hidden="true"></span>` +
-    `<button type="button" class="am-abre"><span class="vh">Sigue leyendo «${esc(l.titulo)}» en la página ${r.p} de ${r.n}</span></button>` + botonQuitar(l);
+  b.innerHTML = `<svg class="dib" viewBox="0 0 230 112" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="lomo-sombra" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".42" stop-color="#000" stop-opacity=".05"/><stop offset=".5" stop-color="#000" stop-opacity=".2"/><stop offset=".58" stop-color="#000" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient></defs><path class="tapa" d="M4 16 Q60 9 115 18 Q170 9 226 16 L226 104 Q170 98 115 108 Q60 98 4 104 Z"/><path class="canto" d="M9 13 Q60 5 115 15 L115 104 Q60 94 9 100 Z"/><path class="canto" d="M12 11 Q60 3 115 13 L115 102 Q60 92 12 98 Z"/><path class="canto" d="M221 13 Q170 5 115 15 L115 104 Q170 94 221 100 Z"/><path class="canto" d="M218 11 Q170 3 115 13 L115 102 Q170 92 218 98 Z"/><path class="pag" d="M15 8 Q62 0 115 11 L115 100 Q62 89 15 95 Z"/><path class="pag" d="M215 8 Q168 0 115 11 L115 100 Q168 89 215 95 Z"/><rect x="85" y="4" width="60" height="100" fill="url(#lomo-sombra)"/><g class="renglones"><path d="M26 62 Q62 57 104 64"/><path d="M26 70 Q62 65 104 72"/><path d="M26 78 Q62 73 104 80"/><path d="M26 86 Q62 81 90 86"/><path d="M126 70 Q168 65 204 68"/><path d="M126 78 Q168 73 204 76"/><path d="M126 86 Q168 81 190 83"/></g></svg><span class="ptx izq" aria-hidden="true"><span class="tt">${esc(l.corto || tituloLomo(l))}</span></span><span class="ptx der" aria-hidden="true"><b>${T('p_abrev')} ${r.p}</b><span>${T('de_n', r.n)}</span><span class="avance"><i style="width:${pc}%"></i></span></span><span class="marcapag" aria-hidden="true"></span>` +
+    `<button type="button" class="am-abre"><span class="vh">${T('sigue_en_pag', cita(esc(l.titulo)), r.p, r.n)}</span></button>` + botonQuitar(l);
   b.querySelector('.am-abre').addEventListener('click', () => { abrir(l.id); leer(l, r.p); });
   b.querySelector('.quita-mesa').addEventListener('click', () => devolver(l));
   b.addEventListener('mouseenter', e => { if (e.pointerType !== 'touch') verNota(l, b); });
@@ -990,7 +1037,7 @@ function tumbado(l) {
   const r = LECT[l.id], b = document.createElement('div');
   b.className = 'tumbado enmesa'; b.dataset.id = l.id;
   b.style.cssText = `--c:${TEMAS[l.tema].c};--lw:${172 + (l.id % 5) * 7}px;--lg:${Math.round(20 + Math.min(10, (l.paginas || 60) / 40))}px;--dx:${((l.id % 5) - 2) * 4}px`;
-  b.innerHTML = `<button type="button" class="tb-abre"><span class="tt">${esc(l.corto || tituloLomo(l))}</span><span class="pg">p. ${r.p}</span><span class="vh">: ${esc(l.titulo)}. Vas por la página ${r.p} de ${r.n}. Abre su ficha</span></button>` + botonQuitar(l);
+  b.innerHTML = `<button type="button" class="tb-abre"><span class="tt">${esc(l.corto || tituloLomo(l))}</span><span class="pg">${T('p_abrev')} ${r.p}</span><span class="vh">: ${esc(l.titulo)}. ${T('va_por', r.p, r.n)}. ${T('abre_ficha')}</span></button>` + botonQuitar(l);
   b.querySelector('.tb-abre').addEventListener('click', () => abrir(l.id));
   b.querySelector('.quita-mesa').addEventListener('click', () => devolver(l));
   b.addEventListener('mouseenter', e => { if (e.pointerType !== 'touch') verNota(l, b); });
@@ -1000,13 +1047,13 @@ function tumbado(l) {
 // Idiomas: se puede marcar uno o varios; salen los documentos en cualquiera de ellos
 function pintarIdiomas() {
   const hay = [...new Set(LIBROS.map(l => l.idioma))].sort((a, b) => LIBROS.filter(l => l.idioma === b).length - LIBROS.filter(l => l.idioma === a).length);
-  return '<span class="idiomas" role="group" aria-label="Idioma">' + hay.map(i => `<button type="button" class="chip idioma" data-idioma="${i}" aria-pressed="${idiomas.has(i)}" title="${idiomas.has(i) ? 'Quita' : 'Añade'} los documentos en ${IDIOMAS[i] || i}">${i.toUpperCase()}<span class="n">${LIBROS.filter(l => l.idioma === i).length}</span></button>`).join('') + '</span>';
+  return `<span class="idiomas" role="group" aria-label="${T('idioma')}">` + hay.map(i => `<button type="button" class="chip idioma" data-idioma="${i}" aria-pressed="${idiomas.has(i)}" title="${T(idiomas.has(i) ? 'idioma_quita' : 'idioma_anade', IDIOMAS[i] || i)}">${i.toUpperCase()}<span class="n">${LIBROS.filter(l => l.idioma === i).length}</span></button>`).join('') + '</span>';
 }
 function pintarBarra() {
-  const marcadas = [...etiquetas].map(e => `<button type="button" class="chip marcada" data-quita="${esc(e)}" title="Quita esta etiqueta">${esc(rotulo(e))}<span class="x" aria-hidden="true">×</span></button>`).join('');
-  $('#temas-barra').innerHTML = `<button type="button" class="chip etiq" id="b-etiq" aria-haspopup="dialog" aria-expanded="${!$('#panel-etiq').hidden}" title="Elige una o varias etiquetas"><svg class="i"><use href="#i-etiqueta"/></svg>Etiquetas${etiquetas.size ? `<span class="n">${etiquetas.size}</span>` : ''}</button>` + marcadas + '<span class="sep-barra" aria-hidden="true"></span>' + `<button type="button" class="chip etiq" id="b-proc" aria-haspopup="dialog" aria-expanded="${!$('#panel-proc').hidden}" title="Solo los documentos de una administración: el Estado, una comunidad, la UE…"><svg class="i"><use href="#i-oficial"/></svg>Oficiales${procs.size ? `<span class="n">${procs.size}</span>` : ''}</button>` + [...procs].map(p => `<button type="button" class="chip marcada proc" data-quita-proc="${p}" title="Quita «${PROC[p]}»">${PROC[p]}<span class="x" aria-hidden="true">×</span></button>`).join('') + '<span class="sep-barra" aria-hidden="true"></span>' + `<button type="button" class="chip etiq" id="b-anyo" aria-haspopup="dialog" aria-expanded="${!$('#panel-anyo').hidden}" title="Elige uno o varios años de publicación"><svg class="i"><use href="#i-anyo"/></svg>Año${anyos.size ? `<span class="n">${anyos.size}</span>` : ''}</button>` + ordenAnyos().map(k => `<button type="button" class="chip marcada anyo" data-quita-anyo="${k}" title="Quita «${nombreAnyo(k)}»">${nombreAnyo(k)}<span class="x" aria-hidden="true">×</span></button>`).join('') + (hayLecturas() || lecturas.size ? '<span class="sep-barra" aria-hidden="true"></span>' + `<button type="button" class="chip etiq" id="b-lect" aria-haspopup="dialog" aria-expanded="${!$('#panel-lect').hidden}" title="Los documentos que estás leyendo, los que dejaste para luego y los que ya has leído"><svg class="i"><use href="#i-mias"/></svg>Mis lecturas${lecturas.size ? `<span class="n">${lecturas.size}</span>` : ''}</button>` + [...lecturas].map(k => `<button type="button" class="chip marcada lect" data-quita-lect="${k}" title="Quita «${LECTURAS[k]}»">${LECTURAS[k]}<span class="x" aria-hidden="true">×</span></button>`).join('') : '') + '<span class="sep-barra" aria-hidden="true"></span>' + pintarIdiomas() + '<span class="sep-barra" aria-hidden="true"></span>' + Object.entries(TEMAS).map(([k, t]) => {
+  const marcadas = [...etiquetas].map(e => `<button type="button" class="chip marcada" data-quita="${esc(e)}" title="${T('quita_etiq')}">${esc(rotulo(e))}<span class="x" aria-hidden="true">×</span></button>`).join('');
+  $('#temas-barra').innerHTML = `<button type="button" class="chip etiq" id="b-etiq" aria-haspopup="dialog" aria-expanded="${!$('#panel-etiq').hidden}" title="${T('b_etiq_t')}"><svg class="i"><use href="#i-etiqueta"/></svg>${T('etiquetas')}${etiquetas.size ? `<span class="n">${etiquetas.size}</span>` : ''}</button>` + marcadas + '<span class="sep-barra" aria-hidden="true"></span>' + `<button type="button" class="chip etiq" id="b-proc" aria-haspopup="dialog" aria-expanded="${!$('#panel-proc').hidden}" title="${T('b_proc_t')}"><svg class="i"><use href="#i-oficial"/></svg>${T('oficiales')}${procs.size ? `<span class="n">${procs.size}</span>` : ''}</button>` + [...procs].map(p => `<button type="button" class="chip marcada proc" data-quita-proc="${p}" title="${T('quita', PROC[p])}">${PROC[p]}<span class="x" aria-hidden="true">×</span></button>`).join('') + '<span class="sep-barra" aria-hidden="true"></span>' + `<button type="button" class="chip etiq" id="b-anyo" aria-haspopup="dialog" aria-expanded="${!$('#panel-anyo').hidden}" title="${T('b_anyo_t')}"><svg class="i"><use href="#i-anyo"/></svg>${T('anyo')}${anyos.size ? `<span class="n">${anyos.size}</span>` : ''}</button>` + ordenAnyos().map(k => `<button type="button" class="chip marcada anyo" data-quita-anyo="${k}" title="${T('quita', nombreAnyo(k))}">${nombreAnyo(k)}<span class="x" aria-hidden="true">×</span></button>`).join('') + (hayLecturas() || lecturas.size ? '<span class="sep-barra" aria-hidden="true"></span>' + `<button type="button" class="chip etiq" id="b-lect" aria-haspopup="dialog" aria-expanded="${!$('#panel-lect').hidden}" title="${T('b_lect_t')}"><svg class="i"><use href="#i-mias"/></svg>${T('mis_lecturas')}${lecturas.size ? `<span class="n">${lecturas.size}</span>` : ''}</button>` + [...lecturas].map(k => `<button type="button" class="chip marcada lect" data-quita-lect="${k}" title="${T('quita', LECTURAS[k])}">${LECTURAS[k]}<span class="x" aria-hidden="true">×</span></button>`).join('') : '') + '<span class="sep-barra" aria-hidden="true"></span>' + pintarIdiomas() + '<span class="sep-barra" aria-hidden="true"></span>' + Object.entries(TEMAS).map(([k, t]) => {
     const n = AULA ? 0 : LIBROS.filter(l => l.tema === k).length; // en un aula, sin botones de tema
-    return n ? `<button type="button" class="chip" data-tema="${k}" style="--c:${t.c}" aria-pressed="${filtroTema === k}" title="Muestra solo «${t.nombre}»"><i></i>${t.nombre}<span class="n">${n}</span></button>` : '';
+    return n ? `<button type="button" class="chip" data-tema="${k}" style="--c:${t.c}" aria-pressed="${filtroTema === k}" title="${T('solo_tema', t.nombre)}"><i></i>${t.nombre}<span class="n">${n}</span></button>` : '';
   }).join('');
 }
 
@@ -1019,18 +1066,18 @@ function recorta(html) {
 }
 function marcasTarjeta(l) {
   const e = estadoDe(l.id), r = LECT[l.id];
-  if (e === 'leido') return '<span class="cinta leido"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Leído</span>';
-  if (e === 'luego') return '<span class="cinta luego">Leer luego</span>';
-  if (e === 'leyendo') return `<span class="avance" title="Vas por la página ${r.p} de ${r.n}"><i style="width:${Math.min(100, Math.round(r.p / r.n * 100))}%"></i></span>`;
+  if (e === 'leido') return `<span class="cinta leido"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>${T('leido')}</span>`;
+  if (e === 'luego') return `<span class="cinta luego">${T('leer_luego')}</span>`;
+  if (e === 'leyendo') return `<span class="avance" title="${T('va_por', r.p, r.n)}"><i style="width:${Math.min(100, Math.round(r.p / r.n * 100))}%"></i></span>`;
   return '';
 }
 function tarjeta(l, r) {
   const t = TEMAS[l.tema];
   return `<button type="button" class="tarjeta" data-id="${l.id}" style="--c:${t.c}">
-    <span class="tapa"><span class="cubierta"><img src="datos/portadas/${l.id}.webp" alt="" loading="lazy" decoding="async">${l.abierta ? '' : '<span class="cinta">Se lee en su web</span>'}${esNuevo(l) ? '<span class="cinta nuevo">Nuevo</span>' : ''}${marcasTarjeta(l)}</span></span>
+    <span class="tapa"><span class="cubierta"><img src="datos/portadas/${l.id}.webp" alt="" loading="lazy" decoding="async">${l.abierta ? '' : `<span class="cinta">${T('ley_web')}</span>`}${esNuevo(l) ? `<span class="cinta nuevo">${T('nuevo')}</span>` : ''}${marcasTarjeta(l)}</span></span>
     <span class="t-tit">${esc(l.titulo)}</span>
-    <span class="t-meta">${esc(l.firma)} · ${anyo(l)} · ${l.idioma.toUpperCase()} · ${pags(l)}${estadoDe(l.id) === 'leyendo' ? ` · <b>vas por la p. ${LECT[l.id].p}</b>` : ''}</span>
-    ${r && r.trozos.length ? `<span class="t-trozo"><span class="txt"><span class="p">p. ${r.trozos[0].p}</span> · ${recorta(r.trozos[0].html)}</span>${r.trozos.length > 1 ? `<span class="mas">Y en ${r.trozos.length - 1} ${r.trozos.length === 2 ? 'página' : 'páginas'} más</span>` : ''}</span>` : ''}
+    <span class="t-meta">${esc(l.firma)} · ${anyo(l)} · ${l.idioma.toUpperCase()} · ${pags(l)}${estadoDe(l.id) === 'leyendo' ? ` · <b>${T('va_por_p', LECT[l.id].p)}</b>` : ''}</span>
+    ${r && r.trozos.length ? `<span class="t-trozo"><span class="txt"><span class="p">${T('p_abrev')} ${r.trozos[0].p}</span> · ${recorta(r.trozos[0].html)}</span>${r.trozos.length > 1 ? `<span class="mas">${T('mas_pags', r.trozos.length - 1)}</span>` : ''}</span>` : ''}
   </button>`;
 }
 function pintarExpositor() {
@@ -1043,19 +1090,19 @@ function pintarExpositor() {
   const seccion = (titulo, c, lista, extra = '', tema = null) => {
     if (!lista.length) return '';
     const ver = tema && lista.length > tope ? lista.slice(0, tope - 1) : lista;
-    const mas = ver.length < lista.length ? `<button type="button" class="ver-mas" data-tema="${tema}" style="--c:${c}"><b>+${lista.length - ver.length}</b>Ver los ${lista.length} de este tema</button>` : '';
-    return `<section class="seccion"><h2 style="--c:${c}">${titulo}<small>${lista.length} ${lista.length === 1 ? 'documento' : 'documentos'}${extra}</small></h2><div class="rejilla">${ver.map(l => tarjeta(l, resultados.get(l.id))).join('')}${mas}</div></section>`;
+    const mas = ver.length < lista.length ? `<button type="button" class="ver-mas" data-tema="${tema}" style="--c:${c}"><b>+${lista.length - ver.length}</b>${T('ver_los', lista.length)}</button>` : '';
+    return `<section class="seccion"><h2 style="--c:${c}">${titulo}<small>${T('n_docs', lista.length)}${extra}</small></h2><div class="rejilla">${ver.map(l => tarjeta(l, resultados.get(l.id))).join('')}${mas}</div></section>`;
   };
   if (buscando) {
     const lista = LIBROS.filter(l => resultados.has(l.id) && pasaFiltros(l)).sort((a, b) => resultados.get(b.id).puntos - resultados.get(a.id).puntos);
-    html += seccion(`Dónde aparece «${esc(consulta)}»`, 'var(--acento)', lista, ', primero los que más lo tratan');
+    html += seccion(T('donde_aparece', cita(esc(consulta))), 'var(--acento)', lista, T('primero_mas'));
   } else if (hayFiltros()) {
-    const titulo = filtroTema ? TEMAS[filtroTema].nombre : lecturas.size ? 'Mis lecturas: ' + [...lecturas].map(k => LECTURAS[k].toLowerCase()).join(' o ') : procs.size ? 'Oficiales: ' + textoProc() : anyos.size ? 'Año: ' + ordenAnyos().map((k, i) => i ? nombreAnyo(k).toLowerCase() : nombreAnyo(k)).join(' o ') : etiquetas.size ? 'Con ' + (etiquetas.size === 1 ? 'la etiqueta' : 'las etiquetas') + ' ' + [...etiquetas].map(e => '«' + esc(rotulo(e)) + '»').join(' y ') : 'En ' + [...idiomas].map(i => IDIOMAS[i] || i).join(' o ');
+    const titulo = filtroTema ? TEMAS[filtroTema].nombre : lecturas.size ? T('t_lecturas', [...lecturas].map(k => LECTURAS[k])) : procs.size ? T('t_oficiales', [...procs].map(p => PROC[p])) : anyos.size ? T('t_anyos', ordenAnyos().map(nombreAnyo)) : etiquetas.size ? T('t_etiq', [...etiquetas].map(e => esc(rotulo(e)))) : T('t_idiomas', [...idiomas].map(i => IDIOMAS[i] || i));
     html += seccion(titulo, filtroTema ? TEMAS[filtroTema].c : 'var(--madera)', LIBROS.filter(pasaFiltros).sort(porAnyo));
   } else {
     const sigo = LIBROS.filter(l => estadoDe(l.id) === 'leyendo').sort((a, b) => LECT[b.id].t - LECT[a.id].t);
-    html += seccion('Seguir leyendo', '#c9a64a', sigo.slice(0, tope), ', los que tienes empezados en este navegador');
-    html += seccion('Recién llegados', '#1f7a4d', LIBROS.filter(esNuevo).sort((a, b) => b.llegada.localeCompare(a.llegada)), ', este mes');
+    html += seccion(T('seguir_leyendo'), '#c9a64a', sigo.slice(0, tope), T('empezados_nav'));
+    html += seccion(T('recien'), '#1f7a4d', LIBROS.filter(esNuevo).sort((a, b) => b.llegada.localeCompare(a.llegada)), T('este_mes'));
     for (const [k, t] of Object.entries(TEMAS)) html += seccion(t.nombre, t.c, LIBROS.filter(l => l.tema === k).sort(porAnyo), '', k);
   }
   ex.innerHTML = html;
@@ -1080,13 +1127,13 @@ function pintarEtiquetas() {
   base.forEach(l => l.claves.forEach(k => cuenta.set(k, (cuenta.get(k) || 0) + 1)));
   const fila = (k, n) => `<label><input type="checkbox" value="${esc(k)}"${etiquetas.has(k) ? ' checked' : ''}><span class="t">${esc(rotulo(k))}</span><span class="n">${n}</span></label>`;
   const marcadas = [...etiquetas].filter(k => !q || norm(rotulo(k)).includes(q));
-  const resto = [...cuenta].filter(([k]) => !etiquetas.has(k) && (!q || norm(rotulo(k)).includes(q))).sort((a, b) => b[1] - a[1] || rotulo(a[0]).localeCompare(rotulo(b[0]), 'es'));
+  const resto = [...cuenta].filter(([k]) => !etiquetas.has(k) && (!q || norm(rotulo(k)).includes(q))).sort((a, b) => b[1] - a[1] || rotulo(a[0]).localeCompare(rotulo(b[0]), LANG));
   let html = '';
-  if (marcadas.length) html += '<div class="grupo">Marcadas</div>' + marcadas.map(k => fila(k, cuenta.get(k) || 0)).join('');
-  if (resto.length) html += (marcadas.length ? '<div class="grupo">Añadir</div>' : '') + resto.map(([k, n]) => fila(k, n)).join('');
-  if (!html) html = '<div class="vacio">No hay ninguna etiqueta con esas letras.</div>';
+  if (marcadas.length) html += `<div class="grupo">${T('marcadas')}</div>` + marcadas.map(k => fila(k, cuenta.get(k) || 0)).join('');
+  if (resto.length) html += (marcadas.length ? `<div class="grupo">${T('anadir')}</div>` : '') + resto.map(([k, n]) => fila(k, n)).join('');
+  if (!html) html = `<div class="vacio">${T('sin_etiquetas')}</div>`;
   $('#pe-lista').innerHTML = html;
-  $('#pe-nota').textContent = etiquetas.size > 1 ? `${base.length} documentos tienen las ${etiquetas.size} etiquetas a la vez.` : `${cuenta.size} etiquetas. Si marcas varias, salen los documentos que las tienen todas.`;
+  $('#pe-nota').textContent = etiquetas.size > 1 ? T('etiq_todas', base.length, etiquetas.size) : T('etiq_n', cuenta.size);
   $('#pe-quitar').hidden = !etiquetas.size;
 }
 function colocarEtiquetas() { colocarPanel('#b-etiq', '#panel-etiq'); colocarPanel('#b-proc', '#panel-proc'); colocarPanel('#b-lect', '#panel-lect'); colocarPanel('#b-anyo', '#panel-anyo'); }
@@ -1120,7 +1167,7 @@ function pintarLect() {
   const base = LIBROS.filter(l => pasaFiltros(l) && (!hayBusqueda() || resultados.has(l.id)));
   guarda.forEach(k => lecturas.add(k));
   $('#pl-lista').innerHTML = Object.entries(LECTURAS).map(([k, t]) => `<label><input type="checkbox" value="${k}"${lecturas.has(k) ? ' checked' : ''}><span class="t">${t}</span><span class="n">${base.filter(l => estadoDe(l.id) === k).length}</span></label>`).join('');
-  const b = $('#pl-borrar'); b.classList.remove('seguro'); b.textContent = 'Borrar mis lecturas';
+  const b = $('#pl-borrar'); b.classList.remove('seguro'); b.textContent = T('borrar_lect');
 }
 function abrirLect() {
   cerrarEtiquetas(); cerrarProc(); cerrarAnyo(); cerrarComo();
@@ -1137,10 +1184,10 @@ $('#pl-hecho').addEventListener('click', cerrarLect);
 // Borrar pide un segundo toque, sin ventanas que interrumpan
 $('#pl-borrar').addEventListener('click', () => {
   const b = $('#pl-borrar');
-  if (!b.classList.contains('seguro')) { b.classList.add('seguro'); b.textContent = 'Pulsa otra vez para borrar'; return; }
+  if (!b.classList.contains('seguro')) { b.classList.add('seguro'); b.textContent = T('borrar_otra'); return; }
   LECT = {}; try { localStorage.removeItem(CLAVE_LECT); } catch (e) {}
   lecturas.clear(); cerrarLect(); refrescarLecturas();
-  avisar('Borradas: este navegador ya no recuerda ninguna lectura.');
+  avisar(T('borradas'));
 });
 document.addEventListener('pointerdown', e => { if (!$('#panel-lect').hidden && !e.target.closest('#panel-lect, #b-lect')) cerrarLect(); });
 // Tras cambiar algo de mis lecturas: los lomos, las portadas, la barra y la línea de arriba
@@ -1158,9 +1205,9 @@ function pintarProc() {
   if (espana.length) {
     const todos = espana.every(k => procs.has(k)), alguno = espana.some(k => procs.has(k));
     const nEsp = base.filter(l => (l.proc || []).some(p => espana.includes(p))).length;
-    html += '<div class="grupo">España</div>' + `<label><input type="checkbox" value="*espana"${todos ? ' checked' : ''} data-mitad="${alguno && !todos}"><span class="t">Todos los de España</span><span class="n">${nEsp}</span></label>` + espana.map(k => fila(k, true)).join('');
+    html += `<div class="grupo">${T('espana')}</div>` + `<label><input type="checkbox" value="*espana"${todos ? ' checked' : ''} data-mitad="${alguno && !todos}"><span class="t">${T('todos_espana')}</span><span class="n">${nEsp}</span></label>` + espana.map(k => fila(k, true)).join('');
   }
-  if (fuera.length) html += '<div class="grupo">Fuera de España</div>' + fuera.map(k => fila(k)).join('');
+  if (fuera.length) html += `<div class="grupo">${T('fuera_espana')}</div>` + fuera.map(k => fila(k)).join('');
   $('#pp-lista').innerHTML = html;
   $('#pp-lista').querySelectorAll('[data-mitad="true"]').forEach(i => { i.indeterminate = true; });
   $('#pp-quitar').hidden = !procs.size;
@@ -1224,7 +1271,7 @@ function cambiarVista(v) {
   $('#sala').hidden = v !== 'estante'; $('#expositor').hidden = v !== 'portadas';
   $('#v-estante').setAttribute('aria-pressed', String(v === 'estante'));
   $('#v-portadas').setAttribute('aria-pressed', String(v === 'portadas'));
-  ocultarNota(0); aplicarBusqueda();
+  ocultarNota(0); aplicarBusqueda(); if (v === 'estante') ajustarSeparadores();
 }
 $('#v-estante').addEventListener('click', () => cambiarVista('estante'));
 $('#v-portadas').addEventListener('click', () => cambiarVista('portadas'));
@@ -1240,8 +1287,8 @@ function verNota(l, el) {
   const n = $('#nota'), r = resultados.get(l.id);
   if (notaId !== l.id) {
     let html = `<b>${esc(l.titulo)}</b><div class="meta">${esc(l.firma)} · ${anyo(l)} · ${pags(l)} · ${IDIOMAS[l.idioma]}</div>`;
-    if (!l.abierta) html += `<div class="meta rojo">Sin copia aquí: se lee en su web</div>`;
-    if (r && r.trozos.length) html += `<div class="trozo"><span class="meta">p. ${r.trozos[0].p} ·</span> ${r.trozos[0].html}</div>`;
+    if (!l.abierta) html += `<div class="meta rojo">${T('sin_copia_nota')}</div>`;
+    if (r && r.trozos.length) html += `<div class="trozo"><span class="meta">${T('p_abrev')} ${r.trozos[0].p} ·</span> ${r.trozos[0].html}</div>`;
     n.innerHTML = html; notaId = l.id;
   }
   const rr = el.getBoundingClientRect(), centro = rr.left + rr.width / 2;
@@ -1325,7 +1372,8 @@ function cumple(ts, C) {
   return (C.alguna ? n > 0 : n === total) ? { n, pos } : null;
 }
 function indexar() {
-  for (const l of LIBROS) INDICE[l.id] = tokens([l.titulo, l.corto, l.autor, l.firma, l.resumen, l.claves.join(' ')].join(' · '));
+  // Las etiquetas y el tema, también con su nombre en el idioma de la Sala: «assessment» encuentra los de «Evaluación»
+  for (const l of LIBROS) INDICE[l.id] = tokens([l.titulo, l.corto, l.autor, l.firma, l.resumen, l.claves.join(' '), LANG === 'es' ? '' : l.claves.map(rotulo).join(' ') + ' ' + TEMAS[l.tema].nombre].join(' · '));
 }
 const TROZOS = {}, CARGA = {}, PARES = {};
 const trozoIndice = k => TROZOS[k] || (TROZOS[k] = fetch(`datos/buscar/${encodeURIComponent(k)}.json`).then(r => r.ok ? r.json() : {}).catch(() => ({})));
@@ -1440,27 +1488,27 @@ function aplicarBusqueda() {
   $('#mesita').classList.toggle('oculto', !$('#montones .enmesa:not(.oculto)'));
   const res = $('#resultado');
   const esp = Object.keys(PROC).filter(p => !FUERA.includes(p) && LIBROS.some(l => (l.proc || []).includes(p))), todaEsp = esp.length > 1 && esp.every(p => procs.has(p));
-  const ofi = n => (n === 1 ? 'oficial ' : 'oficiales ') + (todaEsp ? ['de <b>España</b>'] : []).concat([...procs].filter(p => !(todaEsp && esp.includes(p))).map(p => procDe(p).replace(/^(del?|de la) /, '$1 <b>') + '</b>')).join(' o ');
-  const filtros = n => [lecturas.size ? [...lecturas].map(k => LECTURAS_FRASE[k]).join(' o ') : '', procs.size ? ofi(n) : '', anyos.size ? textoAnyos() : '', idiomas.size ? 'en <b>' + [...idiomas].map(i => IDIOMAS[i] || i).join('</b> o <b>') + '</b>' : '', filtroTema ? `del tema <b>${TEMAS[filtroTema].nombre}</b>` : '', etiquetas.size ? `con ${etiquetas.size === 1 ? 'la etiqueta' : 'las etiquetas'} ${[...etiquetas].map(e => '<b>' + esc(rotulo(e)) + '</b>').join(' y ')}` : ''].filter(Boolean).join(' ');
+  const ofi = n => T('f_oficial', n) + ' ' + unir((todaEsp ? [T('f_de_espana')] : []).concat([...procs].filter(p => !(todaEsp && esp.includes(p))).map(p => T('f_proc', p, PROC[p]))));
+  const filtros = n => T('f_unir', [lecturas.size ? unir([...lecturas].map(k => T('f_lect', k))) : '', procs.size ? ofi(n) : '', anyos.size ? textoAnyos() : '', idiomas.size ? T('f_idiomas', [...idiomas].map(i => IDIOMAS[i] || i)) : '', filtroTema ? T('f_tema', TEMAS[filtroTema].nombre) : '', etiquetas.size ? T('f_etiq', [...etiquetas].map(e => esc(rotulo(e)))) : ''].filter(Boolean));
   if (buscando) {
     const lista = [...resultados].filter(([id]) => pasaFiltros(LIBROS.find(l => l.id === id)));
     const n = lista.length, pags = lista.reduce((s, [, r]) => s + r.trozos.length, 0);
     const que = queBusca();
-    res.innerHTML = n ? `<span><b>${que}</b> aparece en <b>${n} ${n === 1 ? 'documento' : 'documentos'}</b>${filtros(n).trim() ? ' ' + filtros(n) : ''} (${pags ? (lista.some(([, r]) => r.pendiente) ? 'al menos ' : '') + pags + (pags === 1 ? ' página' : ' páginas') : lista.some(([, r]) => r.pendiente) ? 'buscando las páginas…' : 'en su resumen o sus etiquetas'}): ${vista === 'portadas' ? 'primero, los que más lo tratan.' : 'sobresalen más los que más lo tratan.'}</span>${pistaComillas()}`
-                      : `<span>${que} no aparece en ningún documento${filtros(1).trim() ? ' ' + filtros(1) : ''}. Prueba con otra palabra.</span>${pistaComillas()}`;
+    res.innerHTML = n ? `<span>${T('res_busca', que, n, filtros(n).trim(), pags, lista.some(([, r]) => r.pendiente), vista === 'portadas')}</span>${pistaComillas()}`
+                      : `<span>${T('res_nada', que, filtros(1).trim())}</span>${pistaComillas()}`;
   } else if (hayFiltros()) {
     const n = LIBROS.filter(pasaFiltros).length;
-    res.innerHTML = `<span><b>${n} ${n === 1 ? 'documento' : 'documentos'}</b> ${filtros(n)}</span>`;
+    res.innerHTML = `<span>${T('res_filtra', n, filtros(n))}</span>`;
   }
   if (activo) {
-    res.insertAdjacentHTML('beforeend', '<button type="button" class="quitar" id="quitar-b">Ver todos</button>');
+    res.insertAdjacentHTML('beforeend', `<button type="button" class="quitar" id="quitar-b">${T('ver_todos')}</button>`);
     $('#quitar-b').onclick = () => { $('#q').value = ''; etiquetas.clear(); idiomas.clear(); procs.clear(); lecturas.clear(); anyos.clear(); filtroTema = null; buscar(''); pintarBarra(); alEscribir(); };
   } else if (ultimaLectura()) {
     const l = ultimaLectura(), r = LECT[l.id];
-    res.innerHTML = `<span>Ibas por la p. ${r.p} de ${r.n} de <b>«${esc(l.corto)}»</b></span><button type="button" class="sigue" id="sigue-b" title="Abre «${esc(l.corto)}» en la página ${r.p}"><svg class="i"><use href="#i-leer"/></svg>Seguir leyendo</button>`;
+    res.innerHTML = `<span>${T('ibas', r.p, r.n, cita(esc(l.corto)))}</span><button type="button" class="sigue" id="sigue-b" title="${T('sigue_t', cita(esc(l.corto)), r.p)}"><svg class="i"><use href="#i-leer"/></svg>${T('seguir_leyendo')}</button>`;
     $('#sigue-b').onclick = () => { abrir(l.id); leer(l, r.p); };
   } else {
-    res.innerHTML = `<span>Pulsa ${vista === 'portadas' ? 'una portada' : 'un libro'} para abrir su ficha y leerlo, o busca una palabra dentro de todos.</span>`;
+    res.innerHTML = `<span>${T('pulsa', vista === 'portadas')}</span>`;
   }
   pintarExpositor();
 }
@@ -1473,13 +1521,13 @@ function filtrarTema(t) {
 }
 // Lo que se busca, dicho como se ha pedido: «la frase …», «alguna palabra de …», «… sin …»
 function queBusca() {
-  const q = `«${esc(consulta)}»`, sin = tokens(SIN).length ? ` sin «${esc(SIN.trim())}»` : '';
-  return (MODO === 'frase' ? 'La frase ' + q : MODO === 'alguna' ? 'Alguna palabra de ' + q : q) + sin;
+  const q = cita(esc(consulta)), sin = tokens(SIN).length ? T('q_sin', cita(esc(SIN.trim()))) : '';
+  return (MODO === 'frase' ? T('q_frase', q) : MODO === 'alguna' ? T('q_alguna', q) : q) + sin;
 }
 // Si escribe varias palabras sueltas, se le recuerda cómo buscar la frase
 function pistaComillas() {
   return MODO === 'todas' && CONSULTA && !CONSULTA.frases.length && CONSULTA.palabras.length > 1
-    ? '<span class="pista">Para la frase exacta, ponla entre comillas.</span>' : '';
+    ? `<span class="pista">${T('pista_comillas')}</span>` : '';
 }
 /* Cómo buscar */
 function abrirComo() {
@@ -1522,9 +1570,9 @@ function abrir(id, sinHistoria) {
   ocultarNota(); abiertoId = id;
   const lomoEl = origen(id);
   const t = TEMAS[l.tema];
-  $('#portada').src = `datos/portadas/${l.id}.webp`; $('#portada').alt = `Portada de «${l.titulo}»`;
+  $('#portada').src = `datos/portadas/${l.id}.webp`; $('#portada').alt = T('portada_alt', l.titulo);
   const tema = $('#ficha-tema'); tema.textContent = t.nombre; tema.style.setProperty('--c', t.c);
-  tema.title = `Cierra el libro y destaca todos los de «${t.nombre}»`;
+  tema.title = T('cierra_destaca', t.nombre);
   tema.onclick = () => { cerrar(); filtrarTema(l.tema); };
   $('#ficha-titulo').textContent = l.titulo;
   $('#ficha-meta').textContent = `${l.firma} · ${anyo(l)} · ${pags(l, true)} · ${IDIOMAS[l.idioma]}`;
@@ -1533,15 +1581,17 @@ function abrir(id, sinHistoria) {
   if (r && r.pendiente) completar(id);
   let cuerpo = '';
   if (r && r.trozos.length) {
-    cuerpo += `<h3>Dónde habla de «${esc(consulta)}»</h3><ul class="donde">` +
-      r.trozos.slice(0, 6).map(tz => `<li><button type="button" data-p="${tz.p}"><span class="p">p. ${tz.p}</span>${tz.html}</button></li>`).join('') +
-      (r.trozos.length > 6 ? `<li class="lic">Y ${r.trozos.length - 6} páginas más.</li>` : '') + '</ul>';
+    cuerpo += `<h3>${T('donde_habla', cita(esc(consulta)))}</h3><ul class="donde">` +
+      r.trozos.slice(0, 6).map(tz => `<li><button type="button" data-p="${tz.p}"><span class="p">${T('p_abrev')} ${tz.p}</span>${tz.html}</button></li>`).join('') +
+      (r.trozos.length > 6 ? `<li class="lic">${T('y_mas', r.trozos.length - 6)}</li>` : '') + '</ul>';
   }
-  cuerpo += `<h3>Resumen</h3><p>${esc(l.resumen)}</p>`;
-  if (l.claves.length) cuerpo += `<h3>Etiquetas</h3><p class="claves-nota">Pulsa una para ver todos los documentos que la llevan.</p><div class="claves">${l.claves.map(k => `<button type="button" class="clave" data-k="${esc(k)}" title="Muestra los documentos con la etiqueta «${esc(rotulo(k))}»">${esc(rotulo(k))}</button>`).join('')}</div>`;
-  cuerpo += `<h3>Licencia</h3><p class="lic">${l.licencia_url ? `<a href="${esc(l.licencia_url)}" target="_blank" rel="noopener">${esc(l.licencia)}</a>` : esc(l.licencia)}</p><h3>Cómo citarlo</h3><p class="lic">${esc(l.cita)}</p>`;
-  if (!l.abierta) cuerpo = `<div class="sin-copia"><svg class="i"><use href="#i-aviso"/></svg><div><b>${l.audio ? 'Este audio' : 'Este documento'} no tiene copia en la biblioteca.</b> ${l.no_descargable ? 'Su licencia permitiría guardarlo, pero la web de quien lo publica no deja descargarlo de forma automática: se lee y se descarga allí.' : l.url ? 'Su licencia no permite guardarlo aquí: se lee y se descarga en la web de quien lo publica.' : 'Su licencia no permite guardarlo aquí. Se puede ver en el mensaje del grupo donde se compartió.'}</div></div>` + cuerpo;
-  if (l.sustituido_por) { const n = LIBROS.find(x => x.id === l.sustituido_por); if (n) cuerpo = `<div class="sin-copia"><svg class="i"><use href="#i-aviso"/></svg><div><b>Hay una versión más reciente.</b> <button type="button" class="enlace" data-abre="${n.id}">Abre «${esc(n.corto)}»</button></div></div>` + cuerpo; }
+  // El resumen, tal como está en la fuente (en castellano); en otro idioma, con el idioma marcado para los lectores de pantalla
+  cuerpo += `<h3>${T('resumen')}</h3><p${LANG === 'es' ? '' : ' lang="es"'}>${esc(l.resumen)}</p>`;
+  if (l.claves.length) cuerpo += `<h3>${T('etiquetas')}</h3><p class="claves-nota">${T('claves_nota')}</p><div class="claves">${l.claves.map(k => `<button type="button" class="clave" data-k="${esc(k)}" title="${T('con_etiq', esc(rotulo(k)))}">${esc(rotulo(k))}</button>`).join('')}</div>`;
+  const lic = esc(nombre('licencias', l.licencia));
+  cuerpo += `<h3>${T('licencia')}</h3><p class="lic">${l.licencia_url ? `<a href="${esc(l.licencia_url)}" target="_blank" rel="noopener">${lic}</a>` : lic}</p><h3>${T('citar')}</h3><p class="lic">${esc(l.cita)}</p>`;
+  if (!l.abierta) cuerpo = `<div class="sin-copia"><svg class="i"><use href="#i-aviso"/></svg><div><b>${T('sin_copia', l.audio)}</b> ${l.no_descargable ? T('no_desc') : l.url ? T('sin_lic_web') : T('sin_lic_grupo')}</div></div>` + cuerpo;
+  if (l.sustituido_por) { const n = LIBROS.find(x => x.id === l.sustituido_por); if (n) cuerpo = `<div class="sin-copia"><svg class="i"><use href="#i-aviso"/></svg><div><b>${T('version_nueva')}</b> <button type="button" class="enlace" data-abre="${n.id}">${T('abre', cita(esc(n.corto)))}</button></div></div>` + cuerpo; }
   $('#ficha-cuerpo').innerHTML = cuerpo; $('#ficha-cuerpo').scrollTop = 0;
   $('#ficha-cuerpo').querySelectorAll('.donde button').forEach(b => b.onclick = () => leer(l, +b.dataset.p));
   $('#ficha-cuerpo').querySelectorAll('[data-abre]').forEach(b => b.onclick = () => abrir(+b.dataset.abre));
@@ -1550,27 +1600,27 @@ function abrir(id, sinHistoria) {
   // Se abre por la página que se busca; si no, por donde lo dejó quien lee
   const sigue = estadoDe(id) === 'leyendo' ? LECT[id].p : 0;
   const pagIni = r && r.trozos.length ? r.trozos[0].p : sigue || 1;
-  const rotLeer = r && r.trozos.length && pagIni > 1 ? 'Leer desde la p. ' + pagIni : sigue && pagIni === sigue ? 'Seguir en la p. ' + sigue : 'Leer';
+  const rotLeer = r && r.trozos.length && pagIni > 1 ? T('leer_desde', pagIni) : sigue && pagIni === sigue ? T('seguir_en', sigue) : T('leer');
   const pb = $('#portada-btn'), cartela = $('#portada-cartela');
-  cartela.innerHTML = l.abierta ? `<svg class="i"><use href="#i-leer"/></svg>${rotLeer}` : (l.url ? `<svg class="i"><use href="#i-externo"/></svg>Leer en su web` : `<svg class="i"><use href="#i-telegram"/></svg>${l.audio ? 'Escuchar' : 'Ver'} en el grupo`);
-  pb.title = l.abierta ? 'Abre el libro para leerlo' : l.url ? 'Abre la web de quien lo publica, en otra pestaña' : 'Abre el mensaje del grupo donde se compartió';
+  cartela.innerHTML = l.abierta ? `<svg class="i"><use href="#i-leer"/></svg>${rotLeer}` : (l.url ? `<svg class="i"><use href="#i-externo"/></svg>${T('leer_web')}` : `<svg class="i"><use href="#i-telegram"/></svg>${T(l.audio ? 'escuchar_grupo' : 'ver_grupo')}`);
+  pb.title = l.abierta ? T('abre_leer') : l.url ? T('abre_web') : T('abre_msg');
   pb.onclick = () => leer(l, pagIni);
   $('#acciones').innerHTML =
     (l.abierta ? `<button type="button" class="btn principal" id="b-leer"><svg class="i"><use href="#i-leer"/></svg>${rotLeer}</button>`
-               : (l.url ? `<a class="btn principal" href="${esc(l.url)}" target="_blank" rel="noopener"><svg class="i"><use href="#i-externo"/></svg>Leer en su web</a>` : '')) +
-    (l.abierta ? `<button type="button" class="btn" id="b-bajar" title="Descarga el documento en PDF"><svg class="i"><use href="#i-bajar"/></svg>Descargar <span class="peso">${String(l.mb).replace('.', ',')} MB</span></button>` : '') +
-    (l.abierta ? `<a class="btn" href="${esc(enlacePK(l))}" target="_blank" rel="noopener" title="Lo abre en PageKeeper, un lector libre y gratuito, en otra pestaña: guarda la página por la que vas en tu propia nube (Nextcloud u otra), con subrayados, notas y lectura sin conexión"><svg class="i"><use href="#i-pagekeeper"/></svg><span class="ancho">Leer en </span>PageKeeper</a>` : '') +
-    `<button type="button" class="btn" id="b-compartir" aria-haspopup="true" aria-expanded="false"><svg class="i"><use href="#i-compartir"/></svg>Compartir</button>` +
-    `<a class="btn" href="${l.telegram}" target="_blank" rel="noopener" title="Abre el mensaje de la biblioteca en el grupo de Telegram"><svg class="i"><use href="#i-telegram"/></svg>En el grupo</a>` +
-    (l.abierta && l.url ? `<a class="btn" href="${esc(l.url)}" target="_blank" rel="noopener" title="Abre la página oficial del documento"><svg class="i"><use href="#i-externo"/></svg>Web oficial</a>` : '') +
+               : (l.url ? `<a class="btn principal" href="${esc(l.url)}" target="_blank" rel="noopener"><svg class="i"><use href="#i-externo"/></svg>${T('leer_web')}</a>` : '')) +
+    (l.abierta ? `<button type="button" class="btn" id="b-bajar" title="${T('bajar_pdf')}"><svg class="i"><use href="#i-bajar"/></svg>${T('descargar')} <span class="peso">${Number(l.mb).toLocaleString(LANG)} MB</span></button>` : '') +
+    (l.abierta ? `<a class="btn" href="${esc(enlacePK(l))}" target="_blank" rel="noopener" title="${T('pk_t')}"><svg class="i"><use href="#i-pagekeeper"/></svg><span class="ancho">${T('leer_en')}</span>PageKeeper</a>` : '') +
+    `<button type="button" class="btn" id="b-compartir" aria-haspopup="true" aria-expanded="false"><svg class="i"><use href="#i-compartir"/></svg>${T('compartir')}</button>` +
+    `<a class="btn" href="${l.telegram}" target="_blank" rel="noopener" title="${T('en_grupo_t')}"><svg class="i"><use href="#i-telegram"/></svg>${T('en_grupo')}</a>` +
+    (l.abierta && l.url ? `<a class="btn" href="${esc(l.url)}" target="_blank" rel="noopener" title="${T('web_oficial_t')}"><svg class="i"><use href="#i-externo"/></svg>${T('web_oficial')}</a>` : '') +
     `<div class="menu-compartir" id="menu-compartir" role="menu">
-       <button type="button" role="menuitem" id="m-copiar"><svg class="i"><use href="#i-enlace"/></svg>Copiar el enlace</button>
-       ${navigator.share ? '<button type="button" role="menuitem" id="m-enviar"><svg class="i"><use href="#i-compartir"/></svg>Enviar…</button>' : ''}
+       <button type="button" role="menuitem" id="m-copiar"><svg class="i"><use href="#i-enlace"/></svg>${T('copiar')}</button>
+       ${navigator.share ? `<button type="button" role="menuitem" id="m-enviar"><svg class="i"><use href="#i-compartir"/></svg>${T('enviar')}</button>` : ''}
      </div>`;
   if (l.abierta) { $('#b-leer').onclick = () => leer(l, pagIni); $('#b-bajar').onclick = () => descargar(l); }
   const menu = $('#menu-compartir'), bc = $('#b-compartir');
   bc.onclick = e => { e.stopPropagation(); const v = !menu.classList.contains('ver'); menu.classList.toggle('ver', v); bc.setAttribute('aria-expanded', String(v)); };
-  $('#m-copiar').onclick = () => { navigator.clipboard.writeText(enlaceDe(l.id)).then(() => avisar('Enlace copiado: abre este libro directamente.')); menu.classList.remove('ver'); };
+  $('#m-copiar').onclick = () => { navigator.clipboard.writeText(enlaceDe(l.id)).then(() => avisar(T('copiado')), () => avisar(T('no_copiado'))); menu.classList.remove('ver'); };
   if ($('#m-enviar')) $('#m-enviar').onclick = () => { navigator.share({ title: l.titulo, url: enlaceDe(l.id) }).catch(() => {}); menu.classList.remove('ver'); };
 
   const capa = $('#capa'), libro = $('#abierto');
@@ -1593,19 +1643,19 @@ function pintarMiLectura(l) {
   let caja = $('#mi-lectura');
   if (!caja) { caja = document.createElement('div'); caja.id = 'mi-lectura'; caja.className = 'mi-lectura'; $('#ficha-meta').after(caja); }
   const e = estadoDe(l.id), r = LECT[l.id] || {};
-  caja.innerHTML = (e === 'leyendo' ? `<span class="va">Vas por la <b>p. ${r.p}</b> de ${r.n} · <button type="button" class="enlace" id="ml-inicio">leer desde el principio</button></span>` : '') +
-    `<button type="button" class="mlbtn luego" id="ml-luego" aria-pressed="${!!r.luego && e !== 'leido'}" title="${r.luego && e !== 'leido' ? 'Está apuntado para leer luego. Pulsa para quitarlo' : 'Lo apunta en «Mis lecturas» para leerlo más adelante'}"><svg class="i"><use href="#i-luego"/></svg>Leer luego</button>` +
-    `<button type="button" class="mlbtn" id="ml-leido" aria-pressed="${e === 'leido'}" title="${e === 'leido' ? 'Ya lo has leído. Pulsa para dejarlo como no leído' : 'Lo marca como leído en «Mis lecturas»'}"><svg class="i"><use href="#i-hecho"/></svg>Leído</button>` +
-    (e === 'leyendo' ? `<button type="button" class="mlbtn" id="ml-devolver" title="Ya no lo estás leyendo: sale de la mesa y vuelve a su balda"><svg class="i"><use href="#i-estante"/></svg>Devolver a la estantería</button>` : '');
+  caja.innerHTML = (e === 'leyendo' ? `<span class="va">${T('va_por_html', r.p, r.n)} · <button type="button" class="enlace" id="ml-inicio">${T('desde_principio')}</button></span>` : '') +
+    `<button type="button" class="mlbtn luego" id="ml-luego" aria-pressed="${!!r.luego && e !== 'leido'}" title="${T(r.luego && e !== 'leido' ? 'luego_quitar_t' : 'luego_t')}"><svg class="i"><use href="#i-luego"/></svg>${T('leer_luego')}</button>` +
+    `<button type="button" class="mlbtn" id="ml-leido" aria-pressed="${e === 'leido'}" title="${T(e === 'leido' ? 'leido_quitar_t' : 'leido_t')}"><svg class="i"><use href="#i-hecho"/></svg>${T('leido')}</button>` +
+    (e === 'leyendo' ? `<button type="button" class="mlbtn" id="ml-devolver" title="${T('devolver_t')}"><svg class="i"><use href="#i-estante"/></svg>${T('devolver')}</button>` : '');
   const ini = $('#ml-inicio'); if (ini) ini.onclick = () => leer(l, 1);
   const dev = $('#ml-devolver'); if (dev) dev.onclick = () => devolver(l, true);
-  $('#ml-luego').onclick = () => { const x = LECT[l.id] || (LECT[l.id] = {}); x.luego = !(x.luego && e !== 'leido'); if (x.luego) delete x.leido; tocoLectura(l, x.luego ? 'Apuntado para leer luego.' : 'Quitado de «Leer luego».'); };
-  $('#ml-leido').onclick = () => { const x = LECT[l.id] || (LECT[l.id] = {}); x.leido = e !== 'leido'; if (x.leido) delete x.luego; tocoLectura(l, x.leido ? 'Marcado como leído.' : 'Ya no está marcado como leído.'); };
+  $('#ml-luego').onclick = () => { const x = LECT[l.id] || (LECT[l.id] = {}); x.luego = !(x.luego && e !== 'leido'); if (x.luego) delete x.leido; tocoLectura(l, T(x.luego ? 'apuntado' : 'quitado_luego')); };
+  $('#ml-leido').onclick = () => { const x = LECT[l.id] || (LECT[l.id] = {}); x.leido = e !== 'leido'; if (x.leido) delete x.luego; tocoLectura(l, T(x.leido ? 'marcado_leido' : 'no_leido')); };
 }
 function tocoLectura(l, txt) {
   LECT[l.id].t = LECT[l.id].t || Date.now();
   const foco = document.activeElement && document.activeElement.id;
-  guardarLecturas(); refrescarLecturas(); abrir(l.id, true); avisar(txt + ' Solo en este navegador.', 2500);
+  guardarLecturas(); refrescarLecturas(); abrir(l.id, true); avisar(txt + ' ' + T('solo_nav'), 2500);
   if (foco && $('#' + foco)) $('#' + foco).focus({ preventScroll: true });
 }
 // Al pasar de página se apunta por dónde va (desde la segunda: abrir y cerrar no cuenta como empezar)
@@ -1618,7 +1668,7 @@ function anotarPagina() {
   if (!r && p <= 1) return;
   LECT[l.id] = { ...r, p, n: LT.n, t: Date.now() };
   guardarLecturas();
-  if (pl[pl.length - 1] >= LT.n && LT.n > 1 && estadoDe(l.id) !== 'leido' && avisoFinal !== l.id) { avisoFinal = l.id; avisar('Has llegado al final. Si ya lo has leído, márcalo en su ficha con «Leído».', 6000); }
+  if (pl[pl.length - 1] >= LT.n && LT.n > 1 && estadoDe(l.id) !== 'leido' && avisoFinal !== l.id) { avisoFinal = l.id; avisar(T('al_final'), 6000); }
 }
 function cerrar(sinHistoria) {
   if (abiertoId == null) return;
@@ -1654,7 +1704,7 @@ async function leer(l, p) {
   $('#hoja').innerHTML = ''; $('#mesa').scrollTo(0, 0);
   $('#lector-titulo').textContent = l.titulo;
   cerrarIndice(); $('#ind-pags').dataset.libro = '';
-  $('#hoja').innerHTML = '<div class="cara uno"><div class="cargando">Abriendo el libro…</div></div>';
+  $('#hoja').innerHTML = `<div class="cara uno"><div class="cargando">${T('abriendo')}</div></div>`;
   lec.hidden = false; requestAnimationFrame(() => lec.classList.add('ver'));
   colocarPie();
   const pj = await cargarPdfjs();
@@ -1967,10 +2017,10 @@ function pestanaIndice(cual) {
 function pintarIndice() {
   const ix = indiceDe(LT.l), caja = $('#ind-lista');
   if (!ix.length) {
-    caja.innerHTML = `<div class="sin"><b>Este documento no trae índice.</b> Para ir rápido a una parte, mira las páginas en miniatura o busca una palabra con la lupa.</div>`;
+    caja.innerHTML = `<div class="sin">${T('sin_indice')}</div>`;
     return;
   }
-  caja.innerHTML = (ix[0].p > 2 ? `<button type="button" class="entrada n1" data-i="-2" data-p="1"><span class="t">Principio del documento</span><span class="p">1</span></button>` : '') + ix.map((e, i) => `<button type="button" class="entrada n${e.n}" data-i="${i}" data-p="${e.p}"><span class="t">${esc(e.t)}</span><span class="p">${e.p}</span></button>`).join('');
+  caja.innerHTML = (ix[0].p > 2 ? `<button type="button" class="entrada n1" data-i="-2" data-p="1"><span class="t">${T('principio')}</span><span class="p">1</span></button>` : '') + ix.map((e, i) => `<button type="button" class="entrada n${e.n}" data-i="${i}" data-p="${e.p}"><span class="t">${esc(e.t)}</span><span class="p">${e.p}</span></button>`).join('');
   marcarIndice(true);
 }
 function marcarIndice(centrar) {
@@ -1987,7 +2037,7 @@ function pintarMiniaturas() {
     caja.dataset.libro = LT.l.id;
     if (miniVigia) miniVigia.disconnect();
     caja.style.setProperty('--ar', (LT.base.w / LT.base.h).toFixed(3));
-    let html = ''; for (let n = 1; n <= LT.n; n++) html += `<button type="button" class="mini" data-p="${n}" aria-label="Página ${n}"><span class="hojita"></span>${n}</button>`;
+    let html = ''; for (let n = 1; n <= LT.n; n++) html += `<button type="button" class="mini" data-p="${n}" aria-label="${T('pagina_n', n)}"><span class="hojita"></span>${n}</button>`;
     caja.innerHTML = html;
     miniVigia = new IntersectionObserver(es => es.forEach(async en => {
       if (!en.isIntersecting) return;
@@ -2021,7 +2071,7 @@ function buscarEnLibro(saltar) {
   const C = LT.C = analizar(LT.q);
   LT.aciertos = [];
   if (!C.vacia) (TEXTO[LT.l.id] || { ts: [] }).ts.forEach((ts, i) => { if (cumple(ts, C)) LT.aciertos.push(i + 1); });
-  $('#lb-n').textContent = !C.vacia ? (LT.aciertos.length ? `${LT.aciertos.length} págs.` : 'no aparece') : '';
+  $('#lb-n').textContent = !C.vacia ? (LT.aciertos.length ? T('lb_pags', LT.aciertos.length) : T('no_aparece')) : '';
   $('#lb-ant').disabled = $('#lb-sig').disabled = !LT.aciertos.length;
   document.querySelectorAll('#hoja .cara[data-n]').forEach(c => marcar(c, +c.dataset.n, parseFloat(c.style.width)));
   if (saltar && LT.aciertos.length) irAcierto(1);
@@ -2035,12 +2085,12 @@ function irAcierto(dir) {
 }
 function nombreArchivo(l) { return l.corto.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^\w]+/g, '-').replace(/^-|-$/g, '').toLowerCase() + '.pdf'; }
 async function descargar(l) {
-  avisar('Descargando «' + l.corto + '»…', 2500);
+  avisar(T('descargando', cita(l.corto)), 2500);
   try {
     const blob = await fetch(urlPdf(l)).then(r => { if (!r.ok) throw 0; return r.blob(); });
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nombreArchivo(l);
     document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
-  } catch (e) { avisar('No se ha podido descargar. Prueba otra vez en un momento.'); }
+  } catch (e) { avisar(T('no_descarga')); }
 }
 function cerrarLector(tambienLibro) {
   clearTimeout(vistaPendiente); anotarVista();
@@ -2180,7 +2230,7 @@ function cambioLectura(l, fn, txt) {
   const x = LECT[l.id] || (LECT[l.id] = {}); fn(x); x.t = x.t || Date.now();
   guardarLecturas(); refrescarLecturas();
   if (abiertoId === l.id) abrir(l.id, true);
-  avisar(txt + ' Solo en este navegador.', 2500);
+  avisar(txt + ' ' + T('solo_nav'), 2500);
 }
 let menuDe = null;
 function abrirMenuLibro(l, x, y, el) {
@@ -2188,16 +2238,16 @@ function abrirMenuLibro(l, x, y, el) {
   const e = estadoDe(l.id), r = LECT[l.id] || {}, m = $('#menu-libro');
   const it = (id, icono, txt, extra = '') => `<button type="button" role="menuitem" data-a="${id}"${extra}><svg class="i"><use href="#i-${icono}"/></svg>${txt}</button>`;
   m.innerHTML = `<div class="ml-tit" aria-hidden="true">${esc(l.corto || l.titulo)}</div>` +
-    (l.abierta ? it('leer', 'leer', e === 'leyendo' ? `Seguir en la p. ${r.p}` : 'Leer') : l.url ? it('web', 'externo', 'Leer en su web') : '') +
-    it('ficha', 'indice', 'Ver la ficha') + '<hr>' +
-    it('luego', 'luego', r.luego && e !== 'leido' ? 'Quitar de «Leer luego»' : 'Leer luego') +
-    it('leido', 'hecho', e === 'leido' ? 'Ya no está leído' : 'Marcar como leído') +
-    (e === 'leyendo' ? it('devolver', 'estante', 'Devolver a la estantería') : '') + '<hr>' +
-    (l.abierta ? it('bajar', 'bajar', 'Descargar') + it('pk', 'pagekeeper', 'Leer en PageKeeper') : '') +
-    it('copiar', 'enlace', 'Copiar el enlace') +
-    it('grupo', 'telegram', 'Ver en el grupo') +
-    (l.abierta && l.url ? it('web', 'externo', 'Web oficial') : '');
-  m.setAttribute('aria-label', `Acciones de «${l.corto || l.titulo}»`);
+    (l.abierta ? it('leer', 'leer', e === 'leyendo' ? T('seguir_en', r.p) : T('leer')) : l.url ? it('web', 'externo', T('leer_web')) : '') +
+    it('ficha', 'indice', T('ver_ficha')) + '<hr>' +
+    it('luego', 'luego', T(r.luego && e !== 'leido' ? 'quitar_luego' : 'leer_luego')) +
+    it('leido', 'hecho', T(e === 'leido' ? 'ya_no_leido' : 'marcar_leido')) +
+    (e === 'leyendo' ? it('devolver', 'estante', T('devolver')) : '') + '<hr>' +
+    (l.abierta ? it('bajar', 'bajar', T('descargar')) + it('pk', 'pagekeeper', T('leer_pk')) : '') +
+    it('copiar', 'enlace', T('copiar')) +
+    it('grupo', 'telegram', T('ver_grupo')) +
+    (l.abierta && l.url ? it('web', 'externo', T('web_oficial')) : '');
+  m.setAttribute('aria-label', T('acciones', cita(l.corto || l.titulo)));
   m.hidden = false; menuDe = { l, el };
   const w = m.offsetWidth, h = m.offsetHeight;
   m.style.left = Math.max(8, Math.min(innerWidth - w - 8, x)) + 'px';
@@ -2217,12 +2267,12 @@ $('#menu-libro').addEventListener('click', ev => {
   if (a === 'leer') { abrir(l.id); leer(l, e === 'leyendo' ? r.p : 1); }
   else if (a === 'ficha') abrir(l.id);
   else if (a === 'web') window.open(l.url, '_blank', 'noopener');
-  else if (a === 'luego') { const quita = r.luego && e !== 'leido'; cambioLectura(l, x => { x.luego = !quita; if (!quita) delete x.leido; }, quita ? 'Quitado de «Leer luego».' : 'Apuntado para leer luego.'); }
-  else if (a === 'leido') { const era = e === 'leido'; cambioLectura(l, x => { x.leido = !era; if (!era) delete x.luego; }, era ? 'Ya no está marcado como leído.' : 'Marcado como leído.'); }
+  else if (a === 'luego') { const quita = r.luego && e !== 'leido'; cambioLectura(l, x => { x.luego = !quita; if (!quita) delete x.leido; }, T(quita ? 'quitado_luego' : 'apuntado')); }
+  else if (a === 'leido') { const era = e === 'leido'; cambioLectura(l, x => { x.leido = !era; if (!era) delete x.luego; }, T(era ? 'no_leido' : 'marcado_leido')); }
   else if (a === 'devolver') devolver(l, abiertoId === l.id);
   else if (a === 'bajar') descargar(l);
   else if (a === 'pk') window.open(enlacePK(l), '_blank', 'noopener');
-  else if (a === 'copiar') navigator.clipboard.writeText(enlaceDe(l.id)).then(() => avisar('Enlace copiado: abre este libro directamente.'), () => avisar('No se ha podido copiar el enlace.'));
+  else if (a === 'copiar') navigator.clipboard.writeText(enlaceDe(l.id)).then(() => avisar(T('copiado')), () => avisar(T('no_copiado')));
   else if (a === 'grupo') window.open(l.telegram, '_blank', 'noopener');
 });
 $('#menu-libro').addEventListener('keydown', ev => {
@@ -2268,7 +2318,7 @@ addEventListener('scroll', ev => { if (ev.target !== $('#menu-libro')) cerrarMen
 /* Avisos */
 function avisarDeshacer(txt, fn) {
   const a = $('#aviso');
-  a.innerHTML = `<span>${esc(txt)}</span> <button type="button" class="deshacer">Deshacer</button>`;
+  a.innerHTML = `<span>${esc(txt)}</span> <button type="button" class="deshacer">${T('deshacer')}</button>`;
   a.querySelector('.deshacer').addEventListener('click', ev => { ev.stopPropagation(); a.classList.remove('ver'); fn(); });
   a.classList.add('ver'); clearTimeout(avisoT); avisoT = setTimeout(() => a.classList.remove('ver'), 7000);
 }
@@ -2291,7 +2341,7 @@ function aplicarPapel() {
   lec.classList.toggle('papel-oscuro', osc); lec.classList.toggle('img-color', osc && IMG_COLOR);
   document.querySelectorAll('.as-seg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.papel === papelActual())));
   $('#as-img-fila').hidden = !osc; $('#as-img').checked = IMG_COLOR;
-  $('#as-nota').textContent = papelElegido() ? 'Elegida aquí: vuelve a seguir el tema de la Sala cuando este cambie.' : 'Sigue el tema de la Sala mientras no la cambies aquí.';
+  $('#as-nota').textContent = T(papelElegido() ? 'as_elegida' : 'as_sigue');
 }
 function abrirAspecto() {
   const b = $('#b-aspecto'), p = $('#aspecto'); p.hidden = false; b.setAttribute('aria-expanded', 'true');
@@ -2324,27 +2374,52 @@ document.addEventListener('pointerdown', e => { if (!$('#leyenda').hidden && !e.
 function rotularTema() {
   const osc = window.cieTema && cieTema.actual() === 'dark';
   $('#tema-uso').setAttribute('href', osc ? '#i-sol' : '#i-luna');
-  const t = osc ? 'Cambia al tema claro' : 'Cambia al tema oscuro';
+  const t = T(osc ? 'tema_claro' : 'tema_oscuro');
   $('#btn-tema').title = t; $('#btn-tema').setAttribute('aria-label', t);
 }
+
+/* Idioma de la Sala */
+// La cabecera: en un aula del campus, el tema como título y la Sala debajo
+function rotularCabecera() {
+  const n = LIBROS.length || $('#cuantos').textContent;
+  $('#rotulo-h1').textContent = AULA ? TEMAS[AULA].nombre : T('sala');
+  $('#rotulo-p').innerHTML = T(AULA ? 'cabecera_aula' : 'cabecera', n);
+  document.title = AULA ? TEMAS[AULA].nombre + ' · ' + T('sala') : T('titulo_pagina');
+}
+function traducirPagina() {
+  document.documentElement.lang = LANG;
+  document.querySelectorAll('[data-t]').forEach(el => { el.textContent = T(el.dataset.t); });
+  document.querySelectorAll('[data-th]').forEach(el => { el.innerHTML = T(el.dataset.th); });
+  document.querySelectorAll('[data-ta]').forEach(el => el.dataset.ta.split(';').forEach(par => { const [a, k] = par.split(':'); el.setAttribute(a, T(k)); }));
+  document.querySelector('meta[name="description"]').setAttribute('content', T('descripcion'));
+  $('#idioma-ui').value = LANG; $('#idioma-codigo').textContent = LANG;
+  rotularCabecera();
+}
+// Al cambiar de idioma se rehace lo que está a la vista, sin perder la búsqueda, los filtros ni el libro abierto
+function cambiarIdioma(l) {
+  if (!IDIOMAS_UI.includes(l) || !TEXTOS[l] || l === LANG) return;
+  LANG = l; try { localStorage.setItem('language', l); } catch (e) {}
+  traducirPagina(); rotularTema(); aplicarPapel();
+  if (!LIBROS.length) return;
+  indexar(); pintar(); cambiaronEtiquetas();
+  if ($('#q').value) alEscribir();
+  if (abiertoId != null) abrir(abiertoId, true);
+  if (!$('#lector').hidden && LT.doc) { $('#lb-n').textContent = ''; buscarEnLibro(false); }
+}
+$('#idioma-ui').addEventListener('change', e => cambiarIdioma(e.target.value));
+traducirPagina();
 
 /* Arranque */
 Promise.all([fetch('datos/libros.json').then(r => r.json()), fetch('datos/indices.json').then(r => r.json()).catch(() => ({}))]).then(([l, ix]) => {
   // En un aula, la Sala tiene solo los libros de su tema: los filtros, los idiomas, el carro, la mesa y la búsqueda se
   // quedan dentro de él
   INDICES = ix; LIBROS = AULA ? l.filter(x => x.tema === AULA) : l;
-  if (AULA) {
-    // El tema, como título y con su color; la Sala, debajo
-    $('.rotulo h1').textContent = TEMAS[AULA].nombre;
-    $('.rotulo').style.setProperty('--c', TEMAS[AULA].c);
-    $('.rotulo p').innerHTML = `Sala de lectura · <span id="cuantos">${LIBROS.length}</span> documentos de la Biblioteca digital de <a class="casa" href="../" target="_blank" rel="noopener">ChatGPT-IA-edu</a>`;
-    document.title = TEMAS[AULA].nombre + ' · Sala de lectura';
-  }
-  indexar(); pintar(); cambiarVista(vista);
+  if (AULA) $('.rotulo').style.setProperty('--c', TEMAS[AULA].c);
+  rotularCabecera(); indexar(); pintar(); cambiarVista(vista);
   const m = location.hash.match(/libro=(\d+)/);
   if (m) setTimeout(() => abrir(+m[1], true), 300);
   else if (!sessionStorage.getItem('bibAvisoVisto')) {
-    setTimeout(() => avisar('Pulsa un libro para abrirlo, o busca una palabra dentro de todos los documentos.', 6000), 700);
+    setTimeout(() => avisar(T('bienvenida'), 6000), 700);
     try { sessionStorage.setItem('bibAvisoVisto', '1'); } catch (e) {}
   }
 });

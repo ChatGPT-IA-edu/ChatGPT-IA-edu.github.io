@@ -62,6 +62,7 @@ aviso de bienvenida.
 | Archivo | Para qué sirve |
 |---|---|
 | `index.html` | La página entera: estilos, iconos, temas, procedencias y código. |
+| `textos.js` | Los textos de la Sala en los cinco idiomas del sitio, con los nombres de los temas, las etiquetas, las comunidades y las licencias ([ADR 11](docs/adr/0011-la-sala-en-cinco-idiomas.md)). |
 | `pdfjs/` | pdf.js 6.5.438 (Apache 2.0), para el lector. |
 | `fuente/documentos.json` | **La fuente**: una entrada por mensaje del tema, con su ficha, su licencia y la decisión de guardarlo o no. |
 | `fuente/temas.json` | Los 11 temas y sus colores (los de la web están también en `TEMAS` de `index.html`). |
@@ -122,6 +123,10 @@ con `npm install` hecho en `herramientas/`.
    cierra.
 9. Chromium, Firefox y WebKit, en escritorio, móvil y tableta, tema claro y
    oscuro, y axe-core sin fallos.
+10. En los cinco idiomas (`?lang=ca`, `gl`, `eu`, `en`): sin textos en castellano
+    fuera del título, el resumen y la cita de cada documento; el selector de la
+    cabecera cambia el idioma sin perder la búsqueda ni el libro abierto, y los
+    rótulos caben en el móvil.
 
 ## Créditos
 

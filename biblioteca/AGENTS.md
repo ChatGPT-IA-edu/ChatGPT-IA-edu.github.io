@@ -5,8 +5,17 @@ tema 21753 del grupo de Telegram, de donde salen los documentos. En los textos
 de la web y del bot no se llama «Biblioteca digital» a la web.
 
 Lee antes el `README.md` de esta carpeta y sus ADR. Las normas del sitio
-(`../AGENTS.md`) valen también aquí, salvo los idiomas: la biblioteca está de
-momento solo en castellano; las demás versiones se harán al final.
+(`../AGENTS.md`) valen también aquí.
+
+**Idiomas** (ADR 11): los textos de la Sala están en `textos.js`, con la misma
+clave en los cinco idiomas del sitio (castellano, català, galego, euskara e
+inglés); en el HTML, `data-t`, `data-th` o `data-ta`, y en el programa,
+`T('clave', datos)`. Todo texto nuevo se traduce en el mismo cambio. Una
+etiqueta nueva de `fuente/etiquetas.txt`, un tema nuevo o una licencia nueva
+que no sea CC necesita su fila en `etiq`, `temas` o `licencias` de los otros
+cuatro idiomas (si falta, sale en castellano). El título, la autoría, la cita y
+el resumen de cada documento no se traducen. Para probar un idioma:
+`?lang=ca` (o gl, eu, en). Al cambiar `textos.js`, se sube también su `?v=`.
 
 ## La fuente: `fuente/documentos.json`
 

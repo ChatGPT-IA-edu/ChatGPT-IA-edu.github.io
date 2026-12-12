@@ -1,5 +1,15 @@
 # Notas de versión
 
+## 1.12.0 · diciembre de 2026
+
+- La Sala, en los cinco idiomas del sitio: castellano, català, galego, euskara e inglés, con un selector en la
+  cabecera. Se traduce todo lo de la Sala, también los temas, las etiquetas, las comunidades y las licencias;
+  el título, la autoría, la cita y el resumen de cada documento se quedan como en la fuente.
+- Abre en el idioma elegido aquí o en la web de la comunidad (lo recuerdan las dos) o, si no, en el del
+  navegador; dentro del campus, en el idioma del campus. Al cambiarlo no se pierde la búsqueda, los filtros
+  ni el libro abierto.
+- En otro idioma, la búsqueda encuentra también por el nombre traducido de las etiquetas y los temas.
+
 ## 1.11.0 · diciembre de 2026
 
 - Filtro por año: el botón «Año», junto a «Oficiales», abre la lista de años de publicación, del más reciente

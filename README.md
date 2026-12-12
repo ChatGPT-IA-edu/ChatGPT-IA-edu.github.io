@@ -29,6 +29,7 @@ recoge datos de quien la visita ni carga nada de otras empresas
 
 | Versión | Fecha | Cambios |
 | --- | --- | --- |
+| 2.4 | 12-12-2026 | La Sala de lectura, en cinco idiomas: la política de privacidad la nombra en cada idioma, con «Mis lecturas» traducido. |
 | 2.3 | 11-12-2026 | La política de privacidad cuenta lo que recuerda la Sala de lectura en el navegador: la página por la que se va y lo marcado para leer luego o como leído. |
 | 2.2 | 11-12-2026 | La Sala de lectura, la web de la Biblioteca digital, la primera de «Recursos». |
 | 2.1 | 11-12-2026 | Enlace a la nueva Biblioteca digital (`biblioteca/`) y política de privacidad que cuenta lo que guarda. |
