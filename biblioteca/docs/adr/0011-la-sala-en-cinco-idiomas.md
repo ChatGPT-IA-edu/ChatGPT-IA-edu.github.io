@@ -71,3 +71,10 @@ JavaScript ni desbordamiento, con las capturas revisadas (cabecera, barra de
 filtros, línea de arriba con búsqueda y filtros, ficha y lector). Un script de
 node comprueba que los cinco idiomas tienen las mismas claves, del mismo tipo y
 con el mismo HTML.
+
+## Cabecera de la Sala (1.12.2, 12-12-2026)
+
+Quien llega directamente a la Sala puede desconocer la relación entre la
+Biblioteca digital y el grupo. La cabecera explica el origen de los documentos
+en los cinco idiomas y enlaza el nombre del grupo a Telegram. El pie conserva
+los enlaces al tema concreto y a la web de la comunidad.

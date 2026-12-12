@@ -1,5 +1,9 @@
 # Notas de versión
 
+## 1.12.2 · diciembre de 2026
+
+- La cabecera explica de dónde proceden los documentos y enlaza directamente al grupo de Telegram ChatGPT-IA-edu.
+
 ## 1.12.1 · diciembre de 2026
 
 - La vista elegida, estantería o portadas, se recuerda en el navegador de cada persona: la próxima visita
