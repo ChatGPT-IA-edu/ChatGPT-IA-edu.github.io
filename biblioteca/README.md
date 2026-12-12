@@ -54,8 +54,8 @@ directamente con `#libro=<id>`, el número de su mensaje en el grupo.
 
 La página no recoge datos de quien la visita ni carga nada de terceros. Guarda
 en el navegador, sin que salga de él, lo de «Mis lecturas» (se borra desde su
-panel) y, mientras dura la pestaña, la vista elegida y que ya se ha visto el
-aviso de bienvenida.
+panel), la vista elegida (estantería o portadas) para la próxima visita y,
+mientras dura la pestaña, que ya se ha visto el aviso de bienvenida.
 
 ## Archivos
 

@@ -1,5 +1,10 @@
 # Notas de versión
 
+## 1.12.1 · diciembre de 2026
+
+- La vista elegida, estantería o portadas, se recuerda en el navegador de cada persona: la próxima visita
+  abre como la dejó, también tras cerrar la pestaña. Antes duraba solo mientras la pestaña estaba abierta.
+
 ## 1.12.0 · diciembre de 2026
 
 - La Sala, en los cinco idiomas del sitio: castellano, català, galego, euskara e inglés, con un selector en la

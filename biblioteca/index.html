@@ -745,7 +745,7 @@ mark { background: #ffe08a; color: #2a1d12; border-radius: 2px; padding: 0 1px; 
 </main>
 <main class="expositor" id="expositor" hidden data-ta="aria-label:expositor_label" aria-label="Portadas de la biblioteca"></main>
 
-<footer><span data-th="pie">Documentos compartidos en el <a href="https://t.me/ChatGPTedu/21753" target="_blank" rel="noopener">tema Biblioteca digital</a> del grupo <a href="../">ChatGPT-IA-edu</a>. Cada uno conserva su autoría y su licencia; aquí solo se guardan los que la licencia permite.</span> · <a href="../privacidad.html" data-t="privacidad">Privacidad</a> · <a href="https://github.com/ChatGPT-IA-edu/ChatGPT-IA-edu.github.io/blob/main/biblioteca/CHANGELOG.md" target="_blank" rel="noopener"><span data-t="version">Versión</span> 1.12.0</a></footer>
+<footer><span data-th="pie">Documentos compartidos en el <a href="https://t.me/ChatGPTedu/21753" target="_blank" rel="noopener">tema Biblioteca digital</a> del grupo <a href="../">ChatGPT-IA-edu</a>. Cada uno conserva su autoría y su licencia; aquí solo se guardan los que la licencia permite.</span> · <a href="../privacidad.html" data-t="privacidad">Privacidad</a> · <a href="https://github.com/ChatGPT-IA-edu/ChatGPT-IA-edu.github.io/blob/main/biblioteca/CHANGELOG.md" target="_blank" rel="noopener"><span data-t="version">Versión</span> 1.12.1</a></footer>
 
 <div class="nota" id="nota" aria-hidden="true"></div>
 
@@ -878,7 +878,9 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 const norm = s => { let r = ''; for (const ch of s) { const n = ch.normalize('NFD')[0].toLowerCase(); r += n.length === ch.length ? n : ch.toLowerCase(); } return r; };
 
 let LIBROS = [], TEXTO = {}, INDICES = {}, INDICE = {}, abiertoId = null, consulta = '', resultados = new Map(), filtroTema = null;
-let vista = sessionStorage.getItem('bibVista') || 'estante';
+/* La vista elegida (estantería o portadas) se recuerda en este navegador para la próxima visita (localStorage) */
+let vista = 'estante';
+try { const v = localStorage.getItem('salaVista'); if (v === 'estante' || v === 'portadas') vista = v; } catch (e) {}
 const etiquetas = new Set(), idiomas = new Set(), procs = new Set(), lecturas = new Set(), anyos = new Set();
 /* Mis lecturas: la página por la que va cada documento y lo marcado para leer luego o como leído.
    Solo en este navegador (localStorage): no sale del dispositivo de quien lee. */
@@ -1267,7 +1269,7 @@ $('#expositor').addEventListener('click', e => {
   const t = e.target.closest('.tarjeta'); if (t) abrir(+t.dataset.id);
 });
 function cambiarVista(v) {
-  vista = v; try { sessionStorage.setItem('bibVista', v); } catch (e) {}
+  vista = v; try { localStorage.setItem('salaVista', v); } catch (e) {}
   $('#sala').hidden = v !== 'estante'; $('#expositor').hidden = v !== 'portadas';
   $('#v-estante').setAttribute('aria-pressed', String(v === 'estante'));
   $('#v-portadas').setAttribute('aria-pressed', String(v === 'portadas'));

@@ -75,6 +75,14 @@ principio», pide empezar arriba. Un libro sin vista guardada toma la forma de l
 leído. Devolver un libro a su balda olvida también su sitio. El aspecto de la página (clara u oscura) sigue
 siendo uno para toda la Sala, porque es una preferencia de quien lee y no del libro.
 
+### La vista de la Sala (1.12.1)
+
+Juanjo: «al seleccionar estanteria o portadas en la sala de lectura debe ser persistente para cada usuario».
+La vista elegida, estantería o portadas, pasa de `sessionStorage` (duraba lo que la pestaña) a
+`localStorage` (`salaVista`), en el navegador de cada persona y sin salir de él, como lo demás de este ADR.
+La próxima visita abre en la vista en que se dejó; quien no ha elegido nunca, en la estantería. El aviso de
+bienvenida ya visto sigue durando lo que la pestaña. La política de privacidad lo cuenta (portada 2.5).
+
 ## Consecuencias
 
 - La Sala sigue sin servidor ni cuentas. Lo de «Mis lecturas» es de cada
