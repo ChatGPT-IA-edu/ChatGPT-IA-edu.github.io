@@ -1,5 +1,17 @@
 # Notas de versión
 
+## 1.15.0 · diciembre de 2026
+
+- Los filtros pasan a la estantería: son placas de latón en la tabla de arriba del mueble (Temas, Etiquetas,
+  Oficiales, Año e Idioma, y Favoritos y Mis lecturas si hay algo). Cada placa abre su lista y lleva el número
+  de lo marcado. En «Portadas», las mismas placas van en una barra encima de las portadas.
+- Se pueden marcar varios temas a la vez: salen los documentos de cualquiera de ellos.
+- Cada lista tiene arriba «Desmarcar todo».
+- Lo marcado sale debajo de la línea de arriba, cada cosa con su × para quitarla.
+- «Cómo se lee» es otra placa de la estantería, y su explicación sale justo debajo.
+- Desaparece la frase «Pulsa un libro para abrir su ficha…».
+- En el móvil, la estantería va primero, con los filtros arriba; «Leyendo» y «Recién llegados», debajo.
+
 ## 1.14.0 · diciembre de 2026
 
 - La Sala se puede instalar como aplicación, en el ordenador y en el móvil («Instalar aplicación» o «Añadir a

@@ -31,10 +31,10 @@ TEXTOS.es = {
   o: ' o ', y: ' y ', cita: x => `«${x}»`,
 
   // La barra de filtros y sus paneles
-  barra_label: 'Temas y etiquetas',
+  barra_label: 'Filtros',
   etiquetas: 'Etiquetas', b_etiq_t: 'Elige una o varias etiquetas', quita_etiq: 'Quita esta etiqueta',
   pe_buscar: 'Busca una etiqueta', cierra_lista: 'Cierra la lista', cierra: 'Cierra',
-  quitar_todas: 'Quitar todas', quitar_todos: 'Quitar todos', ver_docs: 'Ver los documentos',
+  ver_docs: 'Ver los documentos',
   marcadas: 'Marcadas', anadir: 'Añadir', sin_etiquetas: 'No hay ninguna etiqueta con esas letras.',
   etiq_todas: (n, k) => `${n} ${n === 1 ? 'documento tiene' : 'documentos tienen'} las ${k} etiquetas a la vez.`,
   etiq_n: c => `${c} etiquetas. Si marcas varias, salen los documentos que las tienen todas.`,
@@ -43,6 +43,8 @@ TEXTOS.es = {
   oficiales_nota: 'Los publicados por una administración. Si marcas varios, salen los de cualquiera de ellos.',
   espana: 'España', todos_espana: 'Todos los de España', fuera_espana: 'Fuera de España',
   anyo: 'Año', b_anyo_t: 'Elige uno o varios años de publicación',
+  b_tema_t: 'Elige uno o varios temas', desmarcar: 'Desmarcar todo',
+  tema_nota: 'El tema de cada documento. Si marcas varios, salen los de cualquiera de ellos.',
   anyo_nota: 'El año en que se publicó cada documento. Si marcas varios, salen los de cualquiera de ellos.',
   sin_fecha: 'Sin fecha',
   mis_lecturas: 'Mis lecturas', b_lect_t: 'Los documentos que estás leyendo y los que ya has leído',
@@ -53,7 +55,6 @@ TEXTOS.es = {
   idioma: 'Idioma',
   idioma_anade: i => `Añade los documentos en ${i}`, idioma_quita: i => `Quita los documentos en ${i}`,
   quita: x => `Quita «${x}»`,
-  solo_tema: t => `Muestra solo «${t}»`,
 
   // Cómo buscar
   modos_label: 'Qué tiene que tener el documento',
@@ -72,7 +73,7 @@ TEXTOS.es = {
   f_proc: (p, nombre) => ({ estado: 'del <b>Estado</b>', ue: 'de la <b>Unión Europea</b>', internacional: 'de <b>organismos internacionales</b>' }[p] || `de <b>${nombre}</b>`),
   f_anyos: (anyos, sf) => [anyos.length ? 'de ' + anyos.map(a => `<b>${a}</b>`).join(' o ') : '', sf ? '<b>sin fecha</b>' : ''].filter(Boolean).join(' o '),
   f_idiomas: l => 'en ' + l.map(i => `<b>${i}</b>`).join(' o '),
-  f_tema: t => `del tema <b>${t}</b>`,
+  f_tema: l => (l.length === 1 ? 'del tema ' : 'de los temas ') + l.map(t => `<b>${t}</b>`).join(' o '),
   f_etiq: l => (l.length === 1 ? 'con la etiqueta ' : 'con las etiquetas ') + l.map(e => `<b>${e}</b>`).join(' y '),
   f_unir: trozos => trozos.join(' '),
   n_docs: n => `${n} ${n === 1 ? 'documento' : 'documentos'}`,
@@ -84,7 +85,6 @@ TEXTOS.es = {
   ibas: (p, n, t) => `Ibas por la p. ${p} de ${n} de <b>${t}</b>`,
   sigue_t: (t, p) => `Abre ${t} en la página ${p}`,
   seguir_leyendo: 'Seguir leyendo',
-  pulsa: portadas => `Pulsa ${portadas ? 'una portada' : 'un libro'} para abrir su ficha y leerlo, o busca una palabra dentro de todos.`,
 
   // La estantería, el carro y la mesa
   ley: 'Cómo se lee', ley_t: 'Qué quieren decir los colores, el grosor y las marcas de los libros', ley_label: 'Cómo se lee la estantería',
@@ -198,7 +198,7 @@ TEXTOS.es = {
   sel_vacia: 'Los documentos de esta selección ya no están en la Sala.',
   lista_cab: n => `Selección de la Sala de lectura de ChatGPT-IA-edu (${n} ${n === 1 ? 'documento' : 'documentos'})`, lista_toda: 'Toda la selección en la Sala:',
   // La barra de filtros, en dos filas con su rótulo
-  fila_filtrar: 'Filtrar', fila_temas: 'Temas', b_idioma_t: 'Solo los documentos escritos en uno o varios idiomas',
+  fila_temas: 'Temas', b_idioma_t: 'Solo los documentos escritos en uno o varios idiomas',
   idioma_nota: 'El idioma en que está escrito cada documento. Si marcas varios, salen los de cualquiera de ellos.',
 
   temas: {
@@ -242,10 +242,10 @@ TEXTOS.ca = {
   o: ' o ', y: ' i ', cita: x => `«${x}»`,
 
   // La barra de filtres i els seus panells
-  barra_label: 'Temes i etiquetes',
+  barra_label: 'Filtres',
   etiquetas: 'Etiquetes', b_etiq_t: 'Tria una o diverses etiquetes', quita_etiq: 'Treu aquesta etiqueta',
   pe_buscar: 'Cerca una etiqueta', cierra_lista: 'Tanca la llista', cierra: 'Tanca',
-  quitar_todas: 'Treure-les totes', quitar_todos: 'Treure-ho tot', ver_docs: 'Veure els documents',
+  ver_docs: 'Veure els documents',
   marcadas: 'Marcades', anadir: 'Afegir', sin_etiquetas: `No hi ha cap etiqueta amb aquestes lletres.`,
   etiq_todas: (n, k) => `${n} ${n === 1 ? 'document té' : 'documents tenen'} les ${k} etiquetes alhora.`,
   etiq_n: c => `${c} etiquetes. Si en marques diverses, surten els documents que les tenen totes.`,
@@ -254,6 +254,8 @@ TEXTOS.ca = {
   oficiales_nota: `Els publicats per una administració. Si en marques diversos, surten els de qualsevol d'ells.`,
   espana: 'Espanya', todos_espana: `Tots els d'Espanya`, fuera_espana: `Fora d'Espanya`,
   anyo: 'Any', b_anyo_t: `Tria un o diversos anys de publicació`,
+  b_tema_t: 'Tria un o diversos temes', desmarcar: 'Desmarca-ho tot',
+  tema_nota: 'El tema de cada document. Si en marques diversos, surten els de qualsevol d’ells.',
   anyo_nota: `L'any en què es va publicar cada document. Si en marques diversos, surten els de qualsevol d'ells.`,
   sin_fecha: 'Sense data',
   mis_lecturas: 'Les meves lectures', b_lect_t: 'Els documents que estàs llegint i els que ja has llegit',
@@ -264,7 +266,6 @@ TEXTOS.ca = {
   idioma: 'Llengua',
   idioma_anade: i => `Afegeix els documents en ${i}`, idioma_quita: i => `Treu els documents en ${i}`,
   quita: x => `Treu «${x}»`,
-  solo_tema: t => `Mostra només «${t}»`,
 
   // Com cercar
   modos_label: 'Què ha de tenir el document',
@@ -283,7 +284,7 @@ TEXTOS.ca = {
   f_proc: (p, nombre) => ({ estado: `de l'<b>Estat</b>`, ue: 'de la <b>Unió Europea</b>', internacional: `d'<b>organismes internacionals</b>` }[p] || ((/^[AEIOUÀÈÉÍÒÓÚHaeiouàèéíòóúh]/.test(nombre) ? `d'` : 'de ') + `<b>${nombre}</b>`)),
   f_anyos: (anyos, sf) => [anyos.length ? anyos.map(a => `del <b>${a}</b>`).join(' o ') : '', sf ? '<b>sense data</b>' : ''].filter(Boolean).join(' o '),
   f_idiomas: l => 'en ' + l.map(i => `<b>${i}</b>`).join(' o '),
-  f_tema: t => `del tema <b>${t}</b>`,
+  f_tema: l => (l.length === 1 ? 'del tema ' : 'dels temes ') + l.map(t => `<b>${t}</b>`).join(' o '),
   f_etiq: l => (l.length === 1 ? `amb l'etiqueta ` : 'amb les etiquetes ') + l.map(e => `<b>${e}</b>`).join(' i '),
   f_unir: trozos => trozos.join(' '),
   n_docs: n => `${n} ${n === 1 ? 'document' : 'documents'}`,
@@ -295,7 +296,6 @@ TEXTOS.ca = {
   ibas: (p, n, t) => `Anaves per la pàg. ${p} de ${n} de <b>${t}</b>`,
   sigue_t: (t, p) => `Obre ${t} a la pàgina ${p}`,
   seguir_leyendo: 'Continuar llegint',
-  pulsa: portadas => `Prem ${portadas ? 'una portada' : 'un llibre'} per obrir-ne la fitxa i llegir-lo, o cerca una paraula dins de tots.`,
 
   // La prestatgeria, el carretó i la taula
   ley: 'Com es llegeix', ley_t: 'Què volen dir els colors, el gruix i les marques dels llibres', ley_label: 'Com es llegeix la prestatgeria',
@@ -407,7 +407,7 @@ TEXTOS.ca = {
   sel_guardada: n => n === 1 ? 'Un document afegit als teus preferits.' : `${n} documents afegits als teus preferits.`, sel_ya: 'Ja són tots als teus preferits.',
   sel_vacia: 'Els documents d’aquesta selecció ja no són a la Sala.',
   lista_cab: n => `Selecció de la Sala de lectura de ChatGPT-IA-edu (${n} ${n === 1 ? 'document' : 'documents'})`, lista_toda: 'Tota la selecció a la Sala:',
-  fila_filtrar: 'Filtrar', fila_temas: 'Temes', b_idioma_t: 'Només els documents escrits en una o diverses llengües',
+  fila_temas: 'Temes', b_idioma_t: 'Només els documents escrits en una o diverses llengües',
   idioma_nota: 'La llengua en què està escrit cada document. Si en marques diverses, surten els de qualsevol d’elles.',
 
   temas: {
@@ -487,10 +487,10 @@ TEXTOS.gl = {
   o: ' ou ', y: ' e ', cita: x => `«${x}»`,
 
   // A barra de filtros e os seus paneis
-  barra_label: 'Temas e etiquetas',
+  barra_label: 'Filtros',
   etiquetas: 'Etiquetas', b_etiq_t: 'Escolle unha ou varias etiquetas', quita_etiq: 'Quita esta etiqueta',
   pe_buscar: 'Busca unha etiqueta', cierra_lista: 'Pecha a lista', cierra: 'Pecha',
-  quitar_todas: 'Quitar todas', quitar_todos: 'Quitar todos', ver_docs: 'Ver os documentos',
+  ver_docs: 'Ver os documentos',
   marcadas: 'Marcadas', anadir: 'Engadir', sin_etiquetas: 'Non hai ningunha etiqueta con esas letras.',
   etiq_todas: (n, k) => `${n} ${n === 1 ? 'documento ten' : 'documentos teñen'} as ${k} etiquetas á vez.`,
   etiq_n: c => `${c} etiquetas. Se marcas varias, saen os documentos que as teñen todas.`,
@@ -499,6 +499,8 @@ TEXTOS.gl = {
   oficiales_nota: 'Os publicados por unha administración. Se marcas varios, saen os de calquera deles.',
   espana: 'España', todos_espana: 'Todos os de España', fuera_espana: 'Fóra de España',
   anyo: 'Ano', b_anyo_t: 'Escolle un ou varios anos de publicación',
+  b_tema_t: 'Escolle un ou varios temas', desmarcar: 'Desmarcar todo',
+  tema_nota: 'O tema de cada documento. Se marcas varios, saen os de calquera deles.',
   anyo_nota: 'O ano en que se publicou cada documento. Se marcas varios, saen os de calquera deles.',
   sin_fecha: 'Sen data',
   mis_lecturas: 'As miñas lecturas', b_lect_t: 'Os documentos que estás a ler e os que xa liches',
@@ -509,7 +511,6 @@ TEXTOS.gl = {
   idioma: 'Idioma',
   idioma_anade: i => `Engade os documentos en ${i}`, idioma_quita: i => `Quita os documentos en ${i}`,
   quita: x => `Quita «${x}»`,
-  solo_tema: t => `Mostra só «${t}»`,
 
   // Como buscar
   modos_label: 'Que ten que ter o documento',
@@ -528,7 +529,7 @@ TEXTOS.gl = {
   f_proc: (p, nombre) => ({ estado: 'do <b>Estado</b>', ue: 'da <b>Unión Europea</b>', internacional: 'de <b>organismos internacionais</b>' }[p] || (/^(A |Illas |Comunidade )/.test(nombre) ? (nombre.startsWith('A ') ? `da <b>${nombre.slice(2)}</b>` : /^Illas /.test(nombre) ? `das <b>${nombre}</b>` : `da <b>${nombre}</b>`) : `de <b>${nombre}</b>`)),
   f_anyos: (anyos, sf) => [anyos.length ? 'de ' + anyos.map(a => `<b>${a}</b>`).join(' ou ') : '', sf ? '<b>sen data</b>' : ''].filter(Boolean).join(' ou '),
   f_idiomas: l => 'en ' + l.map(i => `<b>${i}</b>`).join(' ou '),
-  f_tema: t => `do tema <b>${t}</b>`,
+  f_tema: l => (l.length === 1 ? 'do tema ' : 'dos temas ') + l.map(t => `<b>${t}</b>`).join(' ou '),
   f_etiq: l => (l.length === 1 ? 'coa etiqueta ' : 'coas etiquetas ') + l.map(e => `<b>${e}</b>`).join(' e '),
   f_unir: trozos => trozos.join(' '),
   n_docs: n => `${n} ${n === 1 ? 'documento' : 'documentos'}`,
@@ -540,7 +541,6 @@ TEXTOS.gl = {
   ibas: (p, n, t) => `Ías pola p. ${p} de ${n} de <b>${t}</b>`,
   sigue_t: (t, p) => `Abre ${t} na páxina ${p}`,
   seguir_leyendo: 'Seguir lendo',
-  pulsa: portadas => `Preme ${portadas ? 'unha cuberta' : 'un libro'} para abrir a súa ficha e lelo, ou busca unha palabra dentro de todos.`,
 
   // A estantería, o carro e a mesa
   ley: 'Como se le', ley_t: 'Que significan as cores, o groso e as marcas dos libros', ley_label: 'Como se le a estantería',
@@ -652,7 +652,7 @@ TEXTOS.gl = {
   sel_guardada: n => n === 1 ? 'Un documento engadido aos teus favoritos.' : `${n} documentos engadidos aos teus favoritos.`, sel_ya: 'Xa están todos nos teus favoritos.',
   sel_vacia: 'Os documentos desta selección xa non están na Sala.',
   lista_cab: n => `Selección da Sala de lectura de ChatGPT-IA-edu (${n} ${n === 1 ? 'documento' : 'documentos'})`, lista_toda: 'Toda a selección na Sala:',
-  fila_filtrar: 'Filtrar', fila_temas: 'Temas', b_idioma_t: 'Só os documentos escritos nun ou varios idiomas',
+  fila_temas: 'Temas', b_idioma_t: 'Só os documentos escritos nun ou varios idiomas',
   idioma_nota: 'O idioma en que está escrito cada documento. Se marcas varios, saen os de calquera deles.',
 
   temas: {
@@ -769,10 +769,10 @@ TEXTOS.eu = {
   o: ' edo ', y: ' eta ', cita: x => `«${x}»`,
 
   // La barra de filtros y sus paneles
-  barra_label: 'Gaiak eta etiketak',
+  barra_label: 'Iragazkiak',
   etiquetas: 'Etiketak', b_etiq_t: 'Aukeratu etiketa bat edo gehiago', quita_etiq: 'Kendu etiketa hau',
   pe_buscar: 'Bilatu etiketa bat', cierra_lista: 'Itxi zerrenda', cierra: 'Itxi',
-  quitar_todas: 'Kendu denak', quitar_todos: 'Kendu denak', ver_docs: 'Ikusi dokumentuak',
+  ver_docs: 'Ikusi dokumentuak',
   marcadas: 'Markatuak', anadir: 'Gehitu', sin_etiquetas: 'Ez dago letra horiek dituen etiketarik.',
   etiq_todas: (n, k) => `${n === 1 ? 'Dokumentu batek' : n + ' dokumentuk'} ${k} etiketak ${n === 1 ? 'ditu' : 'dituzte'} aldi berean.`,
   etiq_n: c => `${c} etiketa. Hainbat markatzen badituzu, denak dituzten dokumentuak agertuko dira.`,
@@ -781,6 +781,8 @@ TEXTOS.eu = {
   oficiales_nota: 'Administrazio batek argitaratuak. Hainbat markatzen badituzu, horietako edozeinenak agertuko dira.',
   espana: 'Espainia', todos_espana: 'Espainiako guztiak', fuera_espana: 'Espainiatik kanpo',
   anyo: 'Urtea', b_anyo_t: 'Aukeratu argitalpen-urte bat edo gehiago',
+  b_tema_t: 'Aukeratu gai bat edo gehiago', desmarcar: 'Desmarkatu guztiak',
+  tema_nota: 'Dokumentu bakoitzaren gaia. Hainbat markatzen badituzu, horietako edozeinetakoak agertzen dira.',
   anyo_nota: 'Dokumentu bakoitza argitaratu zen urtea. Hainbat markatzen badituzu, horietako edozeinekoak agertuko dira.',
   sin_fecha: 'Datarik gabe',
   mis_lecturas: 'Nire irakurketak', b_lect_t: 'Irakurtzen ari zaren dokumentuak eta dagoeneko irakurri dituzunak',
@@ -791,7 +793,6 @@ TEXTOS.eu = {
   idioma: 'Hizkuntza',
   idioma_anade: i => `Gehitu hizkuntza honetako dokumentuak: ${i}`, idioma_quita: i => `Kendu hizkuntza honetako dokumentuak: ${i}`,
   quita: x => `Kendu «${x}»`,
-  solo_tema: t => `Erakutsi «${t}» bakarrik`,
 
   // Cómo buscar
   modos_label: 'Zer izan behar du dokumentuak',
@@ -810,7 +811,7 @@ TEXTOS.eu = {
   f_proc: (p, nombre) => ({ estado: '<b>Estatua</b>', ue: '<b>Europar Batasuna</b>', internacional: '<b>nazioarteko erakundeak</b>' }[p] || `<b>${nombre}</b>`),
   f_anyos: (anyos, sf) => 'urtea: ' + [anyos.length ? anyos.map(a => `<b>${a}</b>`).join(' edo ') : '', sf ? '<b>datarik gabe</b>' : ''].filter(Boolean).join(' edo '),
   f_idiomas: l => 'hizkuntza: ' + l.map(i => `<b>${i}</b>`).join(' edo '),
-  f_tema: t => `gaia: <b>${t}</b>`,
+  f_tema: l => (l.length === 1 ? 'gaia: ' : 'gaiak: ') + l.map(t => `<b>${t}</b>`).join(' edo '),
   f_etiq: l => (l.length === 1 ? 'etiketa: ' : 'etiketak: ') + l.map(e => `<b>${e}</b>`).join(' eta '),
   f_unir: trozos => trozos.join(' · '),
   n_docs: n => n === 1 ? 'dokumentu 1' : `${n} dokumentu`,
@@ -822,7 +823,6 @@ TEXTOS.eu = {
   ibas: (p, n, t) => `<b>${t}</b> irakurtzen ari zinen: ${p}. or. (${n} guztira)`,
   sigue_t: (t, p) => `Ireki ${t} ${p}. orrialdean`,
   seguir_leyendo: 'Jarraitu irakurtzen',
-  pulsa: portadas => `Sakatu ${portadas ? 'azal bat' : 'liburu bat'} fitxa ireki eta irakurtzeko, edo bilatu hitz bat dokumentu guztien barruan.`,
 
   // La estantería, el carro y la mesa
   ley: 'Nola irakurri', ley_t: 'Zer esan nahi duten liburuen koloreek, lodierak eta markek', ley_label: 'Nola irakurri apalategia',
@@ -934,7 +934,7 @@ TEXTOS.eu = {
   sel_guardada: n => n === 1 ? 'Dokumentu 1 gehitu da zure gogokoetara.' : `${n} dokumentu gehitu dira zure gogokoetara.`, sel_ya: 'Guztiak daude dagoeneko zure gogokoetan.',
   sel_vacia: 'Hautaketa honetako dokumentuak jada ez daude Gelan.',
   lista_cab: n => `ChatGPT-IA-edu-ren Irakurketa-gelako hautaketa (${n === 1 ? 'dokumentu 1' : n + ' dokumentu'})`, lista_toda: 'Hautaketa osoa Gelan:',
-  fila_filtrar: 'Iragazi', fila_temas: 'Gaiak', b_idioma_t: 'Hizkuntza batean edo gehiagotan idatzitako dokumentuak bakarrik',
+  fila_temas: 'Gaiak', b_idioma_t: 'Hizkuntza batean edo gehiagotan idatzitako dokumentuak bakarrik',
   idioma_nota: 'Dokumentu bakoitza idatzita dagoen hizkuntza. Hainbat markatzen badituzu, horietako edozeinetakoak agertzen dira.',
 
   temas: {
@@ -1051,10 +1051,10 @@ TEXTOS.en = {
   o: ' or ', y: ' and ', cita: x => `“${x}”`,
 
   // La barra de filtros y sus paneles
-  barra_label: 'Topics and tags',
+  barra_label: 'Filters',
   etiquetas: 'Tags', b_etiq_t: 'Choose one or more tags', quita_etiq: 'Remove this tag',
   pe_buscar: 'Search for a tag', cierra_lista: 'Close the list', cierra: 'Close',
-  quitar_todas: 'Clear all', quitar_todos: 'Clear all', ver_docs: 'View the documents',
+  ver_docs: 'View the documents',
   marcadas: 'Selected', anadir: 'Add', sin_etiquetas: 'No tag matches those letters.',
   etiq_todas: (n, k) => `${n} ${n === 1 ? 'document has' : 'documents have'} all ${k} tags at once.`,
   etiq_n: c => `${c} tags. If you select several, you get the documents that have all of them.`,
@@ -1063,6 +1063,8 @@ TEXTOS.en = {
   oficiales_nota: 'Those published by a public authority. If you select several, you get those from any of them.',
   espana: 'Spain', todos_espana: 'All from Spain', fuera_espana: 'Outside Spain',
   anyo: 'Year', b_anyo_t: 'Choose one or more publication years',
+  b_tema_t: 'Choose one or more topics', desmarcar: 'Untick all',
+  tema_nota: 'The topic of each document. If you tick several, the documents on any of them are shown.',
   anyo_nota: 'The year each document was published. If you select several, you get those from any of them.',
   sin_fecha: 'No date',
   mis_lecturas: 'My reading', b_lect_t: 'The documents you are reading and those you have finished',
@@ -1073,7 +1075,6 @@ TEXTOS.en = {
   idioma: 'Language',
   idioma_anade: i => `Add the documents in ${i}`, idioma_quita: i => `Remove the documents in ${i}`,
   quita: x => `Remove “${x}”`,
-  solo_tema: t => `Show only “${t}”`,
 
   // Cómo buscar
   modos_label: 'What the document must contain',
@@ -1092,7 +1093,7 @@ TEXTOS.en = {
   f_proc: (p, nombre) => ({ estado: 'from the <b>Spanish State</b>', ue: 'from the <b>European Union</b>', internacional: 'from <b>international bodies</b>' }[p] || `from <b>${nombre}</b>`),
   f_anyos: (anyos, sf) => [anyos.length ? 'from ' + anyos.map(a => `<b>${a}</b>`).join(' or ') : '', sf ? '<b>with no date</b>' : ''].filter(Boolean).join(' or '),
   f_idiomas: l => 'in ' + l.map(i => `<b>${i}</b>`).join(' or '),
-  f_tema: t => `on the topic <b>${t}</b>`,
+  f_tema: l => (l.length === 1 ? 'on the topic ' : 'on the topics ') + l.map(t => `<b>${t}</b>`).join(' or '),
   f_etiq: l => (l.length === 1 ? 'with the tag ' : 'with the tags ') + l.map(e => `<b>${e}</b>`).join(' and '),
   f_unir: trozos => trozos.join(' · '),
   n_docs: n => `${n} ${n === 1 ? 'document' : 'documents'}`,
@@ -1104,7 +1105,6 @@ TEXTOS.en = {
   ibas: (p, n, t) => `You were on p. ${p} of ${n} in <b>${t}</b>`,
   sigue_t: (t, p) => `Open ${t} at page ${p}`,
   seguir_leyendo: 'Keep reading',
-  pulsa: portadas => `Choose ${portadas ? 'a cover' : 'a book'} to open its page and read it, or search for a word inside all of them.`,
 
   // La estantería, el carro y la mesa
   ley: 'How to read it', ley_t: 'What the colours, the thickness and the marks on the books mean', ley_label: 'How to read the shelves',
@@ -1216,7 +1216,7 @@ TEXTOS.en = {
   sel_guardada: n => n === 1 ? 'One document added to your favourites.' : `${n} documents added to your favourites.`, sel_ya: 'They are all in your favourites already.',
   sel_vacia: 'The documents in this selection are no longer in the Reading room.',
   lista_cab: n => `Selection from the ChatGPT-IA-edu Reading room (${n} ${n === 1 ? 'document' : 'documents'})`, lista_toda: 'The whole selection in the Reading room:',
-  fila_filtrar: 'Filter', fila_temas: 'Topics', b_idioma_t: 'Only the documents written in one or more languages',
+  fila_temas: 'Topics', b_idioma_t: 'Only the documents written in one or more languages',
   idioma_nota: 'The language each document is written in. If you tick several, the documents in any of them are shown.',
 
   temas: {

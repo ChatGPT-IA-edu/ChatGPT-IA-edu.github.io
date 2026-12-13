@@ -1,6 +1,6 @@
 # 13. La barra de filtros, en dos filas con su rótulo
 
-Fecha: 2026-12-12 · Estado: aceptado
+Fecha: 2026-12-12 · Estado: sustituido por el ADR 16
 
 ## Contexto
 
