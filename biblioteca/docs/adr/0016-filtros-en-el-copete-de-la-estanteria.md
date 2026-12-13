@@ -20,8 +20,11 @@ copete, que integran los filtros en la sala sin quitarle sitio a la estantería.
   (si hay algo), Temas, Etiquetas, Oficiales, Año e Idioma. Favoritos no lleva placa (1.15.2): repetía la del
   primer estante, «Tus favoritos», que hace lo mismo; en «Portadas», su sección lleva siempre la tarjeta «Ver tus
   N favoritos», que pone el filtro y, con él, la franja de compartir la selección (ADR 12). Cada placa abre su lista; la placa
-  lleva grabado cuántas cosas hay marcadas en ella. «Cómo se lee» es otra placa, en el otro extremo, y su
-  ventana sale justo debajo de ella.
+  lleva grabado cuántas cosas hay marcadas en ella. «Cómo se lee» es otra placa, en el otro extremo, solo con
+  el icono ⓘ y el rótulo al pasar por encima, para que quepa en la línea con todas las demás (1.15.3); su
+  ventana sale justo debajo de ella. Si aun así el copete se queda corto (la mesa de «Leyendo» estrecha la
+  estantería, y en el móvil y la tableta), las placas pierden su icono y quedan solo con el rótulo; se mide en los
+  cinco idiomas.
 - **En «Portadas»**, que no tiene estantería, las mismas placas van en una barra encima de las portadas, con los
   colores de la página y no de madera.
 - **Los temas, con casillas, como los demás filtros**: se pueden marcar varios y salen los documentos de

@@ -1,5 +1,12 @@
 # Notas de versión
 
+## 1.15.3 · diciembre de 2026
+
+- «Cómo se lee» queda solo con su icono ⓘ, también en el ordenador, para que quepa en la misma línea que los
+  filtros aunque esté «Mis lecturas»; al pasar por encima, sale su rótulo.
+- Si aun así no caben (con la mesa de «Leyendo» la estantería es más estrecha, y en el móvil y la tableta), las
+  placas se quedan solo con el rótulo, sin su icono.
+
 ## 1.15.2 · diciembre de 2026
 
 - Favoritos ya no tiene placa entre los filtros: se pone con la placa «Tus favoritos» del primer estante, que
