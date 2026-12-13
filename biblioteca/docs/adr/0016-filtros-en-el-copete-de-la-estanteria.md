@@ -16,8 +16,10 @@ copete, que integran los filtros en la sala sin quitarle sitio a la estantería.
 
 ## Decisión
 
-- **Los filtros son placas de latón atornilladas al copete**, la tabla de arriba de la estantería: Favoritos y
-  Mis lecturas (si hay algo), Temas, Etiquetas, Oficiales, Año e Idioma. Cada placa abre su lista; la placa
+- **Los filtros son placas de latón atornilladas al copete**, la tabla de arriba de la estantería: Mis lecturas
+  (si hay algo), Temas, Etiquetas, Oficiales, Año e Idioma. Favoritos no lleva placa (1.15.2): repetía la del
+  primer estante, «Tus favoritos», que hace lo mismo; en «Portadas», su sección lleva siempre la tarjeta «Ver tus
+  N favoritos», que pone el filtro y, con él, la franja de compartir la selección (ADR 12). Cada placa abre su lista; la placa
   lleva grabado cuántas cosas hay marcadas en ella. «Cómo se lee» es otra placa, en el otro extremo, y su
   ventana sale justo debajo de ella.
 - **En «Portadas»**, que no tiene estantería, las mismas placas van en una barra encima de las portadas, con los

@@ -1,5 +1,10 @@
 # Notas de versión
 
+## 1.15.2 · diciembre de 2026
+
+- Favoritos ya no tiene placa entre los filtros: se pone con la placa «Tus favoritos» del primer estante, que
+  hace lo mismo. En «Portadas», la sección «Tus favoritos» lleva siempre la tarjeta «Ver tus N favoritos».
+
 ## 1.15.1 · diciembre de 2026
 
 - En el móvil, «Recién llegados» vuelve a salir primero, encima de la estantería; «Leyendo», debajo.

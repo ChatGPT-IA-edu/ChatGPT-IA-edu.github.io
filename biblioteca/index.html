@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="Sala de lectura">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='7'%20fill='%234a2f1b'/%3E%3Crect%20x='5'%20y='7'%20width='6'%20height='18'%20rx='1'%20fill='%232f8f74'/%3E%3Crect%20x='5'%20y='10'%20width='6'%20height='1.6'%20fill='%23e9c46a'/%3E%3Crect%20x='12'%20y='5'%20width='7'%20height='20'%20rx='1'%20fill='%234a74c9'/%3E%3Crect%20x='12'%20y='8'%20width='7'%20height='1.6'%20fill='%23e9c46a'/%3E%3Cg%20transform='rotate%2814%2023%2025%29'%3E%3Crect%20x='20'%20y='8'%20width='6'%20height='17'%20rx='1'%20fill='%23c0473f'/%3E%3Crect%20x='20'%20y='11'%20width='6'%20height='1.6'%20fill='%23e9c46a'/%3E%3C/g%3E%3Crect%20x='3'%20y='25'%20width='26'%20height='3.5'%20rx='1'%20fill='%23c8955a'/%3E%3C/svg%3E">
 <script src="../assets/tema.js"></script>
-<script src="textos.js?v=1.15.1"></script>
+<script src="textos.js?v=1.15.2"></script>
 <style>
 @font-face { font-family: Lexend; src: url(../assets/fuentes/lexend-latin.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
 :root {
@@ -198,8 +198,6 @@ button.enlace { border: 0; background: none; padding: 0; font: inherit; color: #
 .chapa svg.i, .copete .b-leyenda svg.i { width: 15px; height: 15px; color: #5a3e0c; }
 .chapa .n { margin-left: 2px; background: #3a2706; color: #f3dd96; text-shadow: none; border-radius: 999px; padding: 0 6px; font-size: 11px; letter-spacing: 0; }
 .chapa:hover, .copete .b-leyenda:hover, .chapa[aria-expanded="true"], .chapa[aria-pressed="true"], .copete .b-leyenda[aria-expanded="true"] { background: linear-gradient(180deg, #fff0b8 0, #e9c86c 45%, #c9a24a 100%); color: #3a2706; }
-.chapa.fav svg.i { fill: #f2c14e; stroke: #5a3d00; stroke-width: 1.6; }
-.chapa.fav[aria-pressed="true"] { box-shadow: inset 0 0 0 2px #7a5200, 0 2px 3px #0005; }
 .copete .b-leyenda { position: static; margin-left: auto; padding: 0 11px; text-transform: none; letter-spacing: .02em; font-size: 12.5px; }
 .copete .leyenda { top: calc(100% + 8px); left: auto; right: 10px; z-index: 45; }
 .mueble:has(.leyenda:not([hidden])) { z-index: 12; }
@@ -842,7 +840,7 @@ mark { background: #ffe08a; color: #2a1d12; border-radius: 2px; padding: 0 1px; 
 <div class="copete copete-expo" id="copete-expo" hidden><div class="chapas" id="chapas-expo" role="toolbar" data-ta="aria-label:barra_label" aria-label="Filtros"></div></div>
 <main class="expositor" id="expositor" hidden data-ta="aria-label:expositor_label" aria-label="Portadas de la biblioteca"></main>
 
-<footer><span data-th="pie">Documentos compartidos en el <a href="https://t.me/ChatGPTedu/21753" target="_blank" rel="noopener">tema Biblioteca digital</a> del grupo <a href="../">ChatGPT-IA-edu</a>. Cada uno conserva su autoría y su licencia; aquí solo se guardan los que la licencia permite.</span> · <a href="../privacidad.html" data-t="privacidad">Privacidad</a> · <a href="https://github.com/ChatGPT-IA-edu/ChatGPT-IA-edu.github.io/blob/main/biblioteca/CHANGELOG.md" target="_blank" rel="noopener"><span data-t="version">Versión</span> 1.15.1</a></footer>
+<footer><span data-th="pie">Documentos compartidos en el <a href="https://t.me/ChatGPTedu/21753" target="_blank" rel="noopener">tema Biblioteca digital</a> del grupo <a href="../">ChatGPT-IA-edu</a>. Cada uno conserva su autoría y su licencia; aquí solo se guardan los que la licencia permite.</span> · <a href="../privacidad.html" data-t="privacidad">Privacidad</a> · <a href="https://github.com/ChatGPT-IA-edu/ChatGPT-IA-edu.github.io/blob/main/biblioteca/CHANGELOG.md" target="_blank" rel="noopener"><span data-t="version">Versión</span> 1.15.2</a></footer>
 
 <div class="nota" id="nota" aria-hidden="true"></div>
 
@@ -1175,15 +1173,13 @@ function tumbado(l) {
   b.addEventListener('mouseleave', () => ocultarNota());
   return b;
 }
-/* Los filtros, como placas de latón en el copete de la estantería (en «Portadas», en una barra encima): favoritos y
-   mis lecturas si hay algo, temas, etiquetas, oficiales, año e idioma. Lo marcado sale debajo de la línea de arriba (ADR 16) */
+/* Los filtros, como placas de latón en el copete de la estantería (en «Portadas», en una barra encima): mis lecturas
+   si hay algo, temas, etiquetas, oficiales, año e idioma. Lo marcado sale debajo de la línea de arriba (ADR 16) */
 function pintarBarra() {
   const chapa = (id, icono, txt, titulo, n, panel) => `<button type="button" class="chapa" id="${id}" aria-haspopup="dialog" aria-expanded="${!$(panel).hidden}" title="${titulo}"><svg class="i" aria-hidden="true"><use href="#i-${icono}"/></svg><span class="ct">${txt}</span>${n ? `<span class="n">${n}</span>` : ''}</button>`;
   const marca = (cls, attr, k, txt, antes = '') => `<button type="button" class="chip marcada ${cls}" ${attr}="${esc(k)}" title="${T('quita', txt)}">${antes}${esc(txt)}<span class="x" aria-hidden="true">×</span></button>`;
-  const nFav = LIBROS.filter(l => esFav(l.id)).length;
   const hayIdiomas = new Set(LIBROS.map(l => l.idioma)).size > 1;
-  const html = (nFav || soloFav ? `<button type="button" class="chapa fav" id="b-fav" aria-pressed="${soloFav}" title="${T('b_fav_t')}">${ESTRELLA}<span class="ct">${T('favoritos')}</span><span class="n">${nFav}</span></button>` : '') +
-    (hayLecturas() || lecturas.size ? chapa('b-lect', 'mias', T('mis_lecturas'), T('b_lect_t'), lecturas.size, '#panel-lect') : '') +
+  const html = (hayLecturas() || lecturas.size ? chapa('b-lect', 'mias', T('mis_lecturas'), T('b_lect_t'), lecturas.size, '#panel-lect') : '') +
     (AULA ? '' : chapa('b-tema', 'estante', T('fila_temas'), T('b_tema_t'), temasSel.size, '#panel-tema')) +
     chapa('b-etiq', 'etiqueta', T('etiquetas'), T('b_etiq_t'), etiquetas.size, '#panel-etiq') +
     chapa('b-proc', 'oficial', T('oficiales'), T('b_proc_t'), procs.size, '#panel-proc') +
@@ -1252,7 +1248,7 @@ function pintarExpositor() {
     const favs = favoritos();
     if (favs.length) {
       const ver = favs.length > tope ? favs.slice(0, tope - 1) : favs;
-      const mas = ver.length < favs.length ? `<button type="button" class="ver-mas" data-fav="1" style="--c:#c9a64a"><b>+${favs.length - ver.length}</b>${T('ver_fav', favs.length)}</button>` : '';
+      const mas = `<button type="button" class="ver-mas" data-fav="1" style="--c:#c9a64a"><b>${ver.length < favs.length ? '+' + (favs.length - ver.length) : '★'}</b>${T('ver_fav', favs.length)}</button>`;
       html += `<section class="seccion"><h2 style="--c:#c9a64a">${T('t_fav')}<small>${T('n_docs', favs.length)}${T('fav_extra')}</small></h2><div class="rejilla">${ver.map(l => tarjeta(l)).join('')}${mas}</div></section>`;
     }
     html += seccion(T('recien'), '#1f7a4d', LIBROS.filter(esNuevo).sort((a, b) => b.llegada.localeCompare(a.llegada)), T('este_mes'));
@@ -1261,7 +1257,6 @@ function pintarExpositor() {
   ex.innerHTML = html;
 }
 function clicBarra(e) {
-  if (e.target.closest('#b-fav')) { soloFav = !soloFav; cambiaronEtiquetas(); return; }
   if (e.target.closest('#b-etiq')) { $('#panel-etiq').hidden ? abrirEtiquetas() : cerrarEtiquetas(); return; }
   if (e.target.closest('#b-proc')) { $('#panel-proc').hidden ? abrirProc() : cerrarProc(); return; }
   if (e.target.closest('#b-lect')) { $('#panel-lect').hidden ? abrirLect() : cerrarLect(); return; }

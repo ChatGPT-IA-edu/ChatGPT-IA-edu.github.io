@@ -21,9 +21,10 @@ pasarlo a otra persona es el propio enlace.
   en la mesa y el carro, cada libro está en un solo sitio: uno empezado sigue en la mesa.
 - **Se ve también la estrella**: en el lomo, debajo del idioma (el título se acorta para dejarle sitio); en la
   portada, en la esquina de arriba; en la mesa, delante del título. La leyenda la explica cuando hay alguna.
-- **Un filtro «Favoritos»**, el primero de la barra y solo cuando hay alguno, con el número; se combina con los
-  demás filtros y con la búsqueda. En las portadas, sin filtrar, una sección «Tus favoritos» detrás de «Seguir
-  leyendo». Con el filtro, los documentos van en el orden en que se marcaron.
+- **Un filtro «Favoritos»**, solo cuando hay alguno; se combina con los demás filtros y con la búsqueda. Se pone
+  con la placa del primer estante, «Tus favoritos» (desde la 1.15.2 ya no tiene placa entre los filtros, ADR 16).
+  En las portadas, sin filtrar, una sección «Tus favoritos» detrás de «Seguir leyendo», con la tarjeta «Ver tus N
+  favoritos» que pone el filtro. Con el filtro, los documentos van en el orden en que se marcaron.
 - **Compartir la selección.** Con el filtro puesto, una franja dice cuántos son y ofrece «Copiar el enlace»
   (`?sel=12,34,56`, los números de los documentos en su orden), «Copiar la lista» (título, autoría, año y enlace
   de cada uno, más el de toda la selección, para pegar en un correo, un mensaje o un aula), «Enviar…» donde el
