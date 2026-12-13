@@ -28,8 +28,9 @@ copete, que integran los filtros en la sala sin quitarle sitio a la estantería.
 - **Lo marcado sale debajo de la línea de arriba**, cada cosa con su ×, en lugar de al lado de cada botón.
 - **Sin la frase de ayuda** («Pulsa un libro para abrir su ficha…»): la línea de arriba solo aparece cuando hay
   algo que decir (lo que se busca o se filtra, o por dónde ibas).
-- **En el móvil, la estantería va primero**, con sus placas arriba, y la mesa de «Leyendo» y el carrito de
-  «Recién llegados» pasan debajo; si no, los filtros quedarían a media página.
+- **En el móvil, primero el carrito de «Recién llegados»**, después la estantería con sus placas y al final la
+  mesa de «Leyendo». En la 1.15.0 la estantería iba primero, para tener los filtros arriba; Juanjo prefirió que
+  las novedades se vean antes (1.15.1).
 - En un aula del campus (ADR 10) no hay placa de temas.
 
 ## Consecuencias

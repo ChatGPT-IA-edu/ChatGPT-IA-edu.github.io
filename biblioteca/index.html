@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="Sala de lectura">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='7'%20fill='%234a2f1b'/%3E%3Crect%20x='5'%20y='7'%20width='6'%20height='18'%20rx='1'%20fill='%232f8f74'/%3E%3Crect%20x='5'%20y='10'%20width='6'%20height='1.6'%20fill='%23e9c46a'/%3E%3Crect%20x='12'%20y='5'%20width='7'%20height='20'%20rx='1'%20fill='%234a74c9'/%3E%3Crect%20x='12'%20y='8'%20width='7'%20height='1.6'%20fill='%23e9c46a'/%3E%3Cg%20transform='rotate%2814%2023%2025%29'%3E%3Crect%20x='20'%20y='8'%20width='6'%20height='17'%20rx='1'%20fill='%23c0473f'/%3E%3Crect%20x='20'%20y='11'%20width='6'%20height='1.6'%20fill='%23e9c46a'/%3E%3C/g%3E%3Crect%20x='3'%20y='25'%20width='26'%20height='3.5'%20rx='1'%20fill='%23c8955a'/%3E%3C/svg%3E">
 <script src="../assets/tema.js"></script>
-<script src="textos.js?v=1.15.0"></script>
+<script src="textos.js?v=1.15.1"></script>
 <style>
 @font-face { font-family: Lexend; src: url(../assets/fuentes/lexend-latin.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
 :root {
@@ -618,8 +618,8 @@ mark { background: #ffe08a; color: #2a1d12; border-radius: 2px; padding: 0 1px; 
   .chip { font-size: 12.5px; padding: 3px 10px 3px 8px; }
   #btn-tema { margin-left: auto; }
   .sala { flex-direction: column; align-items: stretch; gap: 14px; padding: 24px 10px 16px; overflow: visible; background: var(--pared); }
-  .mesita { order: 2; position: relative; margin: 0; } .mesita .patas i { height: 26px; } .mesita .cartel { margin: 0 0 12px; }
-  .montones { max-width: 100%; padding: 0 4px; gap: 0 6px; } .tumbado { width: min(var(--lw), calc(50vw - 26px)); margin-left: 0; font-size: 11px; padding: 0 6px 0 8px; gap: 5px; } .abierto-mesa { width: min(214px, calc(50vw - 30px)); margin: 0 2px 5px; } .carrito { order: 3; } .mueble { order: 1; }
+  .mesita { order: 3; position: relative; margin: 0; } .mesita .patas i { height: 26px; } .mesita .cartel { margin: 0 0 12px; }
+  .montones { max-width: 100%; padding: 0 4px; gap: 0 6px; } .tumbado { width: min(var(--lw), calc(50vw - 26px)); margin-left: 0; font-size: 11px; padding: 0 6px 0 8px; gap: 5px; } .abierto-mesa { width: min(214px, calc(50vw - 30px)); margin: 0 2px 5px; } .carrito { order: 1; } .mueble { order: 2; }
   .copete { margin: -10px -10px 10px; padding: 8px 10px; }
   .chapa { text-transform: none; letter-spacing: .01em; font-size: 13px; padding: 0 9px 0 11px; }
   .chapa::before { display: none; }
@@ -842,7 +842,7 @@ mark { background: #ffe08a; color: #2a1d12; border-radius: 2px; padding: 0 1px; 
 <div class="copete copete-expo" id="copete-expo" hidden><div class="chapas" id="chapas-expo" role="toolbar" data-ta="aria-label:barra_label" aria-label="Filtros"></div></div>
 <main class="expositor" id="expositor" hidden data-ta="aria-label:expositor_label" aria-label="Portadas de la biblioteca"></main>
 
-<footer><span data-th="pie">Documentos compartidos en el <a href="https://t.me/ChatGPTedu/21753" target="_blank" rel="noopener">tema Biblioteca digital</a> del grupo <a href="../">ChatGPT-IA-edu</a>. Cada uno conserva su autoría y su licencia; aquí solo se guardan los que la licencia permite.</span> · <a href="../privacidad.html" data-t="privacidad">Privacidad</a> · <a href="https://github.com/ChatGPT-IA-edu/ChatGPT-IA-edu.github.io/blob/main/biblioteca/CHANGELOG.md" target="_blank" rel="noopener"><span data-t="version">Versión</span> 1.15.0</a></footer>
+<footer><span data-th="pie">Documentos compartidos en el <a href="https://t.me/ChatGPTedu/21753" target="_blank" rel="noopener">tema Biblioteca digital</a> del grupo <a href="../">ChatGPT-IA-edu</a>. Cada uno conserva su autoría y su licencia; aquí solo se guardan los que la licencia permite.</span> · <a href="../privacidad.html" data-t="privacidad">Privacidad</a> · <a href="https://github.com/ChatGPT-IA-edu/ChatGPT-IA-edu.github.io/blob/main/biblioteca/CHANGELOG.md" target="_blank" rel="noopener"><span data-t="version">Versión</span> 1.15.1</a></footer>
 
 <div class="nota" id="nota" aria-hidden="true"></div>
 

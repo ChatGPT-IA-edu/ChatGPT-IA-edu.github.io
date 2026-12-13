@@ -1,5 +1,9 @@
 # Notas de versión
 
+## 1.15.1 · diciembre de 2026
+
+- En el móvil, «Recién llegados» vuelve a salir primero, encima de la estantería; «Leyendo», debajo.
+
 ## 1.15.0 · diciembre de 2026
 
 - Los filtros pasan a la estantería: son placas de latón en la tabla de arriba del mueble (Temas, Etiquetas,
