@@ -1,5 +1,39 @@
 [
  {
+  "id": 55623,
+  "titulo": "Marco de Competencias Profesionales Docentes",
+  "corto": "Marco de Competencias Docentes",
+  "autor": "Ministerio de Educación, Formación Profesional y Deportes y Administraciones educativas de las comunidades autónomas",
+  "firma": "Ministerio de Educación y CCAA",
+  "anyo": null,
+  "llegada": "2026-12-14",
+  "paginas": 176,
+  "idioma": "es",
+  "tema": "marcos",
+  "proc": [
+   "estado"
+  ],
+  "abierta": true,
+  "licencia": "CC BY-NC-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "resumen": "Define qué debe saber y saber hacer el profesorado de todas las etapas, desde la formación inicial hasta la experiencia avanzada. Organiza doce competencias en áreas y cuatro niveles de progresión, con descriptores e indicadores observables. Sirve para planificar la formación, la evaluación y el desarrollo profesional docente, y para reflexionar sobre la propia práctica.",
+  "claves": [
+   "Profesorado",
+   "Formación del profesorado",
+   "Marcos de competencias",
+   "Competencia digital docente",
+   "Evaluación",
+   "Administraciones educativas"
+  ],
+  "cita": "Ministerio de Educación, Formación Profesional y Deportes y Administraciones educativas de las comunidades autónomas. (s. f.). Marco de Competencias Profesionales Docentes. https://intef.es/wp-content/uploads/2026/12/MarcoCompetenciaProfesionalDocente.pdf",
+  "url": "https://intef.es/wp-content/uploads/2026/12/MarcoCompetenciaProfesionalDocente.pdf",
+  "telegram": "https://t.me/ChatGPTedu/21753/55623",
+  "pdf": "../biblioteca-pdf/55623.pdf",
+  "proporcion": 1.413,
+  "mb": 1.5,
+  "audio": false
+ },
+ {
   "id": 55500,
   "titulo": "Orientaciones para la integración de la inteligencia artificial en los centros educativos",
   "corto": "Orientaciones IA en centros educativos",

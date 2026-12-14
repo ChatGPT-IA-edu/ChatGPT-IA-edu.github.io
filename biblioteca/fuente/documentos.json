@@ -1,5 +1,38 @@
 [
  {
+  "id": 55623,
+  "llegada": "2026-12-14",
+  "archivo": "MarcoCompetenciaProfesionalDocente.pdf",
+  "mb": 1.6,
+  "titulo": "Marco de Competencias Profesionales Docentes",
+  "corto": "Marco de Competencias Docentes",
+  "autor": "Ministerio de Educación, Formación Profesional y Deportes y Administraciones educativas de las comunidades autónomas",
+  "firma": "Ministerio de Educación y CCAA",
+  "anyo": null,
+  "idioma": "es",
+  "resumen": "Define qué debe saber y saber hacer el profesorado de todas las etapas, desde la formación inicial hasta la experiencia avanzada. Organiza doce competencias en áreas y cuatro niveles de progresión, con descriptores e indicadores observables. Sirve para planificar la formación, la evaluación y el desarrollo profesional docente, y para reflexionar sobre la propia práctica.",
+  "claves": [
+   "Profesorado",
+   "Formación del profesorado",
+   "Marcos de competencias",
+   "Competencia digital docente",
+   "Evaluación",
+   "Administraciones educativas"
+  ],
+  "tema": "marcos",
+  "procedencia": [
+   "estado"
+  ],
+  "url_oficial": "https://intef.es/wp-content/uploads/2026/12/MarcoCompetenciaProfesionalDocente.pdf",
+  "licencia": "CC BY-NC-SA 4.0",
+  "veredicto": "guardar",
+  "evidencia": "Licencia Internacional Creative Commons Attribution-NonCommercialShareAlike 4.0 (CC BY-NC-SA 4.0)",
+  "donde": "ficha del grupo",
+  "confianza": "media",
+  "nota": "Ficha hecha por el bot a partir de la del grupo.",
+  "almacen": "biblioteca-pdf"
+ },
+ {
   "id": 55500,
   "llegada": "2026-12-12",
   "archivo": "Orientaciones_para_la_integracion_de_la_inteligenc-1.pdf",
