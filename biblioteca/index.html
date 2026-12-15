@@ -590,6 +590,22 @@ mark { background: #ffe08a; color: #2a1d12; border-radius: 2px; padding: 0 1px; 
 .mini:hover .hojita { box-shadow: 0 0 0 2px #c9a64a, 0 4px 10px #0003; }
 .mini.aqui .hojita { box-shadow: 0 0 0 3px #1f7a4d; }
 .mini.aqui { color: #1f7a4d; font-weight: 700; }
+/* Con la página oscura, el índice y las miniaturas también */
+.lector.papel-oscuro .ind-panel { background: #211810; color: #f3ead6; color-scheme: dark; }
+.lector.papel-oscuro .ind-pestanas { border-bottom-color: #4a3726; }
+.lector.papel-oscuro .ind-pestanas [role="tab"] { color: #c4b49c; }
+.lector.papel-oscuro .ind-pestanas [role="tab"][aria-selected="true"] { color: #f3ead6; border-bottom-color: #5cc48f; }
+.lector.papel-oscuro .ind-pestanas .btn-icono { color: #f3ead6; }
+.lector.papel-oscuro .ind-cuerpo .entrada { color: #f3ead6; }
+.lector.papel-oscuro .ind-cuerpo .entrada:hover { background: #3a2a1b; }
+.lector.papel-oscuro .ind-cuerpo .entrada.n3 { color: #dccdb5; }
+.lector.papel-oscuro .ind-cuerpo .entrada .p { color: #b9a78e; }
+.lector.papel-oscuro .ind-cuerpo .entrada.aqui { background: #1d3a2b; box-shadow: inset 3px 0 0 #5cc48f; }
+.lector.papel-oscuro .ind-cuerpo .sin { background: #3a2a1b; }
+.lector.papel-oscuro .mini { color: #c4b49c; }
+.lector.papel-oscuro .mini .hojita { box-shadow: 0 2px 6px #0008, 0 0 0 1px #ffffff1f; }
+.lector.papel-oscuro .mini.aqui { color: #5cc48f; }
+.lector.papel-oscuro .mini.aqui .hojita { box-shadow: 0 0 0 3px #5cc48f; }
 @media (max-width: 820px) { #b-indice span { display: none; } #b-indice { padding: 0 8px; } }
 
 /* Aviso pequeño */
@@ -843,7 +859,7 @@ mark { background: #ffe08a; color: #2a1d12; border-radius: 2px; padding: 0 1px; 
 <div class="copete copete-expo" id="copete-expo" hidden><div class="chapas" id="chapas-expo" role="toolbar" data-ta="aria-label:barra_label" aria-label="Filtros"></div></div>
 <main class="expositor" id="expositor" hidden data-ta="aria-label:expositor_label" aria-label="Portadas de la biblioteca"></main>
 
-<footer><span data-th="pie">Documentos compartidos en el <a href="https://t.me/ChatGPTedu/21753" target="_blank" rel="noopener">tema Biblioteca digital</a> del grupo <a href="../">ChatGPT-IA-edu</a>. Cada uno conserva su autoría y su licencia; aquí solo se guardan los que la licencia permite.</span> · <a href="../privacidad.html" data-t="privacidad">Privacidad</a> · <a href="https://github.com/ChatGPT-IA-edu/ChatGPT-IA-edu.github.io/blob/main/biblioteca/CHANGELOG.md" target="_blank" rel="noopener"><span data-t="version">Versión</span> 1.15.3</a></footer>
+<footer><span data-th="pie">Documentos compartidos en el <a href="https://t.me/ChatGPTedu/21753" target="_blank" rel="noopener">tema Biblioteca digital</a> del grupo <a href="../">ChatGPT-IA-edu</a>. Cada uno conserva su autoría y su licencia; aquí solo se guardan los que la licencia permite.</span> · <a href="../privacidad.html" data-t="privacidad">Privacidad</a> · <a href="https://github.com/ChatGPT-IA-edu/ChatGPT-IA-edu.github.io/blob/main/biblioteca/CHANGELOG.md" target="_blank" rel="noopener"><span data-t="version">Versión</span> 1.15.4</a></footer>
 
 <div class="nota" id="nota" aria-hidden="true"></div>
 

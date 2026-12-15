@@ -1,5 +1,10 @@
 # Notas de versión
 
+## 1.15.4 · diciembre de 2026
+
+- Con la página oscura, el panel del índice y el de las miniaturas también van oscuros; antes se quedaban en
+  blanco.
+
 ## 1.15.3 · diciembre de 2026
 
 - «Cómo se lee» queda solo con su icono ⓘ, también en el ordenador, para que quepa en la misma línea que los
