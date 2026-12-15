@@ -1,5 +1,10 @@
 # Notas de versión
 
+## 1.15.5 · diciembre de 2026
+
+- Con la página oscura, la cara en blanco del libro abierto (la que queda junto a la portada o la última página)
+  también va oscura.
+
 ## 1.15.4 · diciembre de 2026
 
 - Con la página oscura, el panel del índice y el de las miniaturas también van oscuros; antes se quedaban en

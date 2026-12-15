@@ -32,6 +32,8 @@ hacer con sus imágenes.
   lectura continua, el paso de página y las miniaturas.
 - El panel del índice («Índice» y «Páginas») va con la página: oscuro con la
   oscura y claro con la clara (desde la 1.15.4; antes quedaba siempre claro).
+- La cara sin página del libro abierto (junto a la portada o la última) también
+  se oscurece (desde la 1.15.5).
 - El resaltado de la búsqueda pasa a mezclarse en «screen» con la página
   oscura, para que siga viéndose.
 

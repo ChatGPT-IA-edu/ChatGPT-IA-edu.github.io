@@ -489,7 +489,7 @@ mark { background: #ffe08a; color: #2a1d12; border-radius: 2px; padding: 0 1px; 
 /* Página oscura, como en PageKeeper: un PDF ya viene dibujado, así que se invierte la página entera con un
    filtro, y una copia sin filtro de sus ilustraciones, encima, les devuelve su color (ADR 8) */
 .lector.papel-oscuro :is(.cara, .hojilla, .hojita) canvas:not(.capa-img) { filter: invert(.93) hue-rotate(180deg); }
-.lector.papel-oscuro .cara:not(.vacia), .lector.papel-oscuro .hojilla > div, .lector.papel-oscuro .hojita { background: #121212; }
+.lector.papel-oscuro .hoja, .lector.papel-oscuro .cara:not(.vacia), .lector.papel-oscuro .hojilla > div, .lector.papel-oscuro .hojita { background: #121212; }
 .lector.papel-oscuro .marca { mix-blend-mode: screen; background: #ffd34d55; }
 .lector canvas.capa-img { position: absolute !important; top: 0; left: 0; z-index: 2 !important; pointer-events: none; }
 .lector:not(.papel-oscuro) .capa-img, .lector:not(.img-color) .capa-img { display: none !important; }
@@ -859,7 +859,7 @@ mark { background: #ffe08a; color: #2a1d12; border-radius: 2px; padding: 0 1px; 
 <div class="copete copete-expo" id="copete-expo" hidden><div class="chapas" id="chapas-expo" role="toolbar" data-ta="aria-label:barra_label" aria-label="Filtros"></div></div>
 <main class="expositor" id="expositor" hidden data-ta="aria-label:expositor_label" aria-label="Portadas de la biblioteca"></main>
 
-<footer><span data-th="pie">Documentos compartidos en el <a href="https://t.me/ChatGPTedu/21753" target="_blank" rel="noopener">tema Biblioteca digital</a> del grupo <a href="../">ChatGPT-IA-edu</a>. Cada uno conserva su autoría y su licencia; aquí solo se guardan los que la licencia permite.</span> · <a href="../privacidad.html" data-t="privacidad">Privacidad</a> · <a href="https://github.com/ChatGPT-IA-edu/ChatGPT-IA-edu.github.io/blob/main/biblioteca/CHANGELOG.md" target="_blank" rel="noopener"><span data-t="version">Versión</span> 1.15.4</a></footer>
+<footer><span data-th="pie">Documentos compartidos en el <a href="https://t.me/ChatGPTedu/21753" target="_blank" rel="noopener">tema Biblioteca digital</a> del grupo <a href="../">ChatGPT-IA-edu</a>. Cada uno conserva su autoría y su licencia; aquí solo se guardan los que la licencia permite.</span> · <a href="../privacidad.html" data-t="privacidad">Privacidad</a> · <a href="https://github.com/ChatGPT-IA-edu/ChatGPT-IA-edu.github.io/blob/main/biblioteca/CHANGELOG.md" target="_blank" rel="noopener"><span data-t="version">Versión</span> 1.15.5</a></footer>
 
 <div class="nota" id="nota" aria-hidden="true"></div>
 
