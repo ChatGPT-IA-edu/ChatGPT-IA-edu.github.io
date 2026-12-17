@@ -1,5 +1,39 @@
 [
  {
+  "id": 55919,
+  "llegada": "2026-12-17",
+  "archivo": "inteligencia_artificial_aplicada_a_la_investigacion_cientifica_herramientas.pdf",
+  "mb": 1.6,
+  "titulo": "Inteligencia artificial aplicada a la investigación científica: herramientas, ética y nuevas formas de producir conocimiento",
+  "corto": "IA aplicada a la investigación",
+  "autor": "Alarcón Anco, Ronald Jesús; Gallegos Ruiz Conejo, Ada Lucía",
+  "firma": "Alarcón Anco et al.",
+  "anyo": 2026,
+  "idioma": "es",
+  "resumen": "Libro que acompaña a estudiantes de posgrado, docentes y equipos de investigación en el uso riguroso de herramientas de IA, desde el planteamiento del problema y la revisión de literatura hasta el análisis de datos y la comunicación de resultados. Mediante un caso didáctico simulado, enseña qué delegar en la IA, qué comprobar y cómo registrar, declarar y justificar su uso con criterios éticos.",
+  "claves": [
+   "Educación infantil",
+   "Educación secundaria",
+   "Universidad",
+   "Profesorado",
+   "IA generativa",
+   "Herramientas de IA",
+   "Integridad académica"
+  ],
+  "tema": "universidad",
+  "procedencia": [
+   "internacional"
+  ],
+  "url_oficial": "https://doi.org/10.63618/omeditorial/l43",
+  "licencia": "CC BY-NC-SA 4.0",
+  "veredicto": "guardar",
+  "evidencia": "Creative Commons Reconocimiento-NoComercial-CompartirIgual 4.0 Internacional (CC BY-NC-SA 4.0)",
+  "donde": "ficha del grupo",
+  "confianza": "media",
+  "nota": "Ficha hecha por el bot a partir de la del grupo.",
+  "almacen": "biblioteca-pdf"
+ },
+ {
   "id": 55623,
   "llegada": "2026-12-14",
   "archivo": "MarcoCompetenciaProfesionalDocente.pdf",

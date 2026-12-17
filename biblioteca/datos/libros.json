@@ -1,5 +1,40 @@
 [
  {
+  "id": 55919,
+  "titulo": "Inteligencia artificial aplicada a la investigación científica: herramientas, ética y nuevas formas de producir conocimiento",
+  "corto": "IA aplicada a la investigación",
+  "autor": "Alarcón Anco, Ronald Jesús; Gallegos Ruiz Conejo, Ada Lucía",
+  "firma": "Alarcón Anco et al.",
+  "anyo": 2026,
+  "llegada": "2026-12-17",
+  "paginas": 131,
+  "idioma": "es",
+  "tema": "universidad",
+  "proc": [
+   "internacional"
+  ],
+  "abierta": true,
+  "licencia": "CC BY-NC-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "resumen": "Libro que acompaña a estudiantes de posgrado, docentes y equipos de investigación en el uso riguroso de herramientas de IA, desde el planteamiento del problema y la revisión de literatura hasta el análisis de datos y la comunicación de resultados. Mediante un caso didáctico simulado, enseña qué delegar en la IA, qué comprobar y cómo registrar, declarar y justificar su uso con criterios éticos.",
+  "claves": [
+   "Educación infantil",
+   "Educación secundaria",
+   "Universidad",
+   "Profesorado",
+   "IA generativa",
+   "Herramientas de IA",
+   "Integridad académica"
+  ],
+  "cita": "Alarcón Anco, Ronald Jesús; Gallegos Ruiz Conejo, Ada Lucía. (2026). Inteligencia artificial aplicada a la investigación científica: herramientas, ética y nuevas formas de producir conocimiento. https://doi.org/10.63618/omeditorial/l43",
+  "url": "https://doi.org/10.63618/omeditorial/l43",
+  "telegram": "https://t.me/ChatGPTedu/21753/55919",
+  "pdf": "../biblioteca-pdf/55919.pdf",
+  "proporcion": 1.413,
+  "mb": 1.5,
+  "audio": false
+ },
+ {
   "id": 55623,
   "titulo": "Marco de Competencias Profesionales Docentes",
   "corto": "Marco de Competencias Docentes",
