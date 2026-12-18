@@ -24,7 +24,17 @@ hacer con sus imágenes.
   La casilla les devuelve su color: al dibujar cada página se buscan en su
   lista de operaciones las zonas donde pinta imágenes y se copian sin filtro
   en una capa encima. Una imagen casi a toda plana (más del 70 % de la página,
-  o el 85 % entre todas) es un escaneo y se invierte con lo demás. El código
+  o el 85 % entre todas) puede ser un escaneo, que se invierte con lo demás, o
+  una ilustración a sangre, como muchas portadas, que conserva su color (desde
+  la 1.15.6; antes todas se tomaban por escaneos). Se distinguen por lo que se
+  ve: se cuenta qué parte de la página es papel (píxeles claros y sin color) y,
+  si hace falta, cuánto texto lleva. Es ilustración si el papel no llega al
+  60 %, o si no llega al 85 % y la página tiene menos de 300 letras; si no, se
+  invierte. Los cortes salen de las 166 páginas de la Sala con una imagen a
+  toda plana: las portadas ilustradas y las páginas oscuras quedan por debajo
+  del 60 % o casi sin texto, y las de texto sobre un fondo de imagen, entre el
+  60 y el 85 % pero con cientos de letras. Es una regla aproximada: una
+  contraportada clara con mucho texto puede quedar en su color. El código
   viene de PageKeeper (`js/lector.js` e `imagenes-pdf.js`, del mismo autor,
   licencia MIT).
 - La capa se hace siempre al dibujar y se enseña o se oculta con una clase:

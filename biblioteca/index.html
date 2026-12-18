@@ -859,7 +859,7 @@ mark { background: #ffe08a; color: #2a1d12; border-radius: 2px; padding: 0 1px; 
 <div class="copete copete-expo" id="copete-expo" hidden><div class="chapas" id="chapas-expo" role="toolbar" data-ta="aria-label:barra_label" aria-label="Filtros"></div></div>
 <main class="expositor" id="expositor" hidden data-ta="aria-label:expositor_label" aria-label="Portadas de la biblioteca"></main>
 
-<footer><span data-th="pie">Documentos compartidos en el <a href="https://t.me/ChatGPTedu/21753" target="_blank" rel="noopener">tema Biblioteca digital</a> del grupo <a href="../">ChatGPT-IA-edu</a>. Cada uno conserva su autoría y su licencia; aquí solo se guardan los que la licencia permite.</span> · <a href="../privacidad.html" data-t="privacidad">Privacidad</a> · <a href="https://github.com/ChatGPT-IA-edu/ChatGPT-IA-edu.github.io/blob/main/biblioteca/CHANGELOG.md" target="_blank" rel="noopener"><span data-t="version">Versión</span> 1.15.5</a></footer>
+<footer><span data-th="pie">Documentos compartidos en el <a href="https://t.me/ChatGPTedu/21753" target="_blank" rel="noopener">tema Biblioteca digital</a> del grupo <a href="../">ChatGPT-IA-edu</a>. Cada uno conserva su autoría y su licencia; aquí solo se guardan los que la licencia permite.</span> · <a href="../privacidad.html" data-t="privacidad">Privacidad</a> · <a href="https://github.com/ChatGPT-IA-edu/ChatGPT-IA-edu.github.io/blob/main/biblioteca/CHANGELOG.md" target="_blank" rel="noopener"><span data-t="version">Versión</span> 1.15.6</a></footer>
 
 <div class="nota" id="nota" aria-hidden="true"></div>
 
@@ -2007,7 +2007,7 @@ async function lienzo(n, w, h) {
     const vp = pag.getViewport({ scale: esc * Math.min(2, devicePixelRatio || 1) });
     const c = document.createElement('canvas'); c.width = Math.floor(vp.width); c.height = Math.floor(vp.height);
     await pag.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
-    try { c.regiones = await regionesDeImagen(pag, vp, c.width, c.height); } catch (e) { c.regiones = []; }
+    try { c.regiones = await regionesDeImagen(pag, vp, c); } catch (e) { c.regiones = []; }
     return c;
   })();
   CACHE.set(clave, prom);
@@ -2032,7 +2032,7 @@ function copia(c) {
    mismo autor, licencia MIT): cada imagen se pinta sobre el cuadrado unidad, así que su sitio sale de la matriz
    acumulada en ese punto de la lista de operaciones. */
 const componerMatriz = (a, b) => [a[0] * b[0] + a[2] * b[1], a[1] * b[0] + a[3] * b[1], a[0] * b[2] + a[2] * b[3], a[1] * b[2] + a[3] * b[3], a[0] * b[4] + a[2] * b[5] + a[4], a[1] * b[4] + a[3] * b[5] + a[5]];
-async function regionesDeImagen(pag, vp, ancho, alto) {
+async function regionesDeImagen(pag, vp, c) {
   const { OPS } = pdfjs, lista = await pag.getOperatorList(), pila = [], regiones = [];
   const pinta = new Set([OPS.paintImageXObject, OPS.paintJpegXObject, OPS.paintInlineImageXObject, OPS.paintImageMaskXObject].filter(v => v != null));
   let m = vp.transform;
@@ -2047,10 +2047,34 @@ async function regionesDeImagen(pag, vp, ancho, alto) {
       if (w >= 4 && h >= 4) regiones.push({ x, y, ancho: w, alto: h });   // las de un píxel son rellenos o filetes
     }
   }
-  // Una imagen casi a toda plana es la página escaneada, no una ilustración: esa se invierte con lo demás
-  const area = r => r.ancho * r.alto, pagina = ancho * alto;
+  // Una imagen casi a toda plana (o varias en bandas que la cubren) puede ser la página escaneada, que se invierte
+  // con lo demás, o una ilustración a sangre, como muchas portadas, que conserva su color
+  const area = r => r.ancho * r.alto, pagina = c.width * c.height;
   const ilus = regiones.filter(r => area(r) < pagina * .7);
-  return ilus.reduce((s, r) => s + area(r), 0) >= pagina * .85 ? [] : ilus;
+  const plana = ilus.length < regiones.length || ilus.reduce((s, r) => s + area(r), 0) >= pagina * .85;
+  if (!plana) return ilus;
+  if (await esIlustracion(pag, c)) return regiones;
+  return ilus.length < regiones.length ? ilus : [];
+}
+/* Si la imagen que cubre la página es una ilustración o el papel. Un escaneo es casi todo papel: claro y sin color.
+   Una ilustración tiene poco (menos del 60 %) o, si tiene más, apenas lleva texto encima: una página de lectura con
+   un fondo de imagen tiene cientos de letras y se invierte como las demás. Medido con las 166 páginas de la Sala con
+   una imagen a toda plana (ADR 8). */
+async function esIlustracion(pag, c) {
+  const k = document.createElement('canvas'), an = 48, al = Math.max(1, Math.round(48 * c.height / c.width));
+  k.width = an; k.height = al;
+  const x = k.getContext('2d', { willReadFrequently: true }); x.drawImage(c, 0, 0, an, al);
+  const d = x.getImageData(0, 0, an, al).data;
+  let claro = 0;
+  for (let i = 0; i < d.length; i += 4) {
+    const r = d[i], g = d[i + 1], b = d[i + 2];
+    if (.2126 * r + .7152 * g + .0722 * b > 170 && Math.max(r, g, b) - Math.min(r, g, b) < 40) claro++;
+  }
+  const papel = claro / (an * al);
+  if (papel < .6) return true;
+  if (papel >= .85) return false;
+  const letras = (await pag.getTextContent()).items.reduce((s, it) => s + (it.str || '').replace(/\s/g, '').length, 0);
+  return letras < 300;
 }
 // Resalta en la página los renglones con lo buscado: la frase entera si cabe en uno; si no, su palabra más larga
 async function marcar(cara, n, w) {

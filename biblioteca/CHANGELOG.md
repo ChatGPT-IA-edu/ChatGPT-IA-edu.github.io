@@ -1,5 +1,11 @@
 # Notas de versión
 
+## 1.15.6 · diciembre de 2026
+
+- Con la página oscura e «Imágenes en su color», una ilustración que ocupa toda la página, como muchas portadas,
+  ya conserva su color; antes se tomaba por una página escaneada y salía en negativo. Las páginas escaneadas y las
+  de texto con un fondo de imagen se siguen invirtiendo.
+
 ## 1.15.5 · diciembre de 2026
 
 - Con la página oscura, la cara en blanco del libro abierto (la que queda junto a la portada o la última página)
