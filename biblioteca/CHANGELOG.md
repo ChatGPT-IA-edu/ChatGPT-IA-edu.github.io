@@ -1,5 +1,9 @@
 # Notas de versión
 
+## 1.18.3 · diciembre de 2026
+
+- Lector 1.3.3: en el móvil vuelven los botones de quitar y poner tamaño.
+
 ## 1.18.2 · diciembre de 2026
 
 - Lector 1.3.2: al subir el tamaño de un EPUB se ensancha también la hoja, pasa a una sola página cuando dos quedarían estrechas y las palabras se parten con guion.
