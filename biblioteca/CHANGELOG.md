@@ -1,5 +1,12 @@
 # Notas de versión
 
+## 1.17.0 · diciembre de 2026
+
+- El lector tiene un botón de información (i): título entero, autoría, fecha, formato, páginas, tamaño, idioma y
+  licencia. En el móvil, «Descargar» está ahí.
+- Un documento que esté en PDF y en EPUB tendrá una sola ficha, con un botón para leer cada uno. Las páginas son las
+  mismas en los dos, así que se puede empezar en uno y seguir en el otro (ADR 18).
+
 ## 1.16.0 · diciembre de 2026
 
 - La Sala puede tener también libros EPUB: se leen en el mismo lector, con índice, búsqueda, tamaño de letra y página

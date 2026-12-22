@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="Sala de lectura">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='7'%20fill='%234a2f1b'/%3E%3Crect%20x='5'%20y='7'%20width='6'%20height='18'%20rx='1'%20fill='%232f8f74'/%3E%3Crect%20x='5'%20y='10'%20width='6'%20height='1.6'%20fill='%23e9c46a'/%3E%3Crect%20x='12'%20y='5'%20width='7'%20height='20'%20rx='1'%20fill='%234a74c9'/%3E%3Crect%20x='12'%20y='8'%20width='7'%20height='1.6'%20fill='%23e9c46a'/%3E%3Cg%20transform='rotate%2814%2023%2025%29'%3E%3Crect%20x='20'%20y='8'%20width='6'%20height='17'%20rx='1'%20fill='%23c0473f'/%3E%3Crect%20x='20'%20y='11'%20width='6'%20height='1.6'%20fill='%23e9c46a'/%3E%3C/g%3E%3Crect%20x='3'%20y='25'%20width='26'%20height='3.5'%20rx='1'%20fill='%23c8955a'/%3E%3C/svg%3E">
 <script src="../assets/tema.js"></script>
-<script src="textos.js?v=1.16.0"></script>
+<script src="textos.js?v=1.17.0"></script>
 <style>
 @font-face { font-family: Lexend; src: url(../assets/fuentes/lexend-latin.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
 :root {
@@ -533,6 +533,8 @@ mark { background: #ffe08a; color: #2a1d12; border-radius: 2px; padding: 0 1px; 
   .acciones .btn { min-width: 0; justify-content: center; padding: 0 8px; font-size: 13px; gap: 5px; white-space: nowrap; }
   /* El botón de leer ya está, grande, sobre la portada: aquí sobraría y quitaría sitio al resumen */
   .acciones .btn.principal { display: none; }
+  .acciones:has(#b-leer-epub) .btn.principal { display: flex; }   /* con dos formatos hay que elegir; se descargan desde la información del lector */
+  .acciones:has(#b-leer-epub) :is(#b-bajar, #b-bajar-epub) { display: none; }
   .acciones .btn .peso, .acciones .btn .ancho { display: none; }
   .acciones .btn svg.i { width: 16px; height: 16px; flex: none; }
   .acciones .menu-compartir { grid-column: 1 / -1; }
@@ -717,7 +719,7 @@ mark { background: #ffe08a; color: #2a1d12; border-radius: 2px; padding: 0 1px; 
 <div class="copete copete-expo" id="copete-expo" hidden><div class="chapas" id="chapas-expo" role="toolbar" data-ta="aria-label:barra_label" aria-label="Filtros"></div></div>
 <main class="expositor" id="expositor" hidden data-ta="aria-label:expositor_label" aria-label="Portadas de la biblioteca"></main>
 
-<footer><span data-th="pie">Documentos compartidos en el <a href="https://t.me/ChatGPTedu/21753" target="_blank" rel="noopener">tema Biblioteca digital</a> del grupo <a href="../">ChatGPT-IA-edu</a>. Cada uno conserva su autoría y su licencia; aquí solo se guardan los que la licencia permite.</span> · <a href="../privacidad.html" data-t="privacidad">Privacidad</a> · <a href="https://github.com/ChatGPT-IA-edu/ChatGPT-IA-edu.github.io/blob/main/biblioteca/CHANGELOG.md" target="_blank" rel="noopener"><span data-t="version">Versión</span> 1.16.0</a></footer>
+<footer><span data-th="pie">Documentos compartidos en el <a href="https://t.me/ChatGPTedu/21753" target="_blank" rel="noopener">tema Biblioteca digital</a> del grupo <a href="../">ChatGPT-IA-edu</a>. Cada uno conserva su autoría y su licencia; aquí solo se guardan los que la licencia permite.</span> · <a href="../privacidad.html" data-t="privacidad">Privacidad</a> · <a href="https://github.com/ChatGPT-IA-edu/ChatGPT-IA-edu.github.io/blob/main/biblioteca/CHANGELOG.md" target="_blank" rel="noopener"><span data-t="version">Versión</span> 1.17.0</a></footer>
 
 <div class="nota" id="nota" aria-hidden="true"></div>
 
@@ -1637,9 +1639,10 @@ function abrir(id, sinHistoria) {
   pb.title = l.abierta ? T('abre_leer') : l.url ? T('abre_web') : T('abre_msg');
   pb.onclick = () => leer(l, pagIni);
   $('#acciones').innerHTML =
-    (l.abierta ? `<button type="button" class="btn principal" id="b-leer"><svg class="i"><use href="#i-leer"/></svg>${rotLeer}</button>`
+    (l.abierta ? `<button type="button" class="btn principal" id="b-leer"><svg class="i"><use href="#i-leer"/></svg>${l.en_epub ? T('leer') + ' · PDF' : rotLeer}</button>` + (l.en_epub ? `<button type="button" class="btn" id="b-leer-epub" title="${rotLeer}"><svg class="i"><use href="#i-leer"/></svg>${T('leer')} · EPUB</button>` : '')
                : (l.url ? `<a class="btn principal" href="${esc(l.url)}" target="_blank" rel="noopener"><svg class="i"><use href="#i-externo"/></svg>${T('leer_web')}</a>` : '')) +
-    (l.abierta ? `<button type="button" class="btn" id="b-bajar" title="${T('bajar_pdf')}"><svg class="i"><use href="#i-bajar"/></svg>${T('descargar')} <span class="peso">${Number(l.mb).toLocaleString(LANG)} MB</span></button>` : '') +
+    (l.abierta ? `<button type="button" class="btn" id="b-bajar" title="${T('bajar_pdf')}"><svg class="i"><use href="#i-bajar"/></svg>${T('descargar')}${l.en_epub ? ' PDF' : ''} <span class="peso">${Number(l.mb).toLocaleString(LANG)} MB</span></button>` : '') +
+    (l.en_epub ? `<button type="button" class="btn" id="b-bajar-epub" title="${T('bajar_pdf')}"><svg class="i"><use href="#i-bajar"/></svg>${T('descargar')} EPUB <span class="peso">${Number(l.en_epub.mb).toLocaleString(LANG)} MB</span></button>` : '') +
     (l.abierta ? `<a class="btn" href="${esc(enlacePK(l))}" target="_blank" rel="noopener" title="${T('pk_t')}"><svg class="i"><use href="#i-pagekeeper"/></svg><span class="ancho">${T('leer_en')}</span>PageKeeper</a>` : '') +
     `<button type="button" class="btn" id="b-compartir" aria-haspopup="true" aria-expanded="false"><svg class="i"><use href="#i-compartir"/></svg>${T('compartir')}</button>` +
     `<a class="btn" href="${l.telegram}" target="_blank" rel="noopener" title="${T('en_grupo_t')}"><svg class="i"><use href="#i-telegram"/></svg>${T('en_grupo')}</a>` +
@@ -1648,7 +1651,8 @@ function abrir(id, sinHistoria) {
        <button type="button" role="menuitem" id="m-copiar"><svg class="i"><use href="#i-enlace"/></svg>${T('copiar')}</button>
        ${navigator.share ? `<button type="button" role="menuitem" id="m-enviar"><svg class="i"><use href="#i-compartir"/></svg>${T('enviar')}</button>` : ''}
      </div>`;
-  if (l.abierta) { $('#b-leer').onclick = () => leer(l, pagIni); $('#b-bajar').onclick = () => descargar(l); }
+  if (l.abierta) { $('#b-leer').onclick = () => leer(l, pagIni, 'pdf'); $('#b-bajar').onclick = () => descargar(l); }
+  if (l.en_epub) { $('#b-leer-epub').onclick = () => leer(l, pagIni, 'epub'); $('#b-bajar-epub').onclick = () => descargar(l, true); }
   const menu = $('#menu-compartir'), bc = $('#b-compartir');
   bc.onclick = e => { e.stopPropagation(); const v = !menu.classList.contains('ver'); menu.classList.toggle('ver', v); bc.setAttribute('aria-expanded', String(v)); };
   $('#m-copiar').onclick = () => { navigator.clipboard.writeText(enlaceDe(l.id)).then(() => avisar(T('copiado')), () => avisar(T('no_copiado'))); menu.classList.remove('ver'); };
@@ -1715,9 +1719,9 @@ function cerrar(sinHistoria) {
 
 /* Lector: el común, en lector/ (ADR 17), que se pide al abrir el primer libro. Aquí, lo que es de la Sala: de dónde sale cada
    libro, por dónde se va, el buscador y el aspecto guardado */
-const urlPdf = l => l.pdf;   // la copia, sea un PDF o un EPUB
-const nombreArchivo = l => l.corto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\w]+/g, '-').replace(/^-|-$/g, '').toLowerCase() + (l.epub ? '.epub' : '.pdf');
-let visor = null, visorPide = null, leyendo = null, avisoFinal = null;
+const urlPdf = (l, enEpub) => enEpub ? l.en_epub.ruta : l.pdf;   // la copia, sea un PDF o un EPUB; de los que están en los dos, el que se pida (ADR 18)
+const nombreArchivo = (l, enEpub) => l.corto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\w]+/g, '-').replace(/^-|-$/g, '').toLowerCase() + (l.epub || enEpub ? '.epub' : '.pdf');
+let visor = null, visorPide = null, leyendo = null, leyendoEpub = false, avisoFinal = null;
 // Dónde está en un texto lo que se busca, con las mismas reglas que el buscador de la Sala
 function buscadorDelLector(q) {
   const C = analizar(q); if (C.vacia) return null;
@@ -1729,7 +1733,7 @@ function buscadorDelLector(q) {
   };
 }
 const temaSala = () => window.cieTema && cieTema.actual() === 'dark' ? 'dark' : 'light';
-const pedirVisor = () => visorPide ||= import('./lector/lector.js?v=1.16.0').then(m => visor = m.crearLector({
+const pedirVisor = () => visorPide ||= import('./lector/lector.js?v=1.17.0').then(m => visor = m.crearLector({
   rueda: 'amplia', tema: () => temaSala() === 'dark' ? 'oscuro' : 'claro', buscador: buscadorDelLector,
   volver: { get texto() { return T('ficha'); }, get titulo() { return T('volver_ficha_t'); } },
   imagenesEnColor: sessionStorage.getItem('salaImgColor') === '1',   // de serie se invierten con la página (ADR 8)
@@ -1742,7 +1746,7 @@ const pedirVisor = () => visorPide ||= import('./lector/lector.js?v=1.16.0').the
   // Con la X se vuelve a la estantería; con «Ficha», Escape o el botón de atrás, a la ficha
   alCerrar(_, conBoton) { leyendo = null; refrescarLecturas(); if (abiertoId == null) return; abrir(abiertoId, true); if (conBoton) cerrar(); },
 })).catch(e => { visorPide = null; throw e; });
-async function leer(l, p) {
+async function leer(l, p, formato) {
   if (!l.abierta) { window.open(l.url || l.telegram, '_blank', 'noopener'); return; }
   leyendo = l;
   try { await pedirVisor(); } catch (e) { leyendo = null; avisar(T('no_descarga')); return; }
@@ -1750,14 +1754,18 @@ async function leer(l, p) {
   // Cada libro se abre como se dejó: forma de leer, tamaño y, si se vuelve a la misma página, el sitio exacto.
   // Un libro sin nada guardado toma la forma de leer del último que se ha leído.
   const r = LECT[l.id] || {}, v = r.v, ultimo = ultimaLectura(), previa = ultimo && LECT[ultimo.id].v, deModo = m => m === 'continua' ? 'seguida' : m;
-  const sitio = v && v.p != null && (!p || p === r.p);
+  // En los dos formatos las páginas son las mismas: si no se dice cuál, el último que se leyó, salvo que se vaya a otra página
+  const enEpub = !!l.en_epub && (formato || (v && v.f && (!p || p === r.p) ? 'epub' : 'pdf')) === 'epub', mismo = !v || !!v.f === enEpub;
+  leyendoEpub = enEpub;
+  const sitio = mismo && v && v.p != null && (!p || p === r.p);
   let papel = null; try { const e = JSON.parse(sessionStorage.getItem('salaPapel')); if (e && e.tema === temaSala()) papel = e.papel; } catch (e) {}
   visor.ponerIdioma(LANG); visor.ponerAspecto({ papel });
-  const lugares = l.epub ? fetch(`datos/lugares/${l.id}.json`).then(x => x.json()).catch(() => null) : null;
+  const lugares = l.epub || enEpub ? fetch(`datos/lugares/${l.id}.json`).then(x => x.json()).catch(() => null) : null;
   visor.abrir({
-    id: String(l.id), archivo: urlPdf(l), titulo: l.titulo, lengua: l.idioma, nombre: nombreArchivo(l),
-    datos: l.epub ? lugares.then(paginas => ({ paginas })) : cargarTexto(l.id).then(() => ({ indice: INDICES[l.id] || [], textos: TEXTO[l.id].paginas })),
-    estado: v ? { ...v, m: deModo(v.m) } : { m: previa ? deModo(previa.m) : undefined }, destino: sitio ? null : p || 1,
+    id: l.id + (enEpub ? '-epub' : ''), archivo: urlPdf(l, enEpub), titulo: l.titulo, lengua: l.idioma, nombre: nombreArchivo(l, enEpub),
+    autoria: l.autor, fecha: l.anyo, licencia: l.licencia && { texto: l.licencia, url: l.licencia_url },
+    datos: lugares ? lugares.then(paginas => ({ paginas })) : cargarTexto(l.id).then(() => ({ indice: INDICES[l.id] || [], textos: TEXTO[l.id].paginas })),
+    estado: v ? { ...(mismo ? v : {}), m: deModo(v.m) } : { m: previa ? deModo(previa.m) : undefined }, destino: sitio ? null : p || (!mismo && r.p) || 1,
     buscar: consulta && resultados.get(l.id) ? consulta : '',
   });
 }
@@ -1765,15 +1773,15 @@ async function leer(l, p) {
 function anotarLectura({ estado, numero, total, final }) {
   const l = leyendo; if (!l) return;
   const r = LECT[l.id]; if (!r && numero <= 1) return;
-  LECT[l.id] = { ...r, p: numero, n: total, v: { ...estado, m: estado.m === 'seguida' ? 'continua' : estado.m }, t: Date.now() };
+  LECT[l.id] = { ...r, p: numero, n: total, v: { ...estado, m: estado.m === 'seguida' ? 'continua' : estado.m, f: leyendoEpub ? 'epub' : undefined }, t: Date.now() };
   guardarLecturas();
   if (final && total > 1 && estadoDe(l.id) !== 'leido' && avisoFinal !== l.id) { avisoFinal = l.id; visor.nota(T('al_final'), 6000); }
 }
-async function descargar(l) {
+async function descargar(l, enEpub) {
   avisar(T('descargando', cita(l.corto)), 2500);
   try {
-    const blob = await fetch(urlPdf(l)).then(r => { if (!r.ok) throw 0; return r.blob(); });
-    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nombreArchivo(l);
+    const blob = await fetch(urlPdf(l, enEpub)).then(r => { if (!r.ok) throw 0; return r.blob(); });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nombreArchivo(l, enEpub);
     document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
   } catch (e) { avisar(T('no_descarga')); }
 }

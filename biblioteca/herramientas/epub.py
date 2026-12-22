@@ -100,6 +100,18 @@ class Libro:
         if lugares: lugares[0] = '1.0'
         return [re.sub(r'\s+', ' ', t).strip() for t in textos], lugares
 
+    def repartir(self, n):
+        """Dónde empieza cada una de sus n páginas: para el que está también en PDF, que lleva las de este y así se sigue en el otro."""
+        textos = [corrido(self.texto(x)) for x in self.capitulos]
+        total, lugares, antes, c = sum(map(len, textos)), ['1.0'], 0, 0   # antes: las letras de los capítulos ya pasados
+        for k in range(1, n):
+            letra = total * k // n
+            while c < len(textos) - 1 and letra >= antes + len(textos[c]): antes += len(textos[c]); c += 1
+            s, i = textos[c], letra - antes
+            i = s.rfind(' ', 0, i) + 1
+            lugares.append(f"{c + 1}.{len(s[:i].encode('utf-16-le')) // 2}")
+        return lugares
+
     def portada(self):
         """La imagen de la portada, o None."""
         from PIL import Image

@@ -45,11 +45,16 @@ def guardar(p, x, **kw):
 
 
 def extension(doc):
+    if 'pdf' in doc.get('formatos', []): return 'pdf'   # de los dos formatos, el PDF da la portada, el texto y las páginas (ADR 18)
     return 'epub' if (doc.get('archivo') or '').lower().endswith('.epub') else 'pdf'
 
 
-def buscar_pdf(doc, carpetas, tmp):
-    i, ext = doc['id'], extension(doc)
+def en_los_dos(doc):
+    return {'pdf', 'epub'} <= set(doc.get('formatos', []))
+
+
+def buscar_pdf(doc, carpetas, tmp, ext=None):
+    i, ext = doc['id'], ext or extension(doc)
     for c in carpetas + sorted(glob.glob(os.path.join(os.path.dirname(RAIZ), 'biblioteca-pdf*'))):
         p = os.path.join(c, f'{i}.{ext}')
         if os.path.exists(p): return p
@@ -209,12 +214,13 @@ def main():
     a = ap.parse_args()
     docs = [d for d in json.load(open(f'{BIB}/fuente/documentos.json')) if not d.get('duplicado_de')]
     tec, ind = leer(f'{D}/tecnico.json', {}), leer(f'{D}/indices.json', {})
-    nuevos_ind = {}
+    nuevos_ind, los_dos = {}, []
     with tempfile.TemporaryDirectory() as tmp:
         for d in docs:
             i, abierta = d['id'], d['veredicto'] == 'guardar'
             falta = str(i) not in tec or not os.path.exists(f'{D}/portadas/{i}.webp') or (abierta and not os.path.exists(f'{D}/textos/{i}.json'))
             if extension(d) == 'epub': ind[str(i)] = []   # el índice de un EPUB lo saca el lector del propio libro
+            if en_los_dos(d) and abierta and (str(i) not in tec or 'mb_epub' not in tec[str(i)] or not os.path.exists(f'{D}/lugares/{i}.json')): los_dos.append(d)
             if d.get('audio') or not (falta or (abierta and str(i) not in ind)): continue
             pdf = buscar_pdf(d, a.pdfs, tmp)
             if not pdf:
@@ -224,6 +230,11 @@ def main():
             if falta and extension(d) == 'epub': extraer_epub(d, pdf, abierta, tec)
             elif falta: extraer(i, pdf, abierta, tec)
             if abierta and str(i) not in ind: nuevos_ind[i] = pdf
+        for d in los_dos:
+            i, otro = d['id'], buscar_pdf(d, a.pdfs, tmp, 'epub')
+            if not otro or 'paginas' not in tec.get(str(i), {}): print('Sin EPUB:', i, '(pásalo con --pdfs)', file=sys.stderr); continue
+            os.makedirs(f'{D}/lugares', exist_ok=True); guardar(f'{D}/lugares/{i}.json', epub.Libro(otro).repartir(tec[str(i)]['paginas']))
+            tec[str(i)]['mb_epub'] = round(os.path.getsize(otro) / 1048576, 1); print(i, 'también en EPUB', flush=True)
         for i, v in sacar_indices(nuevos_ind).items():
             ind[str(i)] = [] if next(d for d in docs if d['id'] == int(i)).get('sin_indice') else v
     guardar(f'{D}/tecnico.json', dict(sorted(tec.items(), key=lambda kv: int(kv[0]))), indent=1)
@@ -242,6 +253,7 @@ def main():
                  pdf=f"../{d['almacen']}/{i}.{extension(d)}" if abierta and d.get('almacen') else None,
                  proporcion=t.get('proporcion', 1.414), mb=t.get('mb') or d.get('mb'), audio=bool(d.get('audio')))
         if extension(d) == 'epub': l['epub'] = True
+        elif l['pdf'] and en_los_dos(d) and 'mb_epub' in t: l['en_epub'] = dict(ruta=f"../{d['almacen']}/{i}.epub", mb=t['mb_epub'])
         if d.get('sustituido_por'): l['sustituido_por'] = d['sustituido_por']
         if d.get('no_descargable'): l['no_descargable'] = True
         if abierta and not l['pdf']: print('Aviso:', i, 'se puede guardar pero no tiene almacén', file=sys.stderr)

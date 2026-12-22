@@ -48,6 +48,7 @@ el motivo, para no volver a revisarlos.
 | `veredicto` | `guardar` (la licencia permite redistribuirlo) o `solo_enlace`. |
 | `licencia`, `evidencia`, `donde`, `url_oficial`, `confianza`, `nota` | La licencia, la prueba (cita literal), dónde se vio, la web oficial del documento y lo seguro que es. |
 | `almacen` | Repositorio donde está su PDF o su EPUB (`biblioteca-pdf`…), solo si se guarda. |
+| `formatos` | Solo si el documento está en los dos: `["pdf", "epub"]`. En el almacén, `<id>.pdf` y `<id>.epub`. Es una sola ficha (ADR 18). |
 | `duplicado_de` | Si es un repetido: el `id` que se queda. No sale en la web. |
 | `sustituido_por` | Si hay una versión más reciente en la biblioteca: su `id`. |
 | `sin_indice` | El índice que se saca de este PDF no sirve: no se enseña. |
