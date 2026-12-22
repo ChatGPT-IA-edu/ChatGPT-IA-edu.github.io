@@ -1,5 +1,10 @@
 # Notas de versión
 
+## 1.18.0 · diciembre de 2026
+
+- Lector 1.3.0: los documentos se pueden imprimir desde el lector, con el botón de la barra o, en el móvil, desde la
+  información del documento.
+
 ## 1.17.1 · diciembre de 2026
 
 - Lector 1.2.1: en la lectura continua de un EPUB ya no sale «Seguir por el 100 %» a mitad del libro. El lector abre también
