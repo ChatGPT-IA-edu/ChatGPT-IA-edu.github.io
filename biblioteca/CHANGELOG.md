@@ -1,5 +1,9 @@
 # Notas de versión
 
+## 1.18.2 · diciembre de 2026
+
+- Lector 1.3.2: al subir el tamaño de un EPUB se ensancha también la hoja, pasa a una sola página cuando dos quedarían estrechas y las palabras se parten con guion.
+
 ## 1.18.1 · diciembre de 2026
 
 - Lector 1.3.1: el tamaño de los PDF va de 10 en 10 %, como el de los EPUB.
