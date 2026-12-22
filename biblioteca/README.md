@@ -68,15 +68,16 @@ mientras dura la pestaña, que ya se ha visto el aviso de bienvenida.
 | `index.html` | La página entera: estilos, iconos, temas, procedencias y código. |
 | `textos.js` | Los textos de la Sala en los cinco idiomas del sitio, con los nombres de los temas, las etiquetas, las comunidades y las licencias ([ADR 11](docs/adr/0011-la-sala-en-cinco-idiomas.md)). |
 | `manifest.webmanifest`, `sw.js`, `icono*` | Lo que la hace instalable: el manifiesto, el service worker (va antes a la red y guarda copia de lo visto para abrir sin conexión, sin los PDF) y los iconos, sacados del de la pestaña ([ADR 15](docs/adr/0015-instalable.md)). |
-| `pdfjs/` | pdf.js 6.5.438 (Apache 2.0), para el lector. |
+| `lector/` | El lector de PDF y EPUB: una copia del proyecto `lector-documentos`, que aquí no se toca ([ADR 17](docs/adr/0017-un-lector-comun-que-abre-epub.md)). Lleva pdf.js (Apache 2.0). |
 | `fuente/documentos.json` | **La fuente**: una entrada por mensaje del tema, con su ficha, su licencia y la decisión de guardarlo o no. |
 | `fuente/temas.json` | Los 11 temas y sus colores (los de la web están también en `TEMAS` de `index.html`). |
 | `fuente/descartados.json` | Mensajes del tema que no son documentos, con el motivo. |
 | `fuente/etiquetas.txt` | Vocabulario cerrado de etiquetas: las fichas solo usan estas. |
 | `herramientas/construir.py` | Genera `datos/` a partir de la fuente. |
 | `herramientas/indices.mjs` | Saca el índice de un PDF (pdf.js en node); lo llama `construir.py`. |
+| `herramientas/epub.py` | Saca de un EPUB sus páginas y su portada; lo llama `construir.py`. |
 | `herramientas/licnorm.py` | Nombre corto y enlace de cada licencia. |
-| `datos/` | Generado: `libros.json`, `indices.json`, `tecnico.json`, `portadas/`, `textos/`, `buscar/` y `pares/`. No se edita a mano. |
+| `datos/` | Generado: `libros.json`, `indices.json`, `tecnico.json`, `portadas/`, `textos/`, `lugares/` (dónde empieza cada página de un EPUB), `buscar/` y `pares/`. No se edita a mano. |
 | `docs/adr/` | Registro de decisiones. |
 | `CHANGELOG.md` | Notas de cada versión. |
 | `LICENSE.txt`, `LICENSE-CONTENIDOS` | Licencias del código (AGPL v3 o posterior) y de los contenidos (CC BY-SA 4.0). Cada documento conserva la suya. |
@@ -86,9 +87,9 @@ mientras dura la pestaña, que ya se ha visto el aviso de bienvenida.
 Lo normal es que lo haga el bot. A mano, primero `git pull`, y después:
 
 1. Añadir su entrada a `fuente/documentos.json` (los campos, en `AGENTS.md`).
-2. Si se puede guardar, subir el PDF como `<id>.pdf` al almacén abierto y
+2. Si se puede guardar, subir el PDF como `<id>.pdf` (o el EPUB como `<id>.epub`, con su nombre en `archivo`) al almacén abierto y
    poner `"almacen"` en su entrada.
-3. `python3 herramientas/construir.py --pdfs CARPETA` (la carpeta con el PDF,
+3. `python3 herramientas/construir.py --pdfs CARPETA` (la carpeta con el archivo,
    también si solo va enlazado, para sacar su portada).
 4. Probar y publicar.
 
@@ -107,7 +108,7 @@ con `npm install` hecho en `herramientas/`.
    «ia» no encuentra «materia»; `"pensamiento crítico"` da menos que sin
    comillas; «Cómo buscar» (frase, alguna, sin estas palabras) cambia el
    resultado, y el buscador del lector sigue las mismas reglas.
-3. El lector abre un PDF del almacén, con índice, miniaturas y descarga.
+3. El lector abre un PDF del almacén, con índice, miniaturas y descarga; y un EPUB, por su página y con lo buscado señalado.
 4. Un documento sin copia lleva a su web; el audio, al mensaje del grupo; lo
    que no tiene PDF, con su portada genérica.
 5. Filtros de tema, etiquetas, idioma, oficiales, año y mis lecturas, solos y

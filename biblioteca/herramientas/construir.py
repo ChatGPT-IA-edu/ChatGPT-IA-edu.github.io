@@ -6,7 +6,7 @@
 Es incremental: de cada documento nuevo saca, una sola vez, su número de páginas, su portada,
 el texto de cada página (solo si se puede guardar) y su índice; lo ya sacado se queda como está.
 Después rehace libros.json y el índice de búsqueda. Busca el PDF de cada documento, por este
-orden, en las carpetas de --pdfs (<id>.pdf), en los almacenes clonados junto a este repositorio
+orden, en las carpetas de --pdfs (<id>.pdf o <id>.epub), en los almacenes clonados junto a este repositorio
 (../biblioteca-pdf*) y, si no, lo baja de su almacén publicado.
 
 Salida, en datos/:
@@ -15,6 +15,7 @@ Salida, en datos/:
   tecnico.json         páginas, proporción, peso y letras de cada PDF
   portadas/<id>.webp   portada, 520 px de alto
   textos/<id>.json     texto de cada página, solo de los que tienen copia
+  lugares/<id>.json    en un EPUB, dónde empieza cada página (epub.py; ADR 17)
   buscar/<2 letras>.json  {palabra: [[número del documento, veces], ...]}
   pares/<cubeta>.json     {"palabra palabra": [números de los documentos]}: cada pareja de palabras
                           seguidas, para encontrar una frase exacta sin bajar los textos (ADR 7)
@@ -28,6 +29,7 @@ RAIZ = os.path.dirname(BIB)
 D = os.path.join(BIB, 'datos')
 sys.path.insert(0, AQUI)
 from licnorm import norm as licn
+import epub
 
 WEB = 'https://chatgpt-ia-edu.github.io'
 # Tope de cada almacén de PDF (GitHub Pages no publica más de 1 GB por sitio)
@@ -42,18 +44,22 @@ def guardar(p, x, **kw):
     with open(p, 'w') as f: json.dump(x, f, ensure_ascii=False, **kw)
 
 
+def extension(doc):
+    return 'epub' if (doc.get('archivo') or '').lower().endswith('.epub') else 'pdf'
+
+
 def buscar_pdf(doc, carpetas, tmp):
-    i = doc['id']
+    i, ext = doc['id'], extension(doc)
     for c in carpetas + sorted(glob.glob(os.path.join(os.path.dirname(RAIZ), 'biblioteca-pdf*'))):
-        p = os.path.join(c, f'{i}.pdf')
+        p = os.path.join(c, f'{i}.{ext}')
         if os.path.exists(p): return p
     if doc.get('almacen'):
-        p = os.path.join(tmp, f'{i}.pdf')
+        p = os.path.join(tmp, f'{i}.{ext}')
         try:
-            urllib.request.urlretrieve(f"{WEB}/{doc['almacen']}/{i}.pdf", p)
+            urllib.request.urlretrieve(f"{WEB}/{doc['almacen']}/{i}.{ext}", p)
             return p
         except OSError as e:
-            print(f"No se ha podido bajar {i}.pdf de {doc['almacen']}: {e}", file=sys.stderr)
+            print(f"No se ha podido bajar {i}.{ext} de {doc['almacen']}: {e}", file=sys.stderr)
     return None
 
 
@@ -73,6 +79,21 @@ def extraer(i, pdf, abierta, tec):
     tec[str(i)] = dict(paginas=pags, proporcion=round(h / w, 3), mb=round(os.path.getsize(pdf) / 1048576, 1),
                        letras=sum(map(len, paginas)), vacias=sum(1 for p in paginas if len(p) < 30))
     print(i, pags, 'págs.', tec[str(i)]['letras'], 'letras', flush=True)
+
+
+def extraer_epub(d, camino, abierta, tec):
+    i, libro = d['id'], epub.Libro(camino)
+    paginas, lugares = libro.paginas()
+    for c in ('portadas', 'textos', 'lugares'): os.makedirs(f'{D}/{c}', exist_ok=True)
+    im = libro.portada()
+    if im:
+        im = im.resize((max(1, round(im.width * 520 / im.height)), 520)); w, h = im.size
+        im.save(f'{D}/portadas/{i}.webp', 'WEBP', quality=78)
+    else: portada_generica(d); w, h = 368, 520
+    if abierta: guardar(f'{D}/textos/{i}.json', paginas); guardar(f'{D}/lugares/{i}.json', lugares)
+    tec[str(i)] = dict(paginas=len(paginas), proporcion=round(h / w, 3), mb=round(os.path.getsize(camino) / 1048576, 1),
+                       letras=sum(map(len, paginas)), vacias=sum(1 for p in paginas if len(p) < 30))
+    print(i, 'EPUB,', len(paginas), 'págs.', tec[str(i)]['letras'], 'letras', flush=True)
 
 
 def portada_generica(d):
@@ -193,13 +214,15 @@ def main():
         for d in docs:
             i, abierta = d['id'], d['veredicto'] == 'guardar'
             falta = str(i) not in tec or not os.path.exists(f'{D}/portadas/{i}.webp') or (abierta and not os.path.exists(f'{D}/textos/{i}.json'))
+            if extension(d) == 'epub': ind[str(i)] = []   # el índice de un EPUB lo saca el lector del propio libro
             if d.get('audio') or not (falta or (abierta and str(i) not in ind)): continue
             pdf = buscar_pdf(d, a.pdfs, tmp)
             if not pdf:
                 if abierta: print('Sin PDF:', i, '(pásalo con --pdfs)', file=sys.stderr); continue
                 portada_generica(d); tec[str(i)] = dict(sin_pdf=True)   # solo enlace y sin PDF a mano
                 print(i, 'portada genérica', flush=True); continue
-            if falta: extraer(i, pdf, abierta, tec)
+            if falta and extension(d) == 'epub': extraer_epub(d, pdf, abierta, tec)
+            elif falta: extraer(i, pdf, abierta, tec)
             if abierta and str(i) not in ind: nuevos_ind[i] = pdf
         for i, v in sacar_indices(nuevos_ind).items():
             ind[str(i)] = [] if next(d for d in docs if d['id'] == int(i)).get('sin_indice') else v
@@ -216,15 +239,17 @@ def main():
                  abierta=abierta, licencia=lic, licencia_url=lic_url, resumen=d['resumen'], claves=d['claves'],
                  cita=f"{d['autor']}. ({d.get('anyo') or 's. f.'}). {d['titulo']}." + (f' {url}' if url else ''), url=url,
                  telegram=f'https://t.me/ChatGPTedu/21753/{i}',
-                 pdf=f"../{d['almacen']}/{i}.pdf" if abierta and d.get('almacen') else None,
+                 pdf=f"../{d['almacen']}/{i}.{extension(d)}" if abierta and d.get('almacen') else None,
                  proporcion=t.get('proporcion', 1.414), mb=t.get('mb') or d.get('mb'), audio=bool(d.get('audio')))
+        if extension(d) == 'epub': l['epub'] = True
         if d.get('sustituido_por'): l['sustituido_por'] = d['sustituido_por']
         if d.get('no_descargable'): l['no_descargable'] = True
         if abierta and not l['pdf']: print('Aviso:', i, 'se puede guardar pero no tiene almacén', file=sys.stderr)
         libros.append(l)
     # Lo que ya no está en la fuente (un documento retirado) no deja rastro: portada, texto ni datos técnicos
     vivos = {str(l['id']) for l in libros}
-    for carpeta, ext in (('portadas', '.webp'), ('textos', '.json')):
+    for carpeta, ext in (('portadas', '.webp'), ('textos', '.json'), ('lugares', '.json')):
+        if not os.path.isdir(f'{D}/{carpeta}'): continue
         for f in os.listdir(f'{D}/{carpeta}'):
             if f.endswith(ext) and f[:-len(ext)] not in vivos: os.remove(f'{D}/{carpeta}/{f}'); print('Quitado:', carpeta, f)
     for k in [k for k in tec if k not in vivos]: del tec[k]

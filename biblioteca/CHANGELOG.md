@@ -1,5 +1,12 @@
 # Notas de versión
 
+## 1.16.0 · diciembre de 2026
+
+- La Sala puede tener también libros EPUB: se leen en el mismo lector, con índice, búsqueda, tamaño de letra y página
+  oscura, salen en la búsqueda con su página y se recuerda por dónde se va.
+- El lector es ahora un proyecto propio, común con la Escuela Bilateria (ADR 17). En los PDF funcionan los enlaces del
+  documento y el texto de la página llega a los lectores de pantalla. Las lecturas guardadas se conservan.
+
 ## 1.15.6 · diciembre de 2026
 
 - Con la página oscura e «Imágenes en su color», una ilustración que ocupa toda la página, como muchas portadas,

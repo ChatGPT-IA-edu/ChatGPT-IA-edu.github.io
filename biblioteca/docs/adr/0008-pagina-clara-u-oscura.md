@@ -1,6 +1,6 @@
 # 8. Página clara u oscura, como en PageKeeper
 
-Fecha: 2026-12-11 · Estado: aceptado
+Fecha: 2026-12-11 · Estado: aceptado; el código, en `lector-documentos` (ADR 17)
 
 ## Contexto
 

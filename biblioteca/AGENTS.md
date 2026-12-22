@@ -47,7 +47,7 @@ el motivo, para no volver a revisarlos.
 | `procedencia` | Lista: `estado`, una comunidad (`cataluna`, `canarias`…), `ue` o `internacional`; vacía si no es de una administración. Las claves, en `PROC` de `index.html`. |
 | `veredicto` | `guardar` (la licencia permite redistribuirlo) o `solo_enlace`. |
 | `licencia`, `evidencia`, `donde`, `url_oficial`, `confianza`, `nota` | La licencia, la prueba (cita literal), dónde se vio, la web oficial del documento y lo seguro que es. |
-| `almacen` | Repositorio donde está su PDF (`biblioteca-pdf`…), solo si se guarda. |
+| `almacen` | Repositorio donde está su PDF o su EPUB (`biblioteca-pdf`…), solo si se guarda. |
 | `duplicado_de` | Si es un repetido: el `id` que se queda. No sale en la web. |
 | `sustituido_por` | Si hay una versión más reciente en la biblioteca: su `id`. |
 | `sin_indice` | El índice que se saca de este PDF no sirve: no se enseña. |
@@ -78,6 +78,15 @@ el motivo, para no volver a revisarlos.
 - **Instalable** (ADR 15): `sw.js` va siempre antes a la red, así que una versión nueva
   llega sin tocarlo; solo se cambia `CACHE` si cambia lo que guarda. Nada de los almacenes
   de PDF entra en la caché.
+
+## El lector
+
+`lector/` es una copia del proyecto `lector-documentos` y aquí no se toca (ADR 17): se cambia allí y se trae con su
+`herramientas/actualizar.mjs`. Lo de la Sala está en `index.html`: las variables `--lector-*` y el apartado «Lector» del programa
+(por dónde se va, el buscador, el aspecto guardado).
+
+Un EPUB lleva en `archivo` un nombre acabado en `.epub` y va en el almacén como `<id>.epub`. `herramientas/epub.py` lo reparte en
+páginas contando las letras igual que el lector: si cambia `corridoHtml` en uno, cambia en el otro.
 
 ## Probar
 

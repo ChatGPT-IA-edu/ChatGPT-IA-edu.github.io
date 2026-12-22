@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="Sala de lectura">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='7'%20fill='%234a2f1b'/%3E%3Crect%20x='5'%20y='7'%20width='6'%20height='18'%20rx='1'%20fill='%232f8f74'/%3E%3Crect%20x='5'%20y='10'%20width='6'%20height='1.6'%20fill='%23e9c46a'/%3E%3Crect%20x='12'%20y='5'%20width='7'%20height='20'%20rx='1'%20fill='%234a74c9'/%3E%3Crect%20x='12'%20y='8'%20width='7'%20height='1.6'%20fill='%23e9c46a'/%3E%3Cg%20transform='rotate%2814%2023%2025%29'%3E%3Crect%20x='20'%20y='8'%20width='6'%20height='17'%20rx='1'%20fill='%23c0473f'/%3E%3Crect%20x='20'%20y='11'%20width='6'%20height='1.6'%20fill='%23e9c46a'/%3E%3C/g%3E%3Crect%20x='3'%20y='25'%20width='26'%20height='3.5'%20rx='1'%20fill='%23c8955a'/%3E%3C/svg%3E">
 <script src="../assets/tema.js"></script>
-<script src="textos.js?v=1.15.3"></script>
+<script src="textos.js?v=1.16.0"></script>
 <style>
 @font-face { font-family: Lexend; src: url(../assets/fuentes/lexend-latin.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
 :root {
@@ -455,107 +455,18 @@ mark { background: #ffe08a; color: #2a1d12; border-radius: 2px; padding: 0 1px; 
 .menu-compartir button:hover { background: #fff3d1; }
 .sello-sala { position: absolute; right: 8%; top: 9%; z-index: 2; transform: rotate(-12deg); border: 3px solid var(--rojo); color: var(--rojo); font-weight: 800; font-size: 14px; letter-spacing: .06em; padding: 4px 10px; border-radius: 6px; text-align: center; line-height: 1.15; background: #fffdf6cc; pointer-events: none; }
 
-/* Lector: un libro abierto sobre la mesa */
-.lector { position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; opacity: 0; transition: opacity .3s; color: #f3ead6;
-  background: radial-gradient(ellipse at 50% 40%, #5a3d24, #2b1b0f 75%); }
-.lector.ver { opacity: 1; }
-.lector[hidden] { display: none; }
-.lector-barra { display: flex; align-items: center; gap: 6px; padding: 6px 10px; background: #1d130bcc; backdrop-filter: blur(4px); position: relative; z-index: 3; }
-.lector-barra .t { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 14px; }
-.lector .btn-icono { color: #f3ead6; }
-.lector .btn-icono:hover { background: #ffffff1f; }
-.lector-barra .volver { display: inline-flex; align-items: center; gap: 6px; width: auto; padding: 0 10px; font-size: 14px; }
-.lb-buscar { display: flex; align-items: center; gap: 4px; background: #fffaf0; color: #2a1d12; border-radius: 10px; padding: 0 4px 0 10px; height: 38px; width: min(330px, 34vw); }
-.lb-buscar input { border: 0; background: transparent; font: inherit; font-size: 14px; flex: 1; min-width: 0; outline: none; color: #2a1d12; }
-.lb-buscar .n { font-size: 12px; color: #6b5643; white-space: nowrap; }
-.lb-buscar .btn-icono { width: 30px; height: 30px; color: #2a1d12; }
-.lb-buscar .btn-icono:hover { background: #8a5a3322; }
-.lb-buscar .btn-icono:disabled { opacity: .35; cursor: default; }
-#lb-abrir { display: none; }
-.mesa { flex: 1; min-height: 0; position: relative; overflow: auto; display: grid; place-items: safe center; touch-action: none; user-select: none; -webkit-user-select: none; }
-.mesa.ampliada, .mesa.ampliada .cara { cursor: grab; }
-.mesa.arrastre, .mesa.arrastre .cara { cursor: grabbing; }
-.marco-libro { transition: none; }
-.marco-libro { position: relative; margin: 20px auto; perspective: 2600px; }
-.hoja { position: relative; display: flex; box-shadow: 0 24px 60px #000a, 0 0 0 1px #0004; border-radius: 3px; background: #fff; }
-.cara { position: relative; background: #fff; overflow: hidden; cursor: pointer; }
-.cara.vacia { background: transparent; cursor: default; }
-.cara canvas, .hojilla canvas { display: block; width: 100%; height: 100%; }
-.cara.izq::after { content: ""; position: absolute; inset: 0 0 0 auto; width: 40px; background: linear-gradient(90deg, transparent, #0000001f); pointer-events: none; }
-.cara.der::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 40px; background: linear-gradient(90deg, #00000024, transparent); pointer-events: none; }
-.dos .cara.vacia + .cara.der::after, .uno .cara::after { display: none; }
-.cara .cargando { position: absolute; inset: 0; display: grid; place-items: center; color: #9a8a74; font-size: 13px; }
-.marca { position: absolute; z-index: 3; background: #ffd34d66; mix-blend-mode: multiply; border-radius: 2px; pointer-events: none; }
-/* Página oscura, como en PageKeeper: un PDF ya viene dibujado, así que se invierte la página entera con un
-   filtro, y una copia sin filtro de sus ilustraciones, encima, les devuelve su color (ADR 8) */
-.lector.papel-oscuro :is(.cara, .hojilla, .hojita) canvas:not(.capa-img) { filter: invert(.93) hue-rotate(180deg); }
-.lector.papel-oscuro .hoja, .lector.papel-oscuro .cara:not(.vacia), .lector.papel-oscuro .hojilla > div, .lector.papel-oscuro .hojita { background: #121212; }
-.lector.papel-oscuro .marca { mix-blend-mode: screen; background: #ffd34d55; }
-.lector canvas.capa-img { position: absolute !important; top: 0; left: 0; z-index: 2 !important; pointer-events: none; }
-.lector:not(.papel-oscuro) .capa-img, .lector:not(.img-color) .capa-img { display: none !important; }
-.hojita { position: relative; }
-.aspecto { position: fixed; z-index: 30; width: min(300px, calc(100vw - 16px)); background: #2a1d12; color: #f6ead0; border: 1px solid #5a4330; border-radius: 12px; box-shadow: 0 18px 50px #0008; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
-.aspecto[hidden] { display: none; }
-.as-tit { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: #d8c6a6; }
-.as-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: #1a110a; border-radius: 10px; padding: 4px; }
-.as-seg button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 38px; border: 0; border-radius: 8px; background: transparent; color: #f6ead0; font: inherit; font-size: 14px; cursor: pointer; }
-.as-seg button:hover { background: #ffffff14; }
-.as-seg button[aria-pressed="true"] { background: #f6ead0; color: #2a1d12; font-weight: 700; }
-.as-img { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; cursor: pointer; padding: 2px; }
-.as-img input { width: 18px; height: 18px; margin: 1px 0 0; accent-color: #3fae74; flex: none; }
-.as-img small, .as-nota { display: block; font-size: 12px; color: #d8c6a6; margin: 2px 0 0; }
-.as-img[hidden] { display: none; }
-.hojilla { position: absolute; top: 0; transform-style: preserve-3d; z-index: 4; pointer-events: none; }
-.hojilla > div { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; background: #fff; overflow: hidden; }
-.hojilla .dorso { transform: rotateY(180deg); }
-.hojilla .delante::after, .hojilla .dorso::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #0000, #0000); pointer-events: none; }
-.flecha { position: fixed; top: 50%; z-index: 5; width: 52px; height: 52px; margin-top: -26px; border-radius: 50%; border: 0; background: #fffaf0e6; color: #2a1d12; box-shadow: 0 4px 14px #0007; cursor: pointer; display: grid; place-items: center; transition: transform .2s, opacity .2s, background .2s; }
-.flecha:hover { background: #fff; transform: scale(1.06); }
-.flecha:disabled { opacity: 0; pointer-events: none; }
-.flecha.ant { left: 16px; } .flecha.sig { right: 16px; }
-.flecha svg.i { width: 26px; height: 26px; }
-.lector-pie { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 5; display: flex; align-items: center; gap: 4px; background: #1d130bdd; border-radius: 999px; padding: 4px 8px; box-shadow: 0 4px 14px #0006; font-size: 14px; white-space: nowrap; }
-.lector-pie input::-webkit-inner-spin-button, .lector-pie input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
-.lector-pie input { -moz-appearance: textfield; appearance: textfield; width: 52px; height: 30px; border-radius: 8px; border: 0; text-align: center; font: inherit; font-size: 14px; background: #fffaf0; color: #2a1d12; }
-.lector-pie .sep { width: 1px; height: 22px; background: #ffffff33; margin: 0 6px; }
-.lector-pie .btn-icono { width: 34px; height: 34px; }
-.lector-pie .z100 { width: auto; padding: 0 8px; font-size: 13px; border-radius: 8px; }
-/* En el ordenador, la página, el tamaño y la forma de leer van en la barra de arriba, si cabe sin tapar el título */
-.lector-barra.con-pie .lb-buscar { width: min(272px, 20vw); }
-.lector-pie.en-barra > span:first-child { display: none; }
-.lector-barra .lector-pie.en-barra { position: static; transform: none; box-shadow: none; background: #ffffff10; padding: 2px 6px; margin: 0 4px; flex: none; }
-.modos { display: flex; gap: 2px; background: #ffffff14; border-radius: 999px; padding: 2px; }
-.modos button { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px; border: 0; border-radius: 999px; background: transparent; color: #f3ead6; font-size: 13px; cursor: pointer; transition: background .2s; }
-.modos button:hover { background: #ffffff1f; }
-.modos button[aria-pressed="true"] { background: #fffaf0; color: #2a1d12; }
-.modos svg.i { width: 18px; height: 18px; }
-.hoja.continua { flex-direction: column; gap: 16px; background: transparent; box-shadow: none; }
-.hoja.continua .cara { box-shadow: 0 10px 28px #0009, 0 0 0 1px #0003; cursor: inherit; }
-.hoja.continua .cara canvas { position: relative; z-index: 1; }
-.hoja.continua .cara .num { position: absolute; inset: 0; display: grid; place-items: center; color: #b9ab95; font-size: 15px; }
-.lector.continua .flecha { display: none; }
-/* Zona de lectura ampliada: sin barras, y a pantalla completa donde el navegador lo deja; un botón discreto para volver */
-.lector.max .lector-barra, .lector.max .lector-pie, .lector.max .ind-panel, .lector.max .aspecto { display: none !important; }
-.salir-max { display: none; position: absolute; top: 10px; right: 10px; z-index: 6; width: 40px; height: 40px; border-radius: 50%; border: 0; background: #1d130b99; color: #fffaf0; cursor: pointer; place-items: center; box-shadow: 0 2px 8px #0006; }
-.salir-max:hover { background: #1d130bdd; }
-.lector.max .salir-max { display: grid; }
-.lector.continua .mesa { cursor: grab; }
-@media (max-width: 820px) {
-  .lector-barra { flex-wrap: wrap; padding: 4px 6px; }
-  .lector-barra .volver span { display: none; }
-  .lector-barra .volver { padding: 0 8px; }
-  #lb-abrir { display: inline-grid; }
-  .lb-buscar { order: 9; width: 100%; display: none; margin-top: 4px; }
-  .lb-buscar.ver { display: flex; }
-  .flecha { width: 42px; height: 42px; margin-top: -21px; background: #fffaf0b3; }
-  .flecha.ant { left: 6px; } .flecha.sig { right: 6px; }
-  .lector-pie { bottom: 10px; font-size: 13px; }
+/* El lector es el común (lector/, ADR 17): aquí solo su aspecto, el de un libro abierto sobre la mesa */
+.lector-documentos {
+  --lector-letra: inherit; --lector-barra: #1d130b; --lector-barra-letra: #f3ead6; --lector-mesa: radial-gradient(ellipse at 50% 40%, #5a3d24, #2b1b0f 75%);
+  --lector-senal: #fffaf0; --lector-senal-letra: #2a1d12; --lector-foco: #ffd34d; --lector-acento: #1f7a4d; --lector-campo: #fffaf0; --lector-campo-letra: #2a1d12;
+  --lector-flecha: #fffaf0; --lector-flecha-letra: #2a1d12; --lector-panel: #fffaf0; --lector-panel-letra: #2a1d12; --lector-panel-suave: #6b5643; --lector-panel-raya: #e6dcc8;
+  --lector-marca: #ffd34d66; --lector-marca-oscura: #ffd34d55;
 }
-@media (max-width: 560px) {
-  .lector-pie > span:first-child, #z-menos, #z-mas, .modos span { display: none; }
-  .lector-pie input { width: 44px; }
-  .modos button { padding: 0 8px; }
-}
+.lector-documentos.pagina-oscura { --lector-panel: #211810; --lector-panel-letra: #f3ead6; --lector-panel-suave: #c4b49c; --lector-panel-raya: #4a3726; --lector-acento: #5cc48f; }
+/* En el panel claro, lo elegido no se distinguiría del papel */
+.lector-documentos .lec-indice { --lector-senal: #e3f1e8; }
+.lector-documentos.pagina-oscura .lec-indice { --lector-senal: #1d3a2b; --lector-senal-letra: #f3ead6; }
+.lector-documentos:not(.pagina-oscura) .lec-aspecto { --lector-senal: #1f7a4d; --lector-senal-letra: #fff; }
 .portada-btn { position: relative; border: 0; padding: 0; background: transparent; cursor: pointer; max-width: 100%; max-height: 100%; display: flex; }
 .portada-btn .cartela { position: absolute; left: 50%; bottom: 18px; transform: translate(-50%, 6px); background: #1f7a4d; color: #fff; border-radius: 999px; padding: 8px 16px; font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; gap: 7px; box-shadow: 0 4px 14px #0005; opacity: 0; transition: opacity .2s, transform .2s; white-space: nowrap; }
 .portada-btn:hover .cartela, .portada-btn:focus-visible .cartela { opacity: 1; transform: translate(-50%, 0); }
@@ -563,50 +474,6 @@ mark { background: #ffe08a; color: #2a1d12; border-radius: 2px; padding: 0 1px; 
 .sin-copia { display: flex; gap: 10px; align-items: flex-start; background: #fdecea; border: 1px solid #e5a39d; color: #5b1a14; border-radius: 10px; padding: 10px 12px; margin: 4px 0 8px; font-size: 13.5px; line-height: 1.5; }
 .sin-copia svg.i { color: var(--rojo); margin-top: 2px; }
 .btn .peso { font-size: 12px; color: #6b5643; font-weight: 400; }
-
-/* Índice del libro */
-.ind-panel { position: absolute; left: 0; top: var(--barra-h, 52px); bottom: 0; z-index: 8; width: min(380px, 90vw); display: flex; flex-direction: column; background: #fffaf0; color: #2a1d12; box-shadow: 8px 0 30px #0008; animation: entra-ind .22s ease-out; }
-.ind-panel[hidden] { display: none; }
-@keyframes entra-ind { from { transform: translateX(-30px); opacity: 0; } }
-.ind-pestanas { display: flex; align-items: center; gap: 4px; padding: 8px 8px 0 10px; border-bottom: 1px solid #e6dcc8; }
-.ind-pestanas [role="tab"] { border: 0; background: transparent; font: inherit; font-size: 14px; padding: 8px 12px; border-bottom: 3px solid transparent; cursor: pointer; color: #6b5643; }
-.ind-pestanas [role="tab"][aria-selected="true"] { color: #2a1d12; font-weight: 600; border-bottom-color: #1f7a4d; }
-.ind-pestanas .btn-icono { margin-left: auto; color: #2a1d12; }
-.ind-cuerpo { flex: 1; min-height: 0; overflow: auto; padding: 8px 6px 20px; }
-.ind-cuerpo[hidden] { display: none; }
-.ind-cuerpo .entrada { display: flex; gap: 10px; align-items: baseline; width: 100%; text-align: left; border: 0; background: transparent; font: inherit; font-size: 14px; line-height: 1.35; color: #2a1d12; padding: 7px 10px; border-radius: 8px; cursor: pointer; }
-.ind-cuerpo .entrada:hover { background: #fff3d1; }
-.ind-cuerpo .entrada.n1 { font-weight: 600; }
-.ind-cuerpo .entrada.n2 { padding-left: 26px; }
-.ind-cuerpo .entrada.n3 { padding-left: 42px; font-size: 13.5px; color: #4b3a2a; }
-.ind-cuerpo .entrada .t { flex: 1; }
-.ind-cuerpo .entrada .p { font-size: 12px; color: #6b5643; font-variant-numeric: tabular-nums; }
-.ind-cuerpo .entrada.aqui { background: #e3f1e8; box-shadow: inset 3px 0 0 #1f7a4d; }
-.ind-cuerpo .sin { margin: 10px; padding: 12px; border-radius: 10px; background: #fff3d1; font-size: 13.5px; line-height: 1.5; }
-.miniaturas { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 14px 10px; padding: 12px; align-content: start; }
-.mini { border: 0; background: transparent; padding: 0; cursor: pointer; font: inherit; font-size: 12px; color: #6b5643; display: flex; flex-direction: column; align-items: center; gap: 4px; }
-.mini .hojita { width: 100%; aspect-ratio: var(--ar, .707); background: #fff; box-shadow: 0 2px 6px #0003, 0 0 0 1px #0001; display: block; overflow: hidden; }
-.mini .hojita canvas { width: 100%; height: 100%; display: block; }
-.mini:hover .hojita { box-shadow: 0 0 0 2px #c9a64a, 0 4px 10px #0003; }
-.mini.aqui .hojita { box-shadow: 0 0 0 3px #1f7a4d; }
-.mini.aqui { color: #1f7a4d; font-weight: 700; }
-/* Con la página oscura, el índice y las miniaturas también */
-.lector.papel-oscuro .ind-panel { background: #211810; color: #f3ead6; color-scheme: dark; }
-.lector.papel-oscuro .ind-pestanas { border-bottom-color: #4a3726; }
-.lector.papel-oscuro .ind-pestanas [role="tab"] { color: #c4b49c; }
-.lector.papel-oscuro .ind-pestanas [role="tab"][aria-selected="true"] { color: #f3ead6; border-bottom-color: #5cc48f; }
-.lector.papel-oscuro .ind-pestanas .btn-icono { color: #f3ead6; }
-.lector.papel-oscuro .ind-cuerpo .entrada { color: #f3ead6; }
-.lector.papel-oscuro .ind-cuerpo .entrada:hover { background: #3a2a1b; }
-.lector.papel-oscuro .ind-cuerpo .entrada.n3 { color: #dccdb5; }
-.lector.papel-oscuro .ind-cuerpo .entrada .p { color: #b9a78e; }
-.lector.papel-oscuro .ind-cuerpo .entrada.aqui { background: #1d3a2b; box-shadow: inset 3px 0 0 #5cc48f; }
-.lector.papel-oscuro .ind-cuerpo .sin { background: #3a2a1b; }
-.lector.papel-oscuro .mini { color: #c4b49c; }
-.lector.papel-oscuro .mini .hojita { box-shadow: 0 2px 6px #0008, 0 0 0 1px #ffffff1f; }
-.lector.papel-oscuro .mini.aqui { color: #5cc48f; }
-.lector.papel-oscuro .mini.aqui .hojita { box-shadow: 0 0 0 3px #5cc48f; }
-@media (max-width: 820px) { #b-indice span { display: none; } #b-indice { padding: 0 8px; } }
 
 /* Aviso pequeño */
 .aviso { position: fixed; left: 50%; bottom: 52px; transform: translate(-50%, 10px); z-index: 70; background: #0d3326; color: #fff; padding: 10px 16px; border-radius: 999px; font-size: 14px; box-shadow: var(--sombra); opacity: 0; transition: opacity .3s, transform .3s; cursor: pointer; pointer-events: none; max-width: 92vw; text-align: center; }
@@ -683,19 +550,11 @@ mark { background: #ffe08a; color: #2a1d12; border-radius: 2px; padding: 0 1px; 
   <symbol id="i-compartir" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></symbol>
   <symbol id="i-externo" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
   <symbol id="i-telegram" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
-  <symbol id="i-reducir" viewBox="0 0 24 24"><path d="M8 3v3a2 2 0 0 1-2 2H3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/><path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M16 21v-3a2 2 0 0 1 2-2h3"/></symbol>
-  <symbol id="i-pantalla" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M16 21h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></symbol>
   <symbol id="i-atras" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol>
   <symbol id="i-bajar" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
-  <symbol id="i-izq" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
-  <symbol id="i-der" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
-  <symbol id="i-mas" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
-  <symbol id="i-menos" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
   <symbol id="i-indice" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/></symbol>
   <symbol id="i-oficial" viewBox="0 0 24 24"><path d="M3 21h18M5 21V10M9.5 21V10M14.5 21V10M19 21V10M2.5 10 12 3.5 21.5 10z"/></symbol>
   <symbol id="i-etiqueta" viewBox="0 0 24 24"><path d="M12.6 2.6A2 2 0 0 0 11.2 2H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4z"/><circle cx="7.5" cy="7.5" r="1.5"/></symbol>
-  <symbol id="i-doble" viewBox="0 0 24 24"><rect x="2.5" y="5" width="8.5" height="14" rx="1"/><rect x="13" y="5" width="8.5" height="14" rx="1"/></symbol>
-  <symbol id="i-continua" viewBox="0 0 24 24"><rect x="6" y="1.5" width="12" height="9" rx="1"/><rect x="6" y="13.5" width="12" height="9" rx="1"/></symbol>
   <symbol id="i-estante" viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V7h3v14M10 21V4h3v17M15.5 21l-1-11 3-.4 1 11.4"/></symbol>
   <symbol id="i-portadas" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="9" rx="1"/><rect x="13.5" y="3" width="7.5" height="9" rx="1"/><path d="M3 15.5h7.5M3 19h5M13.5 15.5H21M13.5 19h5"/></symbol>
   <symbol id="i-aviso" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></symbol>
@@ -705,7 +564,6 @@ mark { background: #ffe08a; color: #2a1d12; border-radius: 2px; padding: 0 1px; 
   <symbol id="i-mias" viewBox="0 0 24 24"><path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/></symbol>
   <symbol id="i-pagekeeper" viewBox="0 0 24 24"><path d="M10 2v8l3-3 3 3V2"/><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/></symbol>
   <symbol id="i-ajustes" viewBox="0 0 24 24"><path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/></symbol>
-  <symbol id="i-contraste" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 18a6 6 0 0 0 0-12v12z"/></symbol>
   <symbol id="i-imagen" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></symbol>
   <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
   <symbol id="i-lenguas" viewBox="0 0 24 24"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></symbol>
@@ -859,7 +717,7 @@ mark { background: #ffe08a; color: #2a1d12; border-radius: 2px; padding: 0 1px; 
 <div class="copete copete-expo" id="copete-expo" hidden><div class="chapas" id="chapas-expo" role="toolbar" data-ta="aria-label:barra_label" aria-label="Filtros"></div></div>
 <main class="expositor" id="expositor" hidden data-ta="aria-label:expositor_label" aria-label="Portadas de la biblioteca"></main>
 
-<footer><span data-th="pie">Documentos compartidos en el <a href="https://t.me/ChatGPTedu/21753" target="_blank" rel="noopener">tema Biblioteca digital</a> del grupo <a href="../">ChatGPT-IA-edu</a>. Cada uno conserva su autoría y su licencia; aquí solo se guardan los que la licencia permite.</span> · <a href="../privacidad.html" data-t="privacidad">Privacidad</a> · <a href="https://github.com/ChatGPT-IA-edu/ChatGPT-IA-edu.github.io/blob/main/biblioteca/CHANGELOG.md" target="_blank" rel="noopener"><span data-t="version">Versión</span> 1.15.6</a></footer>
+<footer><span data-th="pie">Documentos compartidos en el <a href="https://t.me/ChatGPTedu/21753" target="_blank" rel="noopener">tema Biblioteca digital</a> del grupo <a href="../">ChatGPT-IA-edu</a>. Cada uno conserva su autoría y su licencia; aquí solo se guardan los que la licencia permite.</span> · <a href="../privacidad.html" data-t="privacidad">Privacidad</a> · <a href="https://github.com/ChatGPT-IA-edu/ChatGPT-IA-edu.github.io/blob/main/biblioteca/CHANGELOG.md" target="_blank" rel="noopener"><span data-t="version">Versión</span> 1.16.0</a></footer>
 
 <div class="nota" id="nota" aria-hidden="true"></div>
 
@@ -877,62 +735,6 @@ mark { background: #ffe08a; color: #2a1d12; border-radius: 2px; padding: 0 1px; 
         <div class="ficha-cuerpo" id="ficha-cuerpo"></div>
         <div class="acciones" id="acciones"></div>
       </article>
-    </div>
-  </div>
-</div>
-
-<div class="lector" id="lector" hidden role="dialog" aria-modal="true" data-ta="aria-label:lector" aria-label="Lector">
-  <div class="lector-barra">
-    <button type="button" class="btn-icono volver" id="lector-volver" data-ta="title:volver_ficha_t" title="Vuelve a la ficha del libro"><svg class="i"><use href="#i-atras"/></svg><span data-t="ficha">Ficha</span></button>
-    <button type="button" class="btn-icono volver" id="b-indice" aria-expanded="false" data-ta="title:indice_t" title="Índice y páginas en miniatura: para ir rápido a cualquier parte"><svg class="i"><use href="#i-indice"/></svg><span data-t="indice">Índice</span></button>
-    <div class="t" id="lector-titulo"></div>
-    <div class="lb-buscar" id="lb-buscar">
-      <svg class="i" aria-hidden="true"><use href="#i-buscar"/></svg>
-      <input id="lb-q" type="search" data-ta="placeholder:buscar_libro;aria-label:buscar_libro" placeholder="Buscar en este libro" aria-label="Buscar en este libro" autocomplete="off">
-      <span class="n" id="lb-n"></span>
-      <button type="button" class="btn-icono" id="lb-ant" data-ta="title:lb_ant;aria-label:lb_ant" title="Va a la página anterior donde aparece" aria-label="Va a la página anterior donde aparece"><svg class="i"><use href="#i-izq"/></svg></button>
-      <button type="button" class="btn-icono" id="lb-sig" data-ta="title:lb_sig;aria-label:lb_sig" title="Va a la página siguiente donde aparece" aria-label="Va a la página siguiente donde aparece"><svg class="i"><use href="#i-der"/></svg></button>
-    </div>
-    <button type="button" class="btn-icono" id="lb-abrir" data-ta="title:lb_abrir;aria-label:lb_abrir" title="Busca dentro de este libro" aria-label="Busca dentro de este libro"><svg class="i"><use href="#i-buscar"/></svg></button>
-    <button type="button" class="btn-icono volver" id="b-aspecto" aria-haspopup="dialog" aria-expanded="false" aria-controls="aspecto" data-ta="title:aspecto_t" title="Página clara u oscura, e imágenes en su color"><svg class="i"><use href="#i-contraste"/></svg><span data-t="aspecto">Aspecto</span></button>
-    <button type="button" class="btn-icono" id="lector-bajar" data-ta="title:bajar_pdf;aria-label:bajar_pdf" title="Descarga el documento en PDF" aria-label="Descarga el documento en PDF"><svg class="i"><use href="#i-bajar"/></svg></button>
-    <button type="button" class="btn-icono" id="lector-pantalla" data-ta="title:pantalla_t;aria-label:pantalla" title="Lee a pantalla completa (Esc para salir)" aria-label="Lee a pantalla completa"><svg class="i"><use href="#i-pantalla"/></svg></button>
-    <button type="button" class="btn-icono" id="lector-cerrar" data-ta="title:cerrar_lector;aria-label:cerrar_lector" title="Cierra el libro y vuelve a la estantería" aria-label="Cierra el libro y vuelve a la estantería"><svg class="i"><use href="#i-x"/></svg></button>
-  </div>
-  <div class="aspecto" id="aspecto" hidden role="dialog" data-ta="aria-label:aspecto_label" aria-label="Aspecto de la página">
-    <div class="as-tit" data-t="pagina">Página</div>
-    <div class="as-seg" role="group" data-ta="aria-label:color_pagina" aria-label="Color de la página">
-      <button type="button" data-papel="claro" aria-pressed="true"><svg class="i"><use href="#i-sol"/></svg><span data-t="clara">Clara</span></button>
-      <button type="button" data-papel="oscuro" aria-pressed="false"><svg class="i"><use href="#i-luna"/></svg><span data-t="oscura">Oscura</span></button>
-    </div>
-    <label class="as-img" id="as-img-fila"><input type="checkbox" id="as-img"><span><span data-t="img_color">Imágenes en su color</span><small data-t="img_color_d">Si no, las fotos y los gráficos se invierten con la página y salen en negativo.</small></span></label>
-    <p class="as-nota" id="as-nota"></p>
-  </div>
-  <aside class="ind-panel" id="ind" hidden data-ta="aria-label:ind_label" aria-label="Índice del libro">
-    <div class="ind-pestanas" role="tablist">
-      <button type="button" role="tab" id="tab-ind" aria-selected="true" data-t="indice">Índice</button>
-      <button type="button" role="tab" id="tab-pag" aria-selected="false" data-t="paginas">Páginas</button>
-      <button type="button" class="btn-icono" id="ind-cerrar" data-ta="title:cierra_indice;aria-label:cierra_indice" title="Cierra el índice" aria-label="Cierra el índice"><svg class="i"><use href="#i-x"/></svg></button>
-    </div>
-    <div class="ind-cuerpo" id="ind-lista"></div>
-    <div class="ind-cuerpo miniaturas" id="ind-pags" hidden></div>
-  </aside>
-  <div class="mesa" id="mesa">
-    <div class="marco-libro" id="marco-libro"><div class="hoja" id="hoja"></div></div>
-  </div>
-  <button type="button" class="flecha ant" id="pag-ant" data-ta="title:pag_ant_t;aria-label:pag_ant" title="Página anterior (flecha izquierda)" aria-label="Página anterior"><svg class="i"><use href="#i-izq"/></svg></button>
-  <button type="button" class="flecha sig" id="pag-sig" data-ta="title:pag_sig_t;aria-label:pag_sig" title="Página siguiente (flecha derecha)" aria-label="Página siguiente"><svg class="i"><use href="#i-der"/></svg></button>
-  <button type="button" class="salir-max" id="salir-max" data-ta="title:max_salir_t;aria-label:max_salir_t" title="Vuelve a enseñar las barras del lector"><svg class="i"><use href="#i-reducir"/></svg></button>
-  <div class="lector-pie">
-    <span data-t="p_abrev">p.</span><input id="lp-n" type="number" min="1" inputmode="numeric" data-ta="aria-label:ir_pagina" aria-label="Ir a la página"><span id="lp-total"></span>
-    <span class="sep"></span>
-    <button type="button" class="btn-icono" id="z-menos" data-ta="title:z_menos;aria-label:z_menos" title="Reduce el tamaño" aria-label="Reduce el tamaño"><svg class="i"><use href="#i-menos"/></svg></button>
-    <button type="button" class="btn-icono z100" id="z-0" data-ta="title:z0_t" title="Vuelve al tamaño que cabe en la pantalla (tecla 0). Para ampliar: rueda del ratón (en la lectura continua, Ctrl + rueda), pellizco o doble clic; para moverte, arrastra">100 %</button>
-    <button type="button" class="btn-icono" id="z-mas" data-ta="title:z_mas;aria-label:z_mas" title="Aumenta el tamaño" aria-label="Aumenta el tamaño"><svg class="i"><use href="#i-mas"/></svg></button>
-    <span class="sep"></span>
-    <div class="modos" role="group" data-ta="aria-label:forma_leer" aria-label="Forma de leer">
-      <button type="button" id="modo-libro" aria-pressed="true" data-ta="title:modo_libro_t" title="Como un libro: se pasan las páginas (dos a la vez si cabe)"><svg class="i"><use href="#i-doble"/></svg><span data-t="libro">Libro</span></button>
-      <button type="button" id="modo-cont" aria-pressed="false" data-ta="title:modo_cont_t" title="Continua: una página debajo de otra, bajando con la rueda o el dedo"><svg class="i"><use href="#i-continua"/></svg><span data-t="continua">Continua</span></button>
     </div>
   </div>
 </div>
@@ -1897,18 +1699,6 @@ function tocoLectura(l, txt) {
   guardarLecturas(); refrescarLecturas(); abrir(l.id, true); avisar(txt + ' ' + T('solo_nav'), 2500);
   if (foco && $('#' + foco)) $('#' + foco).focus({ preventScroll: true });
 }
-// Al pasar de página se apunta por dónde va (desde la segunda: abrir y cerrar no cuenta como empezar)
-let avisoFinal = null;
-function anotarPagina() {
-  const l = LT.l; if (!l || !LT.n) return;
-  // Una página que termina de pintarse después de cerrar el lector no cuenta: la ficha ya enseña dónde se dejó
-  if (!$('#lector').classList.contains('ver')) return;
-  const pl = pliego(LT.p).filter(Boolean), p = pl[0], r = LECT[l.id];
-  if (!r && p <= 1) return;
-  LECT[l.id] = { ...r, p, n: LT.n, t: Date.now() };
-  guardarLecturas();
-  if (pl[pl.length - 1] >= LT.n && LT.n > 1 && estadoDe(l.id) !== 'leido' && avisoFinal !== l.id) { avisoFinal = l.id; avisar(T('al_final'), 6000); }
-}
 function cerrar(sinHistoria) {
   if (abiertoId == null) return;
   const id = abiertoId; abiertoId = null;
@@ -1923,430 +1713,62 @@ function cerrar(sinHistoria) {
   if (!sinHistoria && location.hash) history.pushState(null, '', location.pathname + location.search);
 }
 
-/* Lector */
-let pdfjs = null;
-const DOCS = {};
-const LT = { l: null, doc: null, n: 0, p: 1, dos: false, zoom: 1, base: null, q: '', aciertos: [], ocupado: false, modo: 'libro' };
-async function cargarPdfjs() {
-  if (!pdfjs) { pdfjs = await import('./pdfjs/pdf.min.mjs'); pdfjs.GlobalWorkerOptions.workerSrc = 'pdfjs/pdf.worker.min.mjs'; }
-  return pdfjs;
+/* Lector: el común, en lector/ (ADR 17), que se pide al abrir el primer libro. Aquí, lo que es de la Sala: de dónde sale cada
+   libro, por dónde se va, el buscador y el aspecto guardado */
+const urlPdf = l => l.pdf;   // la copia, sea un PDF o un EPUB
+const nombreArchivo = l => l.corto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\w]+/g, '-').replace(/^-|-$/g, '').toLowerCase() + (l.epub ? '.epub' : '.pdf');
+let visor = null, visorPide = null, leyendo = null, avisoFinal = null;
+// Dónde está en un texto lo que se busca, con las mismas reglas que el buscador de la Sala
+function buscadorDelLector(q) {
+  const C = analizar(q); if (C.vacia) return null;
+  return t => {
+    const ts = tokens(t); if (!cumple(ts, C)) return [];
+    const r = ts.filter(x => C.palabras.some(w => x.t.startsWith(w))).map(x => [x.a, x.b]);
+    for (const f of C.frases) for (let i = 0; i + f.length <= ts.length; i++) if (f.every((w, j) => ts[i + j].t === w)) r.push([ts[i].a, ts[i + f.length - 1].b]);
+    return r.sort((a, b) => a[0] - b[0]);
+  };
 }
-function urlPdf(l) { return l.pdf; }
+const temaSala = () => window.cieTema && cieTema.actual() === 'dark' ? 'dark' : 'light';
+const pedirVisor = () => visorPide ||= import('./lector/lector.js?v=1.16.0').then(m => visor = m.crearLector({
+  rueda: 'amplia', tema: () => temaSala() === 'dark' ? 'oscuro' : 'claro', buscador: buscadorDelLector,
+  volver: { get texto() { return T('ficha'); }, get titulo() { return T('volver_ficha_t'); } },
+  imagenesEnColor: sessionStorage.getItem('salaImgColor') === '1',   // de serie se invierten con la página (ADR 8)
+  textos: { get buscar() { return T('buscar_libro'); }, get cerrar() { return T('cerrar_lector'); } },
+  alCambiar: anotarLectura,
+  // La página clara u oscura elegida dura mientras el tema no cambie, y solo en esta pestaña, como el tema (ADR 8)
+  alAspecto({ papel, imagenesEnColor }) {
+    try { papel ? sessionStorage.setItem('salaPapel', JSON.stringify({ papel, tema: temaSala() })) : sessionStorage.removeItem('salaPapel'); sessionStorage.setItem('salaImgColor', imagenesEnColor ? '1' : '0'); } catch (e) {}
+  },
+  // Con la X se vuelve a la estantería; con «Ficha», Escape o el botón de atrás, a la ficha
+  alCerrar(_, conBoton) { leyendo = null; refrescarLecturas(); if (abiertoId == null) return; abrir(abiertoId, true); if (conBoton) cerrar(); },
+})).catch(e => { visorPide = null; throw e; });
 async function leer(l, p) {
   if (!l.abierta) { window.open(l.url || l.telegram, '_blank', 'noopener'); return; }
-  const lec = $('#lector');
+  leyendo = l;
+  try { await pedirVisor(); } catch (e) { leyendo = null; avisar(T('no_descarga')); return; }
+  if (leyendo !== l) return;
   // Cada libro se abre como se dejó: forma de leer, tamaño y, si se vuelve a la misma página, el sitio exacto.
   // Un libro sin nada guardado toma la forma de leer del último que se ha leído.
-  const v = (LECT[l.id] || {}).v, ultimo = ultimaLectura(), previa = ultimo && LECT[ultimo.id].v;
-  LT.l = l; LT.p = p || (v && v.p) || 1; LT.base = null; LT.doc = null; $('#mesa').classList.remove('ampliada');
-  ponerModo(v ? v.m : previa ? previa.m : LT.modo); LT.zoom = v ? v.z : 1;
-  $('#hoja').innerHTML = ''; $('#mesa').scrollTo(0, 0);
-  $('#lector-titulo').textContent = l.titulo;
-  cerrarIndice(); $('#ind-pags').dataset.libro = '';
-  $('#hoja').innerHTML = `<div class="cara uno"><div class="cargando">${T('abriendo')}</div></div>`;
-  lec.hidden = false; requestAnimationFrame(() => lec.classList.add('ver'));
-  colocarPie();
-  const pj = await cargarPdfjs();
-  const clave = l.id;
-  cargarTexto(l.id).then(() => { if (LT.l === l) buscarEnLibro(false); });
-  if (!DOCS[clave]) DOCS[clave] = pj.getDocument({ url: urlPdf(l) }).promise;
-  LT.doc = await DOCS[clave]; LT.n = LT.doc.numPages;
-  const p1 = await LT.doc.getPage(1); const vp = p1.getViewport({ scale: 1 });
-  LT.base = { w: vp.width, h: vp.height };
-  $('#lp-total').textContent = '/ ' + LT.n; $('#lp-n').max = LT.n;
-  $('#lb-q').value = consulta && resultados.get(l.id) ? consulta : '';
-  buscarEnLibro(false);
-  await mostrar(LT.p, 0);
-  if (LT.zoom > 1) $('#mesa').classList.add('ampliada');
-  if (v && v.p === primeraVista() && (v.x || v.y)) {
-    const mesa = $('#mesa');
-    requestAnimationFrame(() => requestAnimationFrame(() => { mesa.scrollLeft = v.x * mesa.scrollWidth; mesa.scrollTop = v.y * mesa.scrollHeight; }));
-  }
-  $('#pag-sig').focus({ preventScroll: true });
-}
-// La primera página que se ve: a doble página, la de la izquierda, como la que se apunta para seguir leyendo
-const primeraVista = () => LT.modo === 'continua' ? LT.p : pliego(LT.p).filter(Boolean)[0];
-// La vista de cada libro (forma de leer, tamaño, página y sitio en ella), junto a la página por la que va
-function anotarVista() {
-  const l = LT.l, r = l && LECT[l.id], mesa = $('#mesa');
-  if (!r || !LT.doc || !$('#lector').classList.contains('ver')) return;
-  const frac = (a, total, ver) => total > ver ? Math.round(a / total * 1e4) / 1e4 : 0;
-  r.v = { m: LT.modo, z: LT.zoom, p: primeraVista(), x: frac(mesa.scrollLeft, mesa.scrollWidth, mesa.clientWidth), y: frac(mesa.scrollTop, mesa.scrollHeight, mesa.clientHeight) };
-  guardarLecturas();
-}
-let vistaPendiente = null;
-const anotarVistaLuego = () => { clearTimeout(vistaPendiente); vistaPendiente = setTimeout(anotarVista, 400); };
-$('#mesa').addEventListener('scroll', anotarVistaLuego, { passive: true });
-function pliego(p) {
-  if (!LT.dos) return [p];
-  if (p <= 1) return [null, 1];
-  const izq = p % 2 === 0 ? p : p - 1;
-  return [izq, izq + 1 <= LT.n ? izq + 1 : null];
-}
-function medidas() {
-  const mesa = $('#mesa'), W = mesa.clientWidth, H = mesa.clientHeight;
-  if (LT.modo === 'continua') {
-    LT.dos = false;
-    const w = Math.min(W - (W < 820 ? 16 : 120), 880);
-    return { w: Math.floor(w * LT.zoom), h: Math.floor(w * LT.base.h / LT.base.w * LT.zoom) };
-  }
-  LT.dos = W > 900 && W > H * 1.15;
-  const margenX = W < 820 ? 16 : 150, margenY = W < 820 ? 70 : 90;
-  const ratio = LT.base.h / LT.base.w, cols = LT.dos ? 2 : 1;
-  let h = H - margenY, w = h / ratio;
-  if (w * cols > W - margenX) { w = (W - margenX) / cols; h = w * ratio; }
-  return { w: Math.floor(w * LT.zoom), h: Math.floor(h * LT.zoom) };
-}
-const CACHE = new Map();
-async function lienzo(n, w, h) {
-  const clave = `${LT.l.id}:${n}:${w}`;
-  if (CACHE.has(clave)) return CACHE.get(clave);
-  const prom = (async () => {
-    const pag = await LT.doc.getPage(n);
-    const esc = w / pag.getViewport({ scale: 1 }).width;
-    const vp = pag.getViewport({ scale: esc * Math.min(2, devicePixelRatio || 1) });
-    const c = document.createElement('canvas'); c.width = Math.floor(vp.width); c.height = Math.floor(vp.height);
-    await pag.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
-    try { c.regiones = await regionesDeImagen(pag, vp, c); } catch (e) { c.regiones = []; }
-    return c;
-  })();
-  CACHE.set(clave, prom);
-  if (CACHE.size > 40) CACHE.delete(CACHE.keys().next().value);
-  return prom;
-}
-// Copia de la página para ponerla en pantalla y, si tiene ilustraciones, su capa: esas zonas sin filtro, para la página oscura
-function copia(c) {
-  const d = document.createElement('canvas'); d.width = c.width; d.height = c.height; d.getContext('2d').drawImage(c, 0, 0);
-  d.regiones = c.regiones;
-  if (!c.regiones?.length) return d;
-  const f = document.createDocumentFragment(), k = document.createElement('canvas'), x = k.getContext('2d');
-  k.className = 'capa-img'; k.width = c.width; k.height = c.height;
-  for (const r of c.regiones) {
-    // Un píxel de margen para que no asome el borde invertido por el redondeo
-    const rx = Math.floor(r.x) + 1, ry = Math.floor(r.y) + 1, ra = Math.ceil(r.ancho) - 2, rh = Math.ceil(r.alto) - 2;
-    if (ra > 0 && rh > 0) x.drawImage(c, rx, ry, ra, rh, rx, ry, ra, rh);
-  }
-  f.append(d, k); return f;
-}
-/* Dónde pinta la página sus imágenes, en píxeles del lienzo. De PageKeeper (js/lector.js e imagenes-pdf.js, del
-   mismo autor, licencia MIT): cada imagen se pinta sobre el cuadrado unidad, así que su sitio sale de la matriz
-   acumulada en ese punto de la lista de operaciones. */
-const componerMatriz = (a, b) => [a[0] * b[0] + a[2] * b[1], a[1] * b[0] + a[3] * b[1], a[0] * b[2] + a[2] * b[3], a[1] * b[2] + a[3] * b[3], a[0] * b[4] + a[2] * b[5] + a[4], a[1] * b[4] + a[3] * b[5] + a[5]];
-async function regionesDeImagen(pag, vp, c) {
-  const { OPS } = pdfjs, lista = await pag.getOperatorList(), pila = [], regiones = [];
-  const pinta = new Set([OPS.paintImageXObject, OPS.paintJpegXObject, OPS.paintInlineImageXObject, OPS.paintImageMaskXObject].filter(v => v != null));
-  let m = vp.transform;
-  for (let i = 0; i < lista.fnArray.length; i++) {
-    const op = lista.fnArray[i];
-    if (op === OPS.save) pila.push(m.slice());
-    else if (op === OPS.restore) m = pila.pop() ?? vp.transform;
-    else if (op === OPS.transform) m = componerMatriz(m, lista.argsArray[i]);
-    else if (pinta.has(op)) {
-      const xs = [m[4], m[0] + m[4], m[2] + m[4], m[0] + m[2] + m[4]], ys = [m[5], m[1] + m[5], m[3] + m[5], m[1] + m[3] + m[5]];
-      const x = Math.min(...xs), y = Math.min(...ys), w = Math.max(...xs) - x, h = Math.max(...ys) - y;
-      if (w >= 4 && h >= 4) regiones.push({ x, y, ancho: w, alto: h });   // las de un píxel son rellenos o filetes
-    }
-  }
-  // Una imagen casi a toda plana (o varias en bandas que la cubren) puede ser la página escaneada, que se invierte
-  // con lo demás, o una ilustración a sangre, como muchas portadas, que conserva su color
-  const area = r => r.ancho * r.alto, pagina = c.width * c.height;
-  const ilus = regiones.filter(r => area(r) < pagina * .7);
-  const plana = ilus.length < regiones.length || ilus.reduce((s, r) => s + area(r), 0) >= pagina * .85;
-  if (!plana) return ilus;
-  if (await esIlustracion(pag, c)) return regiones;
-  return ilus.length < regiones.length ? ilus : [];
-}
-/* Si la imagen que cubre la página es una ilustración o el papel. Un escaneo es casi todo papel: claro y sin color.
-   Una ilustración tiene poco (menos del 60 %) o, si tiene más, apenas lleva texto encima: una página de lectura con
-   un fondo de imagen tiene cientos de letras y se invierte como las demás. Medido con las 166 páginas de la Sala con
-   una imagen a toda plana (ADR 8). */
-async function esIlustracion(pag, c) {
-  const k = document.createElement('canvas'), an = 48, al = Math.max(1, Math.round(48 * c.height / c.width));
-  k.width = an; k.height = al;
-  const x = k.getContext('2d', { willReadFrequently: true }); x.drawImage(c, 0, 0, an, al);
-  const d = x.getImageData(0, 0, an, al).data;
-  let claro = 0;
-  for (let i = 0; i < d.length; i += 4) {
-    const r = d[i], g = d[i + 1], b = d[i + 2];
-    if (.2126 * r + .7152 * g + .0722 * b > 170 && Math.max(r, g, b) - Math.min(r, g, b) < 40) claro++;
-  }
-  const papel = claro / (an * al);
-  if (papel < .6) return true;
-  if (papel >= .85) return false;
-  const letras = (await pag.getTextContent()).items.reduce((s, it) => s + (it.str || '').replace(/\s/g, '').length, 0);
-  return letras < 300;
-}
-// Resalta en la página los renglones con lo buscado: la frase entera si cabe en uno; si no, su palabra más larga
-async function marcar(cara, n, w) {
-  cara.querySelectorAll('.marca').forEach(m => m.remove());
-  const C = LT.C;
-  if (!C || C.vacia || !LT.aciertos.includes(n)) return;
-  const pag = await LT.doc.getPage(n);
-  const vp = pag.getViewport({ scale: w / pag.getViewport({ scale: 1 }).width });
-  const items = (await pag.getTextContent()).items.map(it => ({ it, ts: tokens(it.str || '') })).filter(x => x.ts.length);
-  const pintar = new Set();
-  for (const f of C.frases) {
-    const con = items.filter(x => hallarFrase(x.ts, f) >= 0);
-    const larga = [...f].sort((a, b) => b.length - a.length)[0];
-    (con.length ? con : items.filter(x => x.ts.some(t => t.t === larga))).forEach(x => pintar.add(x.it));
-  }
-  for (const p of C.palabras) items.filter(x => tienePalabra(x.ts, p)).forEach(x => pintar.add(x.it));
-  for (const it of pintar) {
-    const tx = pdfjs.Util.transform(vp.transform, it.transform);
-    const alto = Math.hypot(tx[2], tx[3]), ancho = it.width * vp.scale;
-    const m = document.createElement('div'); m.className = 'marca';
-    m.style.cssText = `left:${tx[4]}px;top:${tx[5] - alto}px;width:${ancho}px;height:${alto * 1.15}px`;
-    cara.appendChild(m);
-  }
-}
-async function pintarCara(cara, n, m) {
-  cara.innerHTML = ''; cara.className = cara.className.replace(/\bvacia\b/, '').trim();
-  cara.style.width = m.w + 'px'; cara.style.height = m.h + 'px';
-  if (!n) { cara.classList.add('vacia'); return; }
-  cara.dataset.n = n;
-  const c = await lienzo(n, m.w, m.h);
-  if (cara.dataset.n != n) return;
-  cara.appendChild(copia(c));
-  marcar(cara, n, m.w);
-}
-/* Lectura continua: todas las páginas en columna; se pintan solo las que están a la vista */
-let vigia = null;
-const aLaVista = new Set();
-function construirContinua(m) {
-  const hoja = $('#hoja');
-  if (hoja.classList.contains('continua') && hoja.children.length === LT.n) {
-    // Mismo libro: solo cambian las medidas; el dibujo anterior se estira hasta que llega el nuevo
-    for (const c of hoja.children) { c.style.width = m.w + 'px'; c.style.height = m.h + 'px'; }
-  } else {
-    if (vigia) vigia.disconnect();
-    aLaVista.clear();
-    hoja.className = 'hoja continua'; hoja.innerHTML = '';
-    for (let n = 1; n <= LT.n; n++) {
-      const c = document.createElement('div'); c.className = 'cara unica'; c.dataset.n = n;
-      c.style.width = m.w + 'px'; c.style.height = m.h + 'px';
-      c.innerHTML = `<span class="num">${n}</span>`;
-      hoja.appendChild(c);
-    }
-    vigia = new IntersectionObserver(entradas => {
-      for (const en of entradas) {
-        const c = en.target;
-        if (en.isIntersecting) { aLaVista.add(c); pintarCont(c); }
-        else { aLaVista.delete(c); c.querySelectorAll('canvas, .marca').forEach(x => x.remove()); delete c.dataset.pintada; }
-      }
-    }, { root: $('#mesa'), rootMargin: '900px 0px' });
-    [...hoja.children].forEach(c => vigia.observe(c));
-  }
-  aLaVista.forEach(c => pintarCont(c));
-}
-async function pintarCont(cara) {
-  const m = medidas(), n = +cara.dataset.n;
-  if (cara.dataset.pintada == m.w) return;
-  cara.dataset.pintada = m.w;
-  const c = await lienzo(n, m.w, m.h);
-  if (cara.dataset.pintada != m.w || !cara.isConnected || LT.modo !== 'continua') return;
-  cara.querySelectorAll('canvas, .marca').forEach(x => x.remove());
-  cara.appendChild(copia(c)); marcar(cara, n, m.w);
-}
-function desplazarA(p, suave) {
-  const cara = $('#hoja').children[p - 1], mesa = $('#mesa'); if (!cara) return;
-  const top = cara.getBoundingClientRect().top - mesa.getBoundingClientRect().top + mesa.scrollTop - 12;
-  mesa.scrollTo({ top, behavior: suave && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'auto' });
-}
-// Al bajar, el pie dice en qué página se está
-$('#mesa').addEventListener('scroll', () => {
-  if (LT.modo !== 'continua' || !LT.doc) return;
-  cancelAnimationFrame(desplazarA.raf);
-  desplazarA.raf = requestAnimationFrame(() => {
-    const mesa = $('#mesa'), linea = mesa.getBoundingClientRect().top + mesa.clientHeight * .4;
-    const caras = $('#hoja').children;
-    let lo = 0, hi = caras.length - 1;
-    while (lo < hi) { const mid = (lo + hi) >> 1; if (caras[mid].getBoundingClientRect().bottom < linea) lo = mid + 1; else hi = mid; }
-    if (LT.p !== lo + 1) { LT.p = lo + 1; actualizarPie(); }
+  const r = LECT[l.id] || {}, v = r.v, ultimo = ultimaLectura(), previa = ultimo && LECT[ultimo.id].v, deModo = m => m === 'continua' ? 'seguida' : m;
+  const sitio = v && v.p != null && (!p || p === r.p);
+  let papel = null; try { const e = JSON.parse(sessionStorage.getItem('salaPapel')); if (e && e.tema === temaSala()) papel = e.papel; } catch (e) {}
+  visor.ponerIdioma(LANG); visor.ponerAspecto({ papel });
+  const lugares = l.epub ? fetch(`datos/lugares/${l.id}.json`).then(x => x.json()).catch(() => null) : null;
+  visor.abrir({
+    id: String(l.id), archivo: urlPdf(l), titulo: l.titulo, lengua: l.idioma, nombre: nombreArchivo(l),
+    datos: l.epub ? lugares.then(paginas => ({ paginas })) : cargarTexto(l.id).then(() => ({ indice: INDICES[l.id] || [], textos: TEXTO[l.id].paginas })),
+    estado: v ? { ...v, m: deModo(v.m) } : { m: previa ? deModo(previa.m) : undefined }, destino: sitio ? null : p || 1,
+    buscar: consulta && resultados.get(l.id) ? consulta : '',
   });
-});
-function ponerModo(modo) {
-  LT.modo = modo === 'continua' ? 'continua' : 'libro';
-  $('#lector').classList.toggle('continua', LT.modo === 'continua');
-  $('#modo-libro').setAttribute('aria-pressed', String(LT.modo === 'libro'));
-  $('#modo-cont').setAttribute('aria-pressed', String(LT.modo === 'continua'));
-  if (vigia) { vigia.disconnect(); vigia = null; }
 }
-function cambiarModo(modo) {
-  if (LT.modo === modo) return;
-  ponerModo(modo); LT.zoom = 1;
-  $('#mesa').classList.remove('ampliada');
-  $('#hoja').innerHTML = ''; $('#mesa').scrollTo(0, 0);
-  if (LT.doc) mostrar(LT.p, 0);
-  anotarVistaLuego();
+// Por dónde va y cómo lo lee (desde la segunda página: abrir y cerrar no cuenta como empezar)
+function anotarLectura({ estado, numero, total, final }) {
+  const l = leyendo; if (!l) return;
+  const r = LECT[l.id]; if (!r && numero <= 1) return;
+  LECT[l.id] = { ...r, p: numero, n: total, v: { ...estado, m: estado.m === 'seguida' ? 'continua' : estado.m }, t: Date.now() };
+  guardarLecturas();
+  if (final && total > 1 && estadoDe(l.id) !== 'leido' && avisoFinal !== l.id) { avisoFinal = l.id; visor.nota(T('al_final'), 6000); }
 }
-async function mostrar(p, dir, mantener) {
-  if (!LT.base) return;
-  if (LT.modo === 'continua') {
-    p = Math.max(1, Math.min(LT.n, p));
-    const m = medidas(), desde = LT.p;
-    construirContinua(m);
-    LT.p = p; actualizarPie();
-    if (!mantener) desplazarA(p, dir && Math.abs(p - desde) <= 2);
-    return;
-  }
-  if (LT.ocupado) { LT.pendiente = [p, 0]; return; }
-  p = Math.max(1, Math.min(LT.n, p));
-  const m = medidas(), antes = pliego(LT.p), ahora = pliego(p);
-  const hoja = $('#hoja');
-  hoja.className = 'hoja ' + (LT.dos ? 'dos' : 'uno');
-  const animar = dir && !matchMedia('(prefers-reduced-motion: reduce)').matches && hoja.children.length === ahora.length && antes.join() !== ahora.join();
-  LT.p = p;
-  actualizarPie();
-  if (!animar) {
-    hoja.innerHTML = '';
-    for (const [i, n] of ahora.entries()) {
-      const cara = document.createElement('div'); cara.className = 'cara ' + (LT.dos ? (i === 0 ? 'izq' : 'der') : 'unica');
-      hoja.appendChild(cara); pintarCara(cara, n, m);
-    }
-    precargar(m); return;
-  }
-  LT.ocupado = true;
-  const caras = [...hoja.children];
-  // Prepara las páginas nuevas antes de girar
-  const lienzos = await Promise.all(ahora.map(n => n ? lienzo(n, m.w, m.h) : null));
-  const hojilla = document.createElement('div'); hojilla.className = 'hojilla';
-  hojilla.style.width = m.w + 'px'; hojilla.style.height = m.h + 'px';
-  const delante = document.createElement('div'); delante.className = 'delante';
-  const dorso = document.createElement('div'); dorso.className = 'dorso';
-  hojilla.append(delante, dorso);
-  let giro, fin;
-  if (LT.dos) {
-    const ladoGira = dir > 0 ? caras[1] : caras[0];
-    const queda = dir > 0 ? caras[0] : caras[1];
-    const cubre = dir > 0 ? caras[1] : caras[0];
-    const vieja = ladoGira.querySelector('canvas');
-    if (vieja) delante.appendChild(copia(vieja)); else delante.style.background = 'transparent';
-    const nuevaDorso = dir > 0 ? lienzos[0] : lienzos[1];
-    if (nuevaDorso) dorso.appendChild(copia(nuevaDorso)); else dorso.style.background = 'transparent';
-    hojilla.style.left = dir > 0 ? m.w + 'px' : '0px';
-    hojilla.style.transformOrigin = dir > 0 ? 'left center' : 'right center';
-    giro = dir > 0 ? 'rotateY(-180deg)' : 'rotateY(180deg)';
-    // Debajo de la hoja que gira, la página nueva de ese lado
-    await pintarCara(cubre, dir > 0 ? ahora[1] : ahora[0], m);
-    fin = async () => { await pintarCara(queda, dir > 0 ? ahora[0] : ahora[1], m); };
-  } else {
-    const vieja = caras[0].querySelector('canvas');
-    if (dir > 0) {
-      if (vieja) delante.appendChild(copia(vieja));
-      hojilla.style.left = '0px'; hojilla.style.transformOrigin = 'left center'; giro = 'rotateY(-100deg)';
-      await pintarCara(caras[0], ahora[0], m);
-      fin = async () => {};
-    } else {
-      if (lienzos[0]) delante.appendChild(copia(lienzos[0]));
-      hojilla.style.left = '0px'; hojilla.style.transformOrigin = 'left center';
-      hojilla.style.transform = 'rotateY(-100deg)'; giro = 'rotateY(0deg)';
-      fin = async () => { await pintarCara(caras[0], ahora[0], m); };
-    }
-  }
-  hoja.appendChild(hojilla);
-  const desde = hojilla.style.transform || 'rotateY(0deg)';
-  const an = hojilla.animate([{ transform: desde, opacity: 1 }, { transform: giro, opacity: LT.dos ? 1 : (dir > 0 ? .2 : 1) }], { duration: LT.dos ? 620 : 420, easing: 'cubic-bezier(.45,.05,.35,1)' });
-  const acabar = async () => {
-    try { await fin(); } finally {
-      hojilla.remove(); LT.ocupado = false; precargar(m);
-      if (LT.pendiente) { const [pp, dd] = LT.pendiente; LT.pendiente = null; mostrar(pp, dd); }
-    }
-  };
-  an.onfinish = acabar; an.oncancel = acabar;
-}
-function precargar(m) {
-  const sig = pliego(Math.min(LT.n, LT.p + (LT.dos ? 2 : 1)));
-  sig.forEach(n => n && lienzo(n, m.w, m.h));
-}
-function paso() { return LT.dos ? (LT.p <= 1 ? 1 : 2) : 1; }
-function siguiente() { const [a, b] = pliego(LT.p); const ultimo = b || a; if (ultimo < LT.n) mostrar(LT.dos ? (LT.p <= 1 ? 2 : ultimo + 1) : LT.p + 1, 1); }
-function anterior() { const primero = pliego(LT.p).find(Boolean); if (primero > 1) mostrar(LT.dos ? Math.max(1, primero - 1) : LT.p - 1, -1); }
-/* Índice: el del libro, o las páginas en miniatura si no trae */
-let miniVigia = null;
-function indiceDe(l) { return INDICES[l.id] || []; }
-function abrirIndice() {
-  $('#ind').style.setProperty('--barra-h', $('.lector-barra').offsetHeight + 'px');
-  $('#ind').hidden = false; $('#b-indice').setAttribute('aria-expanded', 'true');
-  const ix = indiceDe(LT.l);
-  pestanaIndice(ix.length ? 'ind' : 'pag');
-}
-function cerrarIndice() { $('#ind').hidden = true; $('#b-indice').setAttribute('aria-expanded', 'false'); }
-function pestanaIndice(cual) {
-  $('#tab-ind').setAttribute('aria-selected', String(cual === 'ind'));
-  $('#tab-pag').setAttribute('aria-selected', String(cual === 'pag'));
-  $('#ind-lista').hidden = cual !== 'ind'; $('#ind-pags').hidden = cual !== 'pag';
-  if (cual === 'ind') pintarIndice(); else pintarMiniaturas();
-}
-function pintarIndice() {
-  const ix = indiceDe(LT.l), caja = $('#ind-lista');
-  if (!ix.length) {
-    caja.innerHTML = `<div class="sin">${T('sin_indice')}</div>`;
-    return;
-  }
-  caja.innerHTML = (ix[0].p > 2 ? `<button type="button" class="entrada n1" data-i="-2" data-p="1"><span class="t">${T('principio')}</span><span class="p">1</span></button>` : '') + ix.map((e, i) => `<button type="button" class="entrada n${e.n}" data-i="${i}" data-p="${e.p}"><span class="t">${esc(e.t)}</span><span class="p">${e.p}</span></button>`).join('');
-  marcarIndice(true);
-}
-function marcarIndice(centrar) {
-  if ($('#ind').hidden) return;
-  const ix = indiceDe(LT.l), vistas = pliego(LT.p).filter(Boolean), ult = vistas[vistas.length - 1];
-  let aqui = -1; ix.forEach((e, i) => { if (e.p <= ult) aqui = i; });
-  document.querySelectorAll('#ind-lista .entrada').forEach(b => b.classList.toggle('aqui', +b.dataset.i === aqui));
-  document.querySelectorAll('#ind-pags .mini').forEach(b => b.classList.toggle('aqui', vistas.includes(+b.dataset.p)));
-  if (centrar) { const a = document.querySelector('#ind-lista .entrada.aqui, #ind-pags:not([hidden]) .mini.aqui'); if (a) a.scrollIntoView({ block: 'center' }); }
-}
-function pintarMiniaturas() {
-  const caja = $('#ind-pags');
-  if (caja.dataset.libro != LT.l.id) {
-    caja.dataset.libro = LT.l.id;
-    if (miniVigia) miniVigia.disconnect();
-    caja.style.setProperty('--ar', (LT.base.w / LT.base.h).toFixed(3));
-    let html = ''; for (let n = 1; n <= LT.n; n++) html += `<button type="button" class="mini" data-p="${n}" aria-label="${T('pagina_n', n)}"><span class="hojita"></span>${n}</button>`;
-    caja.innerHTML = html;
-    miniVigia = new IntersectionObserver(es => es.forEach(async en => {
-      if (!en.isIntersecting) return;
-      const b = en.target, h = b.querySelector('.hojita'); miniVigia.unobserve(b);
-      const c = await lienzo(+b.dataset.p, 110, 0); h.appendChild(copia(c));
-    }), { root: caja, rootMargin: '300px 0px' });
-    caja.querySelectorAll('.mini').forEach(b => miniVigia.observe(b));
-  }
-  marcarIndice(true);
-}
-function irDesdeIndice(p) {
-  mostrar(p, p > LT.p ? 1 : -1);
-  if (innerWidth < 1100) cerrarIndice(); else setTimeout(() => marcarIndice(false), 50);
-}
-$('#b-indice').addEventListener('click', () => $('#ind').hidden ? abrirIndice() : cerrarIndice());
-$('#ind-cerrar').addEventListener('click', cerrarIndice);
-$('#tab-ind').addEventListener('click', () => pestanaIndice('ind'));
-$('#tab-pag').addEventListener('click', () => pestanaIndice('pag'));
-$('#ind').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (b) irDesdeIndice(+b.dataset.p); });
-
-function actualizarPie() {
-  const pl = pliego(LT.p).filter(Boolean);
-  $('#lp-n').value = pl[0];
-  $('#pag-ant').disabled = pl[0] <= 1; $('#pag-sig').disabled = pl[pl.length - 1] >= LT.n;
-  $('#z-0').textContent = Math.round(LT.zoom * 100) + ' %';
-  marcarIndice(false);
-  anotarPagina();
-}
-function buscarEnLibro(saltar) {
-  LT.q = $('#lb-q').value;
-  const C = LT.C = analizar(LT.q);
-  LT.aciertos = [];
-  if (!C.vacia) (TEXTO[LT.l.id] || { ts: [] }).ts.forEach((ts, i) => { if (cumple(ts, C)) LT.aciertos.push(i + 1); });
-  $('#lb-n').textContent = !C.vacia ? (LT.aciertos.length ? T('lb_pags', LT.aciertos.length) : T('no_aparece')) : '';
-  $('#lb-ant').disabled = $('#lb-sig').disabled = !LT.aciertos.length;
-  document.querySelectorAll('#hoja .cara[data-n]').forEach(c => marcar(c, +c.dataset.n, parseFloat(c.style.width)));
-  if (saltar && LT.aciertos.length) irAcierto(1);
-}
-function irAcierto(dir) {
-  if (!LT.aciertos.length) return;
-  const pl = pliego(LT.p).filter(Boolean), ult = pl[pl.length - 1], pri = pl[0];
-  let dest = dir > 0 ? LT.aciertos.find(n => n > ult) : [...LT.aciertos].reverse().find(n => n < pri);
-  if (dest == null) dest = dir > 0 ? LT.aciertos[0] : LT.aciertos[LT.aciertos.length - 1];
-  if (!pl.includes(dest)) mostrar(dest, dest > LT.p ? 1 : -1);
-}
-function nombreArchivo(l) { return l.corto.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^\w]+/g, '-').replace(/^-|-$/g, '').toLowerCase() + '.pdf'; }
 async function descargar(l) {
   avisar(T('descargando', cita(l.corto)), 2500);
   try {
@@ -2355,139 +1777,7 @@ async function descargar(l) {
     document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
   } catch (e) { avisar(T('no_descarga')); }
 }
-function cerrarLector(tambienLibro) {
-  ampliarLectura(false);
-  clearTimeout(vistaPendiente); anotarVista();
-  cerrarAspecto();
-  const lec = $('#lector'); lec.classList.remove('ver');
-  refrescarLecturas();
-  if (!tambienLibro && abiertoId != null) abrir(abiertoId, true);
-  setTimeout(() => { lec.hidden = true; if (vigia) { vigia.disconnect(); vigia = null; } $('#hoja').innerHTML = ''; }, 300);
-  if (document.fullscreenElement) document.exitFullscreen();
-  if (tambienLibro) cerrar();
-}
-// Zoom anclado a un punto: lo que hay bajo el dedo o el ratón se queda en su sitio
-function cambiarZoom(z, px, py) {
-  const mesa = $('#mesa'), r = mesa.getBoundingClientRect();
-  const nuevo = Math.max(1, Math.min(4, Math.round(z * 20) / 20));
-  if (nuevo === LT.zoom) return;
-  if (px == null) { px = r.left + mesa.clientWidth / 2; py = r.top + mesa.clientHeight / 2; }
-  const marco = $('#marco-libro').getBoundingClientRect();
-  // Punto del libro (en proporción) que hay bajo el puntero
-  const fx = (px - marco.left) / marco.width, fy = (py - marco.top) / marco.height;
-  LT.zoom = nuevo;
-  mostrar(LT.p, 0, true);
-  requestAnimationFrame(() => {
-    const m2 = $('#marco-libro').getBoundingClientRect();
-    mesa.scrollLeft += (m2.left + fx * m2.width) - px;
-    mesa.scrollTop += (m2.top + fy * m2.height) - py;
-    $('#mesa').classList.toggle('ampliada', LT.zoom > 1);
-    anotarVistaLuego();
-  });
-}
-// Gestos con dedo o ratón: sin ampliar, deslizar o pulsar pasa la página; ampliado, arrastrar mueve el libro.
-// Pellizcar, la rueda con Ctrl (o el pellizco del panel táctil) y el doble toque amplían.
-(() => {
-  const mesa = $('#mesa'), marco = $('#marco-libro'), punteros = new Map();
-  let inicio = null, pinza = null, ultimoToque = 0, inerciaId = 0;
-  const arrastra = () => LT.zoom > 1 || LT.modo === 'continua';
-  // Al soltar el dedo, la página sigue deslizándose un poco y frena
-  const inercia = (vx, vy) => {
-    const paso = () => {
-      if (Math.abs(vx) < .02 && Math.abs(vy) < .02) return;
-      mesa.scrollLeft -= vx * 16; mesa.scrollTop -= vy * 16; vx *= .95; vy *= .95;
-      inerciaId = requestAnimationFrame(paso);
-    };
-    inerciaId = requestAnimationFrame(paso);
-  };
-  mesa.addEventListener('pointerdown', e => {
-    cancelAnimationFrame(inerciaId);
-    if (e.button > 0) return;
-    punteros.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    if (punteros.size === 1) inicio = { x: e.clientX, y: e.clientY, t: Date.now(), sl: mesa.scrollLeft, st: mesa.scrollTop, cara: e.target.closest('.cara'), movido: false, lx: e.clientX, ly: e.clientY, lt: Date.now(), vx: 0, vy: 0 };
-    if (punteros.size === 2) {
-      const [a, b] = [...punteros.values()];
-      const r0 = marco.getBoundingClientRect(), cx = (a.x + b.x) / 2, cy = (a.y + b.y) / 2;
-      pinza = { d: Math.hypot(a.x - b.x, a.y - b.y), cx, cy, ox: cx - r0.left, oy: cy - r0.top, z: LT.zoom };
-      inicio = null;
-    }
-  });
-  addEventListener('pointermove', e => {
-    if (!punteros.has(e.pointerId)) return;
-    punteros.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    if (pinza && punteros.size === 2) {
-      const [a, b] = [...punteros.values()];
-      const f = Math.max(1 / pinza.z, Math.min(4 / pinza.z, Math.hypot(a.x - b.x, a.y - b.y) / pinza.d));
-      marco.style.transformOrigin = `${pinza.ox}px ${pinza.oy}px`;
-      marco.style.transform = `scale(${f})`; pinza.f = f;
-      return;
-    }
-    if (!inicio) return;
-    const dx = e.clientX - inicio.x, dy = e.clientY - inicio.y;
-    if (Math.abs(dx) > 5 || Math.abs(dy) > 5) inicio.movido = true;
-    if (arrastra() && inicio.movido) {
-      mesa.classList.add('arrastre');
-      mesa.scrollLeft = inicio.sl - dx; mesa.scrollTop = inicio.st - dy;
-      const ahora = Date.now(), dt = Math.max(1, ahora - inicio.lt);
-      inicio.vx = .7 * inicio.vx + .3 * (e.clientX - inicio.lx) / dt; inicio.vy = .7 * inicio.vy + .3 * (e.clientY - inicio.ly) / dt;
-      inicio.lx = e.clientX; inicio.ly = e.clientY; inicio.lt = ahora;
-    }
-  });
-  const soltar = e => {
-    if (!punteros.has(e.pointerId)) return;
-    if (pinza && punteros.size === 2) {
-      const f = pinza.f || 1, cx = pinza.cx, cy = pinza.cy, z = pinza.z;
-      marco.style.transform = ''; marco.style.transformOrigin = '';
-      pinza = null; punteros.clear(); inicio = null;
-      if (Math.abs(f - 1) > .03) cambiarZoom(z * f, cx, cy);
-      return;
-    }
-    punteros.delete(e.pointerId);
-    mesa.classList.remove('arrastre');
-    if (!inicio || punteros.size) { inicio = null; return; }
-    const dx = e.clientX - inicio.x, dy = e.clientY - inicio.y, rapido = Date.now() - inicio.t < 400;
-    const cont = LT.modo === 'continua';
-    if (!cont && LT.zoom === 1 && Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) { dx < 0 ? siguiente() : anterior(); }
-    else if (inicio.movido && arrastra()) { if (e.pointerType !== 'mouse' && Date.now() - inicio.lt < 80) inercia(inicio.vx, inicio.vy); }
-    else if (!inicio.movido && rapido) {
-      const ahora = Date.now();
-      if (ahora - ultimoToque < 320) {
-        // Doble toque o doble clic: amplía ahí, o vuelve al tamaño que cabe
-        ultimoToque = 0; clearTimeout(soltar.t);
-        LT.zoom > 1 ? cambiarZoom(1) : cambiarZoom(2.5, e.clientX, e.clientY);
-      } else if (!cont && LT.zoom === 1 && inicio.cara) {
-        ultimoToque = ahora;
-        const cara = inicio.cara, x = e.clientX;
-        soltar.t = setTimeout(() => {
-          if (LT.dos) cara.classList.contains('izq') ? anterior() : siguiente();
-          else (x < mesa.clientWidth / 3 ? anterior() : siguiente());
-        }, 330);
-      } else ultimoToque = ahora;
-    }
-    inicio = null;
-  };
-  addEventListener('pointerup', soltar); addEventListener('pointercancel', soltar);
-  // La rueda amplía y reduce donde está el puntero; para moverse por lo ampliado, se arrastra
-  // En la lectura continua la rueda baja por el libro, como en cualquier lector; con Ctrl, amplía
-  mesa.addEventListener('wheel', e => {
-    if (LT.modo === 'continua' && !e.ctrlKey && !e.metaKey) return;
-    e.preventDefault();
-    cambiarZoom(LT.zoom * Math.exp(-Math.max(-60, Math.min(60, e.deltaY)) * 0.004), e.clientX, e.clientY);
-  }, { passive: false });
-})();
-let reajuste;
-// La barra de abajo sube a la de arriba en pantallas anchas, si el título conserva sitio para leerse
-// (unos 160 px); si no, o en pantallas estrechas, se queda abajo, flotando sobre la página.
-function colocarPie() {
-  if ($('#lector').hidden) return;
-  const pie = $('.lector-pie'), barra = $('.lector-barra'), lector = $('#lector');
-  const abajo = () => { barra.classList.remove('con-pie'); if (pie.parentElement !== lector) { pie.classList.remove('en-barra'); lector.appendChild(pie); } };
-  if (innerWidth <= 820) return abajo();
-  if (pie.parentElement !== barra) { pie.classList.add('en-barra'); barra.classList.add('con-pie'); barra.insertBefore(pie, $('#lb-buscar')); }
-  if ($('#lector-titulo').clientWidth < 160) abajo();
-}
-addEventListener('resize', colocarPie);
-addEventListener('resize', () => { if ($('#lector').hidden || !LT.doc) return; clearTimeout(reajuste); const p = LT.p; reajuste = setTimeout(() => mostrar(p, 0), 150); });
+document.addEventListener('cie:tema', () => visor && visor.ponerTema());
 
 /* Menú contextual de los libros, en la estantería, el carro, la mesa y las portadas */
 function cambioLectura(l, fn, txt) {
@@ -2643,40 +1933,6 @@ function avisar(txt, ms = 3500) {
   clearTimeout(avisoT); avisoT = setTimeout(() => a.classList.remove('ver'), ms);
 }
 
-/* Aspecto de la página: clara u oscura. Sigue el tema de la Sala; lo elegido aquí dura mientras el tema no
-   cambie, y solo en esta pestaña, como el tema (ADR 8) */
-const CLAVE_PAPEL = 'salaPapel';
-let IMG_COLOR = sessionStorage.getItem('salaImgColor') === '1';   // de serie se invierten con la página, como en PageKeeper
-function papelElegido() {
-  try { const e = JSON.parse(sessionStorage.getItem(CLAVE_PAPEL) || 'null'); return e && window.cieTema && e.tema === cieTema.actual() ? e.papel : null; } catch (e) { return null; }
-}
-const papelActual = () => papelElegido() || (window.cieTema && cieTema.actual() === 'dark' ? 'oscuro' : 'claro');
-function aplicarPapel() {
-  const osc = papelActual() === 'oscuro', lec = $('#lector');
-  lec.classList.toggle('papel-oscuro', osc); lec.classList.toggle('img-color', osc && IMG_COLOR);
-  document.querySelectorAll('.as-seg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.papel === papelActual())));
-  $('#as-img-fila').hidden = !osc; $('#as-img').checked = IMG_COLOR;
-  $('#as-nota').textContent = T(papelElegido() ? 'as_elegida' : 'as_sigue');
-}
-function abrirAspecto() {
-  const b = $('#b-aspecto'), p = $('#aspecto'); p.hidden = false; b.setAttribute('aria-expanded', 'true');
-  const r = b.getBoundingClientRect();
-  p.style.left = Math.max(8, Math.min(innerWidth - p.offsetWidth - 8, r.right - p.offsetWidth)) + 'px';
-  p.style.top = (r.bottom + 6) + 'px';
-  p.querySelector('[aria-pressed="true"]').focus();
-}
-function cerrarAspecto() { $('#aspecto').hidden = true; $('#b-aspecto').setAttribute('aria-expanded', 'false'); }
-$('#b-aspecto').addEventListener('click', () => $('#aspecto').hidden ? abrirAspecto() : cerrarAspecto());
-document.querySelectorAll('.as-seg button').forEach(b => b.addEventListener('click', () => {
-  const tema = window.cieTema ? cieTema.actual() : 'light', siguiendo = (tema === 'dark' ? 'oscuro' : 'claro') === b.dataset.papel;
-  try { siguiendo ? sessionStorage.removeItem(CLAVE_PAPEL) : sessionStorage.setItem(CLAVE_PAPEL, JSON.stringify({ papel: b.dataset.papel, tema })); } catch (e) {}
-  aplicarPapel();
-}));
-$('#as-img').addEventListener('change', e => { IMG_COLOR = e.target.checked; try { sessionStorage.setItem('salaImgColor', IMG_COLOR ? '1' : '0'); } catch (x) {} aplicarPapel(); });
-document.addEventListener('pointerdown', e => { if (!$('#aspecto').hidden && !e.target.closest('#aspecto, #b-aspecto')) cerrarAspecto(); });
-document.addEventListener('cie:tema', aplicarPapel);
-aplicarPapel();
-
 /* Leyenda plegada */
 function abrirLeyenda() { $('#leyenda').hidden = false; $('#b-leyenda').setAttribute('aria-expanded', 'true'); }
 function cerrarLeyenda() { $('#leyenda').hidden = true; $('#b-leyenda').setAttribute('aria-expanded', 'false'); }
@@ -2714,12 +1970,11 @@ function traducirPagina() {
 function cambiarIdioma(l) {
   if (!IDIOMAS_UI.includes(l) || !TEXTOS[l] || l === LANG) return;
   LANG = l; try { localStorage.setItem('language', l); } catch (e) {}
-  traducirPagina(); rotularTema(); aplicarPapel();
+  traducirPagina(); rotularTema();
   if (!LIBROS.length) return;
   indexar(); pintar(); cambiaronEtiquetas();
   if ($('#q').value) alEscribir();
   if (abiertoId != null) abrir(abiertoId, true);
-  if (!$('#lector').hidden && LT.doc) { $('#lb-n').textContent = ''; buscarEnLibro(false); }
 }
 $('#idioma-ui').addEventListener('change', e => cambiarIdioma(e.target.value));
 traducirPagina();
@@ -2746,50 +2001,12 @@ $('#salir-aula').addEventListener('click', () => { try { parent.postMessage({ sa
 $('#limpiar').addEventListener('click', () => { $('#q').value = ''; alEscribir(); $('#q').focus(); });
 $('#cerrar').addEventListener('click', () => cerrar());
 $('#capa').addEventListener('click', e => { if (e.target.id === 'capa') cerrar(); else if (!e.target.closest('#b-compartir')) { const m = $('#menu-compartir'); if (m) m.classList.remove('ver'); } });
-$('#lector-volver').addEventListener('click', () => cerrarLector(false));
-$('#lector-cerrar').addEventListener('click', () => cerrarLector(true));
-/* Ampliar la zona de lectura: fuera las barras y, si el navegador lo permite, pantalla completa (en el iPhone no hay:
-   se quedan solo sin barras). Se vuelve con el botón de la esquina, con Esc o al salir de la pantalla completa */
-function ampliarLectura(si) {
-  const lec = $('#lector'); if (lec.classList.contains('max') === si) return;
-  lec.classList.toggle('max', si);
-  if (si) { const f = lec.requestFullscreen || lec.webkitRequestFullscreen; if (f) try { const r = f.call(lec); if (r && r.catch) r.catch(() => {}); } catch (e) {} }
-  else if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
-  dispatchEvent(new Event('resize'));
-  if (!si) $('#lector-pantalla').focus({ preventScroll: true });
-}
-$('#lector-pantalla').addEventListener('click', () => ampliarLectura(true));
-$('#salir-max').addEventListener('click', () => ampliarLectura(false));
-document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) ampliarLectura(false); });
-$('#lector-bajar').addEventListener('click', () => LT.l && descargar(LT.l));
-$('#pag-sig').addEventListener('click', siguiente);
-$('#pag-ant').addEventListener('click', anterior);
-$('#z-mas').addEventListener('click', () => cambiarZoom(LT.zoom + .5));
-$('#z-menos').addEventListener('click', () => cambiarZoom(LT.zoom - .5));
-$('#z-0').addEventListener('click', () => cambiarZoom(1));
-$('#modo-libro').addEventListener('click', () => cambiarModo('libro'));
-$('#modo-cont').addEventListener('click', () => cambiarModo('continua'));
-$('#lp-n').addEventListener('change', () => { const n = +$('#lp-n').value; if (n >= 1 && n <= LT.n) mostrar(n, n > LT.p ? 1 : -1); });
-let lbEspera;
-$('#lb-q').addEventListener('input', () => { clearTimeout(lbEspera); lbEspera = setTimeout(() => buscarEnLibro(false), 200); });
-$('#lb-q').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); buscarEnLibro(false); irAcierto(e.shiftKey ? -1 : 1); } });
-$('#lb-sig').addEventListener('click', () => irAcierto(1));
-$('#lb-ant').addEventListener('click', () => irAcierto(-1));
-$('#lb-abrir').addEventListener('click', () => { $('#lb-buscar').classList.toggle('ver'); if ($('#lb-buscar').classList.contains('ver')) $('#lb-q').focus(); });
 $('#aviso').addEventListener('click', () => $('#aviso').classList.remove('ver'));
 $('#btn-tema').addEventListener('click', () => { cieTema.alternar(); });
 document.addEventListener('cie:tema', rotularTema); rotularTema();
 document.addEventListener('keydown', e => {
-  if (!$('#lector').hidden && !e.target.closest('input')) {
-    if (LT.modo === 'continua' && (e.key === 'ArrowDown' || e.key === 'ArrowUp' || e.key === ' ')) { e.preventDefault(); $('#mesa').scrollBy({ top: (e.key === 'ArrowUp' ? -1 : 1) * (e.key === ' ' ? $('#mesa').clientHeight * .85 : 80) }); return; }
-    if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); siguiente(); return; }
-    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); anterior(); return; }
-    if (e.key === '+' || e.key === '=') { e.preventDefault(); cambiarZoom(LT.zoom + .5); return; }
-    if (e.key === '-') { e.preventDefault(); cambiarZoom(LT.zoom - .5); return; }
-    if (e.key === '0') { e.preventDefault(); cambiarZoom(1); return; }
-  }
+  if (visor && visor.abierto) return;   // el lector atiende sus teclas
   if (e.key !== 'Escape') return;
-  if (!$('#aspecto').hidden) { cerrarAspecto(); $('#b-aspecto').focus(); return; }
   if (!$('#leyenda').hidden) { cerrarLeyenda(); $('#b-leyenda').focus(); return; }
   if (!$('#panel-como').hidden) { cerrarComo(); $('#b-como').focus(); return; }
   if (!$('#panel-etiq').hidden) { cerrarEtiquetas(); return; }
@@ -2798,15 +2015,12 @@ document.addEventListener('keydown', e => {
   if (!$('#panel-idioma').hidden) { cerrarIdioma(); return; }
   if (!$('#panel-tema').hidden) { cerrarTema(); return; }
   if (!$('#panel-lect').hidden) { cerrarLect(); return; }
-  if (!$('#ind').hidden) { cerrarIndice(); return; }
-  if ($('#lector').classList.contains('max')) { ampliarLectura(false); return; }
-  if (!$('#lector').hidden && !document.fullscreenElement) cerrarLector(false);
-  else if (abiertoId != null) cerrar();
+  if (abiertoId != null) cerrar();
 });
 addEventListener('popstate', () => {
   const m = location.hash.match(/libro=(\d+)/);
   if (m && abiertoId == null) abrir(+m[1], true);
-  else if (!m && abiertoId != null) { if (!$('#lector').hidden) cerrarLector(false); cerrar(true); }
+  else if (!m && abiertoId != null) { if (visor && visor.abierto) visor.cerrar(); cerrar(true); }
 });
 addEventListener('scroll', () => { if (!document.querySelector('.baldas:hover')) ocultarNota(0); }, true);
 </script>

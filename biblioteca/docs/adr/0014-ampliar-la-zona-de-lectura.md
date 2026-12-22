@@ -1,6 +1,6 @@
 # 14. Ampliar la zona de lectura
 
-Fecha: 2026-12-12 · Estado: aceptado
+Fecha: 2026-12-12 · Estado: aceptado; el código, en `lector-documentos` (ADR 17)
 
 ## Contexto
 
