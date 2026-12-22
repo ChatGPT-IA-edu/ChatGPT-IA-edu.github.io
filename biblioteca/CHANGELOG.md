@@ -1,5 +1,9 @@
 # Notas de versión
 
+## 1.18.1 · diciembre de 2026
+
+- Lector 1.3.1: el tamaño de los PDF va de 10 en 10 %, como el de los EPUB.
+
 ## 1.18.0 · diciembre de 2026
 
 - Lector 1.3.0: los documentos se pueden imprimir desde el lector, con el botón de la barra o, en el móvil, desde la
