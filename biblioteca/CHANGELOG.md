@@ -1,5 +1,10 @@
 # Notas de versión
 
+## 1.17.1 · diciembre de 2026
+
+- Lector 1.2.1: en la lectura continua de un EPUB ya no sale «Seguir por el 100 %» a mitad del libro. El lector abre también
+  Markdown, aunque la Sala no tiene ninguno.
+
 ## 1.17.0 · diciembre de 2026
 
 - El lector tiene un botón de información (i): título entero, autoría, fecha, formato, páginas, tamaño, idioma y
