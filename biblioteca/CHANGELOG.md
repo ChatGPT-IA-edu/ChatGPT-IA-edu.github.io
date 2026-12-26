@@ -1,5 +1,10 @@
 # Notas de versión
 
+## 1.18.4 · diciembre de 2026
+
+- En el móvil, la ficha de un documento deja mucho más sitio al resumen: la portada va pequeña junto al título, «Leer» a
+  lo ancho y los demás botones en una sola fila de iconos con su rótulo. Ya no queda ningún botón cortado por abajo (ADR 19).
+
 ## 1.18.3 · diciembre de 2026
 
 - Lector 1.3.3: en el móvil vuelven los botones de quitar y poner tamaño.

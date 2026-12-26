@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="Sala de lectura">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='7'%20fill='%234a2f1b'/%3E%3Crect%20x='5'%20y='7'%20width='6'%20height='18'%20rx='1'%20fill='%232f8f74'/%3E%3Crect%20x='5'%20y='10'%20width='6'%20height='1.6'%20fill='%23e9c46a'/%3E%3Crect%20x='12'%20y='5'%20width='7'%20height='20'%20rx='1'%20fill='%234a74c9'/%3E%3Crect%20x='12'%20y='8'%20width='7'%20height='1.6'%20fill='%23e9c46a'/%3E%3Cg%20transform='rotate%2814%2023%2025%29'%3E%3Crect%20x='20'%20y='8'%20width='6'%20height='17'%20rx='1'%20fill='%23c0473f'/%3E%3Crect%20x='20'%20y='11'%20width='6'%20height='1.6'%20fill='%23e9c46a'/%3E%3C/g%3E%3Crect%20x='3'%20y='25'%20width='26'%20height='3.5'%20rx='1'%20fill='%23c8955a'/%3E%3C/svg%3E">
 <script src="../assets/tema.js"></script>
-<script src="textos.js?v=1.18.3"></script>
+<script src="textos.js?v=1.18.4"></script>
 <style>
 @font-face { font-family: Lexend; src: url(../assets/fuentes/lexend-latin.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
 :root {
@@ -522,22 +522,40 @@ mark { background: #ffe08a; color: #2a1d12; border-radius: 2px; padding: 0 1px; 
   .carro .asa { display: none; }
   .sala::after { display: none; }
   .mueble { margin-bottom: 0; }
-  .abierto { flex-direction: column; height: 94vh; width: 100%; max-width: calc(100vw - 32px); padding: 6px; }
-  .pag.izq { flex: 0 0 auto; height: 28vh; padding: 12px; border-radius: 4px 4px 0 0; background: #fffaf0; }
-  .pag.der { flex: 1; min-height: 0; padding: 8px; border-radius: 0 0 4px 4px; background: #fffaf0; }
-  .ficha h2 { font-size: 18px; }
-  .sello-sala { top: 46px; right: 12px; font-size: 12px; }
+  /* La ficha (ADR 19): la portada, pequeña, junto al título (la coloca ponerPortada); se desplaza entera y solo los botones quedan fijos */
+  .capa { padding: 8px; }
+  .abierto { width: 100%; height: calc(100vh - 16px); height: calc(100dvh - 16px); padding: 5px; }
+  .pag.izq { display: none; }
+  .pag.der { padding: 0; border-radius: 4px; background: #fffaf0; }
+  .ficha { overflow: auto; overscroll-behavior: contain; border: 0; border-radius: 4px; box-shadow: none; }
+  .ficha-cab { flex: none; display: grid; grid-template-columns: clamp(84px, 27%, 150px) minmax(0, 1fr); grid-template-rows: auto auto auto 1fr; column-gap: 12px; align-items: start; padding: 12px; }
+  .ficha-cab > * { grid-column: 2; }
+  .ficha-cab .portada-btn { grid-column: 1; grid-row: 1 / 5; }
+  .ficha-cab .portada { max-height: 210px; box-shadow: 0 2px 8px #0004; }
+  .portada-btn .cartela { display: none; }   /* «Leer» va en los botones de abajo */
+  .ficha-cab .sello-sala { grid-column: 1; grid-row: 1 / 5; position: static; justify-self: center; margin-top: 14px; padding: 2px 4px; border-width: 2px; font-size: 9px; letter-spacing: 0; }
+  .ficha-cab .tema { justify-self: start; max-width: calc(100% - 38px); text-align: left; }
+  .ficha h2 { font-size: 17px; margin: 8px 0 4px; padding-right: 0; overflow-wrap: anywhere; }
+  .mi-lectura { gap: 6px; margin-top: 6px; }
+  .ficha-cuerpo { flex: 1 0 auto; overflow: visible; padding: 4px 14px 12px; font-size: 15px; }
   .btn { height: 40px; padding: 0 12px; }
-  /* Los botones de la ficha, de dos en dos: uno por fila dejaba el resumen en dos líneas */
-  .acciones { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; padding: 8px 12px 10px; }
-  .acciones .btn { min-width: 0; justify-content: center; padding: 0 8px; font-size: 13px; gap: 5px; white-space: nowrap; }
-  /* El botón de leer ya está, grande, sobre la portada: aquí sobraría y quitaría sitio al resumen */
-  .acciones .btn.principal { display: none; }
-  .acciones:has(#b-leer-epub) .btn.principal { display: flex; }   /* con dos formatos hay que elegir; se descargan desde la información del lector */
-  .acciones:has(#b-leer-epub) :is(#b-bajar, #b-bajar-epub) { display: none; }
+  /* Leer, a lo ancho; los demás, en una sola fila de iconos con su rótulo debajo */
+  .acciones { position: sticky; bottom: 0; z-index: 3; flex: none; gap: 6px 2px; padding: 8px 8px 4px; box-shadow: 0 -4px 10px #0000000f; }
+  .acciones .btn { flex: 1 1 0; min-width: min-content; height: auto; min-height: 44px; flex-direction: column; justify-content: flex-start; gap: 3px; padding: 5px 0; border-color: transparent; background: transparent; font-size: 11px; line-height: 1.15; text-align: center; }
+  .acciones .btn.principal, .acciones #b-leer-epub { flex: 1 1 40%; flex-direction: row; justify-content: center; gap: 7px; min-height: 40px; font-size: 15px; }
+  .acciones .btn.principal { background: #1f7a4d; }
+  .acciones #b-leer-epub { border-color: #1f7a4d; color: #17653f; }
+  .acciones:has(#b-leer-epub) :is(#b-bajar, #b-bajar-epub) { display: none; }   /* con dos formatos hay que elegir cuál se lee; se descargan desde la información del lector */
   .acciones .btn .peso, .acciones .btn .ancho { display: none; }
-  .acciones .btn svg.i { width: 16px; height: 16px; flex: none; }
-  .acciones .menu-compartir { grid-column: 1 / -1; }
+  .acciones .btn svg.i { flex: none; }
+  .menu-compartir { bottom: calc(100% + 4px); left: 8px; }
+  .capa.ver ~ .aviso { bottom: 128px; }   /* sin tapar los botones de la ficha */
+}
+@media (max-width: 560px) {
+  .acciones:not(:has(#b-leer-epub)) .btn.principal { flex-basis: 100%; }
+  .ficha-cab .tema { font-size: 11px; padding: 2px 9px; border-radius: 11px; }
+  .ficha h2.largo { font-size: 14.5px; }
+  .mi-lectura { gap: 5px; } .mlbtn { font-size: 12.5px; padding: 3px 8px 3px 6px; gap: 4px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; } }
 </style>
@@ -719,7 +737,7 @@ mark { background: #ffe08a; color: #2a1d12; border-radius: 2px; padding: 0 1px; 
 <div class="copete copete-expo" id="copete-expo" hidden><div class="chapas" id="chapas-expo" role="toolbar" data-ta="aria-label:barra_label" aria-label="Filtros"></div></div>
 <main class="expositor" id="expositor" hidden data-ta="aria-label:expositor_label" aria-label="Portadas de la biblioteca"></main>
 
-<footer><span data-th="pie">Documentos compartidos en el <a href="https://t.me/ChatGPTedu/21753" target="_blank" rel="noopener">tema Biblioteca digital</a> del grupo <a href="../">ChatGPT-IA-edu</a>. Cada uno conserva su autoría y su licencia; aquí solo se guardan los que la licencia permite.</span> · <a href="../privacidad.html" data-t="privacidad">Privacidad</a> · <a href="https://github.com/ChatGPT-IA-edu/ChatGPT-IA-edu.github.io/blob/main/biblioteca/CHANGELOG.md" target="_blank" rel="noopener"><span data-t="version">Versión</span> 1.18.3</a></footer>
+<footer><span data-th="pie">Documentos compartidos en el <a href="https://t.me/ChatGPTedu/21753" target="_blank" rel="noopener">tema Biblioteca digital</a> del grupo <a href="../">ChatGPT-IA-edu</a>. Cada uno conserva su autoría y su licencia; aquí solo se guardan los que la licencia permite.</span> · <a href="../privacidad.html" data-t="privacidad">Privacidad</a> · <a href="https://github.com/ChatGPT-IA-edu/ChatGPT-IA-edu.github.io/blob/main/biblioteca/CHANGELOG.md" target="_blank" rel="noopener"><span data-t="version">Versión</span> 1.18.4</a></footer>
 
 <div class="nota" id="nota" aria-hidden="true"></div>
 
@@ -1596,10 +1614,16 @@ function alEscribir() {
   }, 180);
 }
 
+/* En el móvil la portada va en la cabecera de la ficha, junto al título; en pantallas anchas, en su página (ADR 19) */
+const FICHA_MOVIL = matchMedia('(max-width: 820px)');
+function ponerPortada() { (FICHA_MOVIL.matches ? $('.ficha-cab') : $('.pag.izq')).append($('#portada-btn'), $('#sello-sala')); }
+FICHA_MOVIL.addEventListener('change', ponerPortada); ponerPortada();
+
 /* Abrir el libro */
 function enlaceDe(id) { return location.origin + location.pathname + '#libro=' + id; }
 function abrir(id, sinHistoria) {
   const l = LIBROS.find(x => x.id === id); if (!l) return;
+  const mismo = abiertoId === id;   // se rehace la misma ficha (se ha marcado algo): no se mueve de donde estaba
   ocultarNota(); abiertoId = id;
   const lomoEl = origen(id);
   const t = TEMAS[l.tema];
@@ -1607,7 +1631,7 @@ function abrir(id, sinHistoria) {
   const tema = $('#ficha-tema'); tema.textContent = t.nombre; tema.style.setProperty('--c', t.c);
   tema.title = T('cierra_destaca', t.nombre);
   tema.onclick = () => { cerrar(); filtrarTema(l.tema); };
-  $('#ficha-titulo').textContent = l.titulo;
+  $('#ficha-titulo').textContent = l.titulo; $('#ficha-titulo').classList.toggle('largo', l.titulo.length > 80);
   $('#ficha-meta').textContent = `${l.firma} · ${anyo(l)} · ${pags(l, true)} · ${IDIOMAS[l.idioma]}`;
   pintarMiLectura(l);
   const r = resultados.get(id);
@@ -1625,7 +1649,7 @@ function abrir(id, sinHistoria) {
   cuerpo += `<h3>${T('licencia')}</h3><p class="lic">${l.licencia_url ? `<a href="${esc(l.licencia_url)}" target="_blank" rel="noopener">${lic}</a>` : lic}</p><h3>${T('citar')}</h3><p class="lic">${citaApa(l)}</p>`;
   if (!l.abierta) cuerpo = `<div class="sin-copia"><svg class="i"><use href="#i-aviso"/></svg><div><b>${T('sin_copia', l.audio)}</b> ${l.no_descargable ? T('no_desc') : l.url ? T('sin_lic_web') : T('sin_lic_grupo')}</div></div>` + cuerpo;
   if (l.sustituido_por) { const n = LIBROS.find(x => x.id === l.sustituido_por); if (n) cuerpo = `<div class="sin-copia"><svg class="i"><use href="#i-aviso"/></svg><div><b>${T('version_nueva')}</b> <button type="button" class="enlace" data-abre="${n.id}">${T('abre', cita(esc(n.corto)))}</button></div></div>` + cuerpo; }
-  $('#ficha-cuerpo').innerHTML = cuerpo; $('#ficha-cuerpo').scrollTop = 0;
+  $('#ficha-cuerpo').innerHTML = cuerpo; if (!mismo) $('#ficha-cuerpo').scrollTop = $('.ficha').scrollTop = 0;
   $('#ficha-cuerpo').querySelectorAll('.donde button').forEach(b => b.onclick = () => leer(l, +b.dataset.p));
   $('#ficha-cuerpo').querySelectorAll('[data-abre]').forEach(b => b.onclick = () => abrir(+b.dataset.abre));
   $('#ficha-cuerpo').querySelectorAll('.clave').forEach(b => b.onclick = () => { cerrar(); marcarEtiqueta(b.dataset.k); });
@@ -1733,7 +1757,7 @@ function buscadorDelLector(q) {
   };
 }
 const temaSala = () => window.cieTema && cieTema.actual() === 'dark' ? 'dark' : 'light';
-const pedirVisor = () => visorPide ||= import('./lector/lector.js?v=1.18.3').then(m => visor = m.crearLector({
+const pedirVisor = () => visorPide ||= import('./lector/lector.js?v=1.18.4').then(m => visor = m.crearLector({
   rueda: 'amplia', tema: () => temaSala() === 'dark' ? 'oscuro' : 'claro', buscador: buscadorDelLector,
   volver: { get texto() { return T('ficha'); }, get titulo() { return T('volver_ficha_t'); } },
   imagenesEnColor: sessionStorage.getItem('salaImgColor') === '1',   // de serie se invierten con la página (ADR 8)
