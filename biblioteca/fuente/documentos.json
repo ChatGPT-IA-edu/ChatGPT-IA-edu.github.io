@@ -1,5 +1,37 @@
 [
  {
+  "id": 56357,
+  "llegada": "2026-12-26",
+  "archivo": "cb41117a-en.pdf",
+  "mb": 3.9,
+  "titulo": "Exploring possible AI trajectories through 2030",
+  "corto": "AI trajectories through 2030",
+  "autor": "Hobbs, H., Docherty, D., Aranda, L., Sugimoto, K., Perset, K. y Kierzenkowski, R.",
+  "firma": "OCDE",
+  "anyo": 2026,
+  "idioma": "en",
+  "resumen": "Documento de la OCDE que presenta cuatro escenarios plausibles sobre la evolución de la inteligencia artificial hasta 2030: estancamiento, ralentización, continuidad y aceleración. A partir de tendencias, incertidumbres y consultas a personas expertas, describe qué capacidades podrían alcanzar los sistemas en cada caso, con indicadores de capacidad en lenguaje, resolución de problemas, creatividad, visión y robótica. Dirigido a responsables políticos, también ayuda a docentes a anticipar cambios y reflexionar sobre su impacto educativo.",
+  "claves": [
+   "Políticas educativas",
+   "Futuro del trabajo",
+   "Ciudadanía digital",
+   "Investigación educativa"
+  ],
+  "tema": "futuro",
+  "procedencia": [
+   "ue",
+   "internacional"
+  ],
+  "url_oficial": "https://doi.org/10.1787/cb41117a-en",
+  "licencia": "CC BY 4.0",
+  "veredicto": "guardar",
+  "evidencia": "Creative Commons Atribución 4.0 Internacional (CC BY 4.0)",
+  "donde": "ficha del grupo",
+  "confianza": "media",
+  "nota": "Ficha hecha por el bot a partir de la del grupo.",
+  "almacen": "biblioteca-pdf"
+ },
+ {
   "id": 55919,
   "llegada": "2026-12-17",
   "archivo": "inteligencia_artificial_aplicada_a_la_investigacion_cientifica_herramientas.pdf",
