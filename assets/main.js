@@ -106,7 +106,7 @@ const translations = {
     "recSafe3": "No des a nadie el código de Telegram ni tu contraseña, ni los escribas en una página o en un bot al que hayas llegado desde un mensaje, aunque diga que es para comprobar que no eres un robot.",
     "recBackH": "Avisar a tus contactos y volver al grupo",
     "recBack1": "Avisa a tus contactos de que no pulsen los mensajes que se enviaron desde tu cuenta.",
-    "recBack2": "Si se te ha expulsado de uno de nuestros grupos, fue para detener esos mensajes. Cuando hayas cerrado las demás sesiones, escribe por Telegram a <a href=\"https://t.me/jjdeharo\" target=\"_blank\" rel=\"noopener noreferrer\">@jjdeharo</a> y podrás volver a entrar."
+    "recBack2": "Si no puedes escribir en nuestros grupos o se te ha expulsado de alguno, fue para detener esos mensajes. Cuando hayas cerrado las demás sesiones, escribe por Telegram a <a href=\"https://t.me/jjdeharo\" target=\"_blank\" rel=\"noopener noreferrer\">@jjdeharo</a> y podrás volver a participar."
   },
   "ca": {
     "skip": "Vés al contingut",
@@ -204,7 +204,7 @@ const translations = {
     "recSafe3": "No donis a ningú el codi de Telegram ni la teva contrasenya, ni els escriguis en una pàgina o en un bot on hagis arribat des d'un missatge, encara que digui que és per comprovar que no ets un robot.",
     "recBackH": "Avisar els teus contactes i tornar al grup",
     "recBack1": "Avisa els teus contactes que no premin els missatges que es van enviar des del teu compte.",
-    "recBack2": "Si se t'ha expulsat d'un dels nostres grups, va ser per aturar aquests missatges. Quan hagis tancat les altres sessions, escriu per Telegram a <a href=\"https://t.me/jjdeharo\" target=\"_blank\" rel=\"noopener noreferrer\">@jjdeharo</a> i hi podràs tornar a entrar."
+    "recBack2": "Si no pots escriure en els nostres grups o se t'ha expulsat d'algun, va ser per aturar aquests missatges. Quan hagis tancat les altres sessions, escriu per Telegram a <a href=\"https://t.me/jjdeharo\" target=\"_blank\" rel=\"noopener noreferrer\">@jjdeharo</a> i podràs tornar a participar-hi."
   },
   "gl": {
     "skip": "Ir ao contido",
@@ -302,7 +302,7 @@ const translations = {
     "recSafe3": "Non lle deas a ninguén o código de Telegram nin o teu contrasinal, nin os escribas nunha páxina ou nun bot ao que chegases desde unha mensaxe, aínda que diga que é para comprobar que non es un robot.",
     "recBackH": "Avisar os teus contactos e volver ao grupo",
     "recBack1": "Avisa os teus contactos de que non preman as mensaxes que se enviaron desde a túa conta.",
-    "recBack2": "Se se te expulsou dun dos nosos grupos, foi para deter esas mensaxes. Cando pecharas as demais sesións, escribe por Telegram a <a href=\"https://t.me/jjdeharo\" target=\"_blank\" rel=\"noopener noreferrer\">@jjdeharo</a> e poderás volver entrar."
+    "recBack2": "Se non podes escribir nos nosos grupos ou se te expulsou dalgún, foi para deter esas mensaxes. Cando pecharas as demais sesións, escribe por Telegram a <a href=\"https://t.me/jjdeharo\" target=\"_blank\" rel=\"noopener noreferrer\">@jjdeharo</a> e poderás volver participar."
   },
   "eu": {
     "skip": "Joan edukira",
@@ -400,7 +400,7 @@ const translations = {
     "recSafe3": "Ez eman inori Telegramen kodea, ezta zure pasahitza ere, eta ez idatzi mezu batetik iritsi zaren orri edo bot batean, robota ez zarela egiaztatzeko dela esaten badu ere.",
     "recBackH": "Kontaktuei abisatzea eta taldera itzultzea",
     "recBack1": "Esan zure kontaktuei ez sakatzeko zure kontutik bidali ziren mezuak.",
-    "recBack2": "Gure taldeetako batetik kanporatu bazaituzte, mezu horiek geldiarazteko izan da. Beste saioak itxi dituzunean, idatzi Telegram bidez <a href=\"https://t.me/jjdeharo\" target=\"_blank\" rel=\"noopener noreferrer\">@jjdeharo</a> erabiltzaileari, eta berriro sartu ahal izango zara."
+    "recBack2": "Gure taldeetan ezin baduzu idatzi edo haietako batetik kanporatu bazaituzte, mezu horiek geldiarazteko izan da. Beste saioak itxi dituzunean, idatzi Telegram bidez <a href=\"https://t.me/jjdeharo\" target=\"_blank\" rel=\"noopener noreferrer\">@jjdeharo</a> erabiltzaileari, eta berriro parte hartu ahal izango duzu."
   },
   "en": {
     "skip": "Skip to content",
@@ -498,7 +498,7 @@ const translations = {
     "recSafe3": "Do not give the Telegram code or your password to anyone, and do not type them into a page or a bot you reached from a message, even if it says it is to check that you are not a robot.",
     "recBackH": "Warning your contacts and returning to the group",
     "recBack1": "Tell your contacts not to tap the messages that were sent from your account.",
-    "recBack2": "If you were removed from one of our groups, it was to stop those messages. Once you have terminated the other sessions, write to <a href=\"https://t.me/jjdeharo\" target=\"_blank\" rel=\"noopener noreferrer\">@jjdeharo</a> on Telegram and you will be able to join again."
+    "recBack2": "If you cannot write in our groups or were removed from one of them, it was to stop those messages. Once you have terminated the other sessions, write to <a href=\"https://t.me/jjdeharo\" target=\"_blank\" rel=\"noopener noreferrer\">@jjdeharo</a> on Telegram and you will be able to take part again."
   }
 };
 
