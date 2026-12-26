@@ -16,6 +16,9 @@ Telegram de docentes sobre la inteligencia artificial en la educación:
   INTEF.
 - **Grupos hermanos**: Vibe Coding Educativo y EduMedia-IAG.
 - **Nuestros principios**: el Decálogo del conocimiento abierto.
+- **[Cómo recuperar una cuenta de Telegram](https://chatgpt-ia-edu.github.io/recuperar-telegram/)**:
+  para las personas a las que se expulsa porque les han robado la cuenta; no se
+  enlaza desde la portada.
 - **[Biblioteca digital](https://chatgpt-ia-edu.github.io/biblioteca/)**: los
   documentos del tema Biblioteca digital, para buscarlos, leerlos y
   descargarlos; en `biblioteca/`, con su propio README (de momento, solo en
@@ -29,6 +32,7 @@ recoge datos de quien la visita ni carga nada de otras empresas
 
 | Versión | Fecha | Cambios |
 | --- | --- | --- |
+| 2.8 | 26-12-2026 | Página nueva, `recuperar-telegram/`: cómo recuperar una cuenta de Telegram en la que ha entrado otra persona y volver a los grupos. |
 | 2.7 | 12-12-2026 | La política de privacidad cuenta que la Sala de lectura, instalable, guarda una copia de las páginas vistas para abrir sin conexión. |
 | 2.6 | 12-12-2026 | La política de privacidad cuenta que la Sala de lectura guarda en el navegador los favoritos de cada persona y cómo se quitan. |
 | 2.5 | 12-12-2026 | La política de privacidad dice que la Sala de lectura recuerda en el navegador si se ve como estantería o como portadas. |

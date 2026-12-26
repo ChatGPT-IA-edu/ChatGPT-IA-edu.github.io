@@ -11,6 +11,9 @@ repositorio, `ChatGPT-IA-edu/biblioteca-pdf`.
 
 - `index.html`: la portada. `privacidad.html`: la política de privacidad,
   enlazada en el pie.
+- `recuperar-telegram/index.html`: cómo recuperar una cuenta de Telegram robada.
+  Los nombres de los menús son los de las traducciones oficiales
+  (<https://translations.telegram.org/>); al revisarla, se comprueban allí.
 - `assets/styles.css`, `assets/main.js`, `assets/tema.js`: la misma base que
   la web de Vibe Coding Educativo, con los colores de este grupo (ADR 0002).
   Los textos, en cinco idiomas, en el objeto `translations` de `main.js`.

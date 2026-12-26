@@ -924,7 +924,7 @@ html[data-theme="dark"] .guias .icono {
     font-size: .85rem;
 }
 
-/* --- Página de privacidad --- */
+/* --- Páginas de texto: privacidad y recuperar la cuenta de Telegram --- */
 .pagina-texto {
     max-width: 68ch;
     margin-inline: auto;
@@ -938,6 +938,29 @@ html[data-theme="dark"] .guias .icono {
 
 .pagina-texto p + p {
     margin-top: 16px;
+}
+
+.pagina-texto h2 {
+    font-size: clamp(1.25rem, 3vw, 1.5rem);
+    margin: 36px 0 12px;
+}
+
+.pagina-texto ol,
+.pagina-texto ul {
+    padding-left: 1.5em;
+}
+
+.pagina-texto p + ul {
+    margin-top: 10px;
+}
+
+.pagina-texto li + li {
+    margin-top: 10px;
+}
+
+.pagina-texto ol + p,
+.pagina-texto ul + p {
+    margin-top: 28px;
 }
 
 .pagina-texto .fecha {
