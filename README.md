@@ -32,6 +32,7 @@ recoge datos de quien la visita ni carga nada de otras empresas
 
 | Versión | Fecha | Cambios |
 | --- | --- | --- |
+| 2.8.1 | 26-12-2026 | `recuperar-telegram/`: avisa de que tampoco se escriba la contraseña en un bot que dice comprobar que no eres un robot. |
 | 2.8 | 26-12-2026 | Página nueva, `recuperar-telegram/`: cómo recuperar una cuenta de Telegram en la que ha entrado otra persona y volver a los grupos. |
 | 2.7 | 12-12-2026 | La política de privacidad cuenta que la Sala de lectura, instalable, guarda una copia de las páginas vistas para abrir sin conexión. |
 | 2.6 | 12-12-2026 | La política de privacidad cuenta que la Sala de lectura guarda en el navegador los favoritos de cada persona y cómo se quitan. |

@@ -103,7 +103,7 @@ const translations = {
     "recSafeH": "Para que no vuelva a pasar",
     "recSafe1": "Activa la <strong>verificación en dos pasos</strong>, en <strong>Ajustes &gt; Privacidad y seguridad</strong>. Es muy recomendable: además del código, para entrar hará falta una contraseña que solo sabes tú. Añade un correo de recuperación por si la olvidas.",
     "recSafe2": "Si ya la tenías activada, cambia la contraseña y comprueba que el correo de recuperación es el tuyo.",
-    "recSafe3": "No des a nadie el código de Telegram ni lo escribas en una página o en un bot al que hayas llegado desde un mensaje.",
+    "recSafe3": "No des a nadie el código de Telegram ni tu contraseña, ni los escribas en una página o en un bot al que hayas llegado desde un mensaje, aunque diga que es para comprobar que no eres un robot.",
     "recBackH": "Avisar a tus contactos y volver al grupo",
     "recBack1": "Avisa a tus contactos de que no pulsen los mensajes que se enviaron desde tu cuenta.",
     "recBack2": "Si se te ha expulsado de uno de nuestros grupos, fue para detener esos mensajes. Cuando hayas cerrado las demás sesiones, escribe por Telegram a <a href=\"https://t.me/jjdeharo\" target=\"_blank\" rel=\"noopener noreferrer\">@jjdeharo</a> y podrás volver a entrar."
@@ -201,7 +201,7 @@ const translations = {
     "recSafeH": "Perquè no torni a passar",
     "recSafe1": "Activa la <strong>verificació en dos passos</strong>, a <strong>Configuració &gt; Privadesa i seguretat</strong>. És molt recomanable: a més del codi, per entrar caldrà una contrasenya que només saps tu. Afegeix un correu de recuperació per si l'oblides.",
     "recSafe2": "Si ja la tenies activada, canvia la contrasenya i comprova que el correu de recuperació és el teu.",
-    "recSafe3": "No donis a ningú el codi de Telegram ni l'escriguis en una pàgina o en un bot on hagis arribat des d'un missatge.",
+    "recSafe3": "No donis a ningú el codi de Telegram ni la teva contrasenya, ni els escriguis en una pàgina o en un bot on hagis arribat des d'un missatge, encara que digui que és per comprovar que no ets un robot.",
     "recBackH": "Avisar els teus contactes i tornar al grup",
     "recBack1": "Avisa els teus contactes que no premin els missatges que es van enviar des del teu compte.",
     "recBack2": "Si se t'ha expulsat d'un dels nostres grups, va ser per aturar aquests missatges. Quan hagis tancat les altres sessions, escriu per Telegram a <a href=\"https://t.me/jjdeharo\" target=\"_blank\" rel=\"noopener noreferrer\">@jjdeharo</a> i hi podràs tornar a entrar."
@@ -299,7 +299,7 @@ const translations = {
     "recSafeH": "Para que non volva pasar",
     "recSafe1": "Activa a <strong>verificación en dous pasos</strong>, en <strong>Axustes &gt; Privacidade e seguridade</strong>. É moi recomendable: ademais do código, para entrar fará falta un contrasinal que só sabes ti. Engade un correo de recuperación por se o esqueces.",
     "recSafe2": "Se xa a tiñas activada, cambia o contrasinal e comproba que o correo de recuperación é o teu.",
-    "recSafe3": "Non lle deas a ninguén o código de Telegram nin o escribas nunha páxina ou nun bot ao que chegases desde unha mensaxe.",
+    "recSafe3": "Non lle deas a ninguén o código de Telegram nin o teu contrasinal, nin os escribas nunha páxina ou nun bot ao que chegases desde unha mensaxe, aínda que diga que é para comprobar que non es un robot.",
     "recBackH": "Avisar os teus contactos e volver ao grupo",
     "recBack1": "Avisa os teus contactos de que non preman as mensaxes que se enviaron desde a túa conta.",
     "recBack2": "Se se te expulsou dun dos nosos grupos, foi para deter esas mensaxes. Cando pecharas as demais sesións, escribe por Telegram a <a href=\"https://t.me/jjdeharo\" target=\"_blank\" rel=\"noopener noreferrer\">@jjdeharo</a> e poderás volver entrar."
@@ -397,7 +397,7 @@ const translations = {
     "recSafeH": "Berriro gerta ez dadin",
     "recSafe1": "Aktibatu <strong>bi urratseko egiaztapena</strong>, <strong>Ezarpenak &gt; Pribatutasuna eta segurtasuna</strong> atalean. Oso gomendagarria da: kodeaz gain, zuk bakarrik dakizun pasahitz bat beharko da sartzeko. Gehitu berreskuratzeko helbide elektroniko bat, pasahitza ahazten baduzu ere.",
     "recSafe2": "Lehendik aktibatuta bazenuen, aldatu pasahitza eta egiaztatu berreskuratzeko helbide elektronikoa zurea dela.",
-    "recSafe3": "Ez eman inori Telegramen kodea, eta ez idatzi mezu batetik iritsi zaren orri edo bot batean.",
+    "recSafe3": "Ez eman inori Telegramen kodea, ezta zure pasahitza ere, eta ez idatzi mezu batetik iritsi zaren orri edo bot batean, robota ez zarela egiaztatzeko dela esaten badu ere.",
     "recBackH": "Kontaktuei abisatzea eta taldera itzultzea",
     "recBack1": "Esan zure kontaktuei ez sakatzeko zure kontutik bidali ziren mezuak.",
     "recBack2": "Gure taldeetako batetik kanporatu bazaituzte, mezu horiek geldiarazteko izan da. Beste saioak itxi dituzunean, idatzi Telegram bidez <a href=\"https://t.me/jjdeharo\" target=\"_blank\" rel=\"noopener noreferrer\">@jjdeharo</a> erabiltzaileari, eta berriro sartu ahal izango zara."
@@ -495,7 +495,7 @@ const translations = {
     "recSafeH": "To stop it happening again",
     "recSafe1": "Turn on <strong>Two-Step Verification</strong>, in <strong>Settings &gt; Privacy and Security</strong>. It is highly recommended: besides the code, logging in will require a password that only you know. Add a recovery email in case you forget it.",
     "recSafe2": "If you already had it turned on, change the password and check that the recovery email is yours.",
-    "recSafe3": "Do not give the Telegram code to anyone, and do not type it into a page or a bot you reached from a message.",
+    "recSafe3": "Do not give the Telegram code or your password to anyone, and do not type them into a page or a bot you reached from a message, even if it says it is to check that you are not a robot.",
     "recBackH": "Warning your contacts and returning to the group",
     "recBack1": "Tell your contacts not to tap the messages that were sent from your account.",
     "recBack2": "If you were removed from one of our groups, it was to stop those messages. Once you have terminated the other sessions, write to <a href=\"https://t.me/jjdeharo\" target=\"_blank\" rel=\"noopener noreferrer\">@jjdeharo</a> on Telegram and you will be able to join again."
